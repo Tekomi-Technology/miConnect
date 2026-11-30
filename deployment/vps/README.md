@@ -17,9 +17,10 @@ VPS :5679  (ufw: chỉ IP Cloudflare)  ──► Nginx (HTTPS, Origin Cert)
 ## 1. Cloudflare (dashboard)
 
 1. **DNS → Add record**: `A`, name `@`, content `<IP VPS>`, **Proxied (mây cam)**.
-2. **Rules → Origin Rules → Create rule**: Hostname equals `miconnect.vn` → **Destination Port: Rewrite to `5679`**.
+2. **Rules → Origin Rules → Create rule**: Hostname equals `miconnect.vn` **hoặc** Hostname ends with `.miconnect.vn` → **Destination Port: Rewrite to `5679`**.
+   Expression: `(http.host eq "miconnect.vn" or ends_with(http.host, ".miconnect.vn"))`.
 3. **SSL/TLS → Overview**: chế độ **Full (strict)**.
-4. **SSL/TLS → Origin Server → Create Certificate** (RSA, hostname `miconnect.vn`, 15 năm).
+4. **SSL/TLS → Origin Server → Create Certificate** (RSA, hostname `miconnect.vn` và `*.miconnect.vn`, 15 năm).
    Giữ lại *Origin Certificate* và *Private Key*. Private key là bí mật: không commit, không gửi qua chat.
 
 ## 2. VPS (lần đầu)
@@ -53,8 +54,15 @@ cd ~/miConnect
 cp .env.example .env && chmod 600 .env   # điền DB, Redis, secret...
 # FRONTEND_URL=https://miconnect.vn
 # FORCE_SSL=true
+# TENANT_BRANDING_BASE_DOMAIN=miconnect.vn
+# CLOUDFLARE_ZONE_ID=<Zone ID của miconnect.vn>, CLOUDFLARE_API_TOKEN có quyền DNS Edit zone này
 docker compose -f docker-compose.production.yaml up -d --build
 ```
+
+## Subdomain cho tenant (Branding)
+
+Mỗi Tenant Branding Profile có subdomain `<sub>.miconnect.vn`. Khi lưu (Enabled), app tự tạo bản ghi `A <sub> → Origin ip`, **Proxied**.
+Origin ip = IP VPS này. Không cần sửa Cloudflare hay Nginx cho từng tenant: Origin Rule, Origin Certificate và `server_name` ở trên đã bao `*.miconnect.vn`.
 
 ## 4. Kiểm tra
 

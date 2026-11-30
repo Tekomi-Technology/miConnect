@@ -46,7 +46,7 @@ class TenantBranding::ProvisionDnsService
       name: @profile.hostname,
       content: @profile.origin_ip,
       ttl: 1,
-      proxied: false,
+      proxied: true,
       comment: "Managed by Tekomi tenant branding for account #{@profile.account_id}"
     }
   end
