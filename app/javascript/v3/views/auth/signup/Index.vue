@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { useStore } from 'vuex';
 import SignupForm from './components/Signup/Form.vue';
-import signupBg from 'assets/images/auth/signup-bg.jpg';
+import signupBg from 'assets/images/auth/signup-bg.svg';
 
 const store = useStore();
 
