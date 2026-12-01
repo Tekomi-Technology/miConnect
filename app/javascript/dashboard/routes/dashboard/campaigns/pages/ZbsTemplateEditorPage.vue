@@ -108,7 +108,16 @@ const buttonTypeOptions = computed(() => [
   { value: 1, label: t('ZBS_DESIGNER.BUTTON_TYPES.WEBSITE') },
   { value: 2, label: t('ZBS_DESIGNER.BUTTON_TYPES.PHONE') },
   { value: 3, label: t('ZBS_DESIGNER.BUTTON_TYPES.OA_PAGE') },
+  { value: 4, label: t('ZBS_DESIGNER.BUTTON_TYPES.MINI_APP') },
+  { value: 7, label: t('ZBS_DESIGNER.BUTTON_TYPES.OTHER_MINI_APP') },
 ]);
+// What a button's content holds for each Zalo button type.
+const buttonContentPlaceholder = type =>
+  ({
+    2: t('ZBS_DESIGNER.EDITOR.BUTTON_PHONE'),
+    4: t('ZBS_DESIGNER.EDITOR.BUTTON_MINI_APP'),
+    7: t('ZBS_DESIGNER.EDITOR.BUTTON_MINI_APP'),
+  })[type] || t('ZBS_DESIGNER.EDITOR.BUTTON_CONTENT');
 const typeOptions = computed(() => [
   { value: 1, label: t('ZBS_DESIGNER.TYPES.CUSTOM') },
   { value: 3, label: t('ZBS_DESIGNER.TYPES.PAYMENT') },
@@ -728,7 +737,7 @@ onMounted(async () => {
                 v-model="button.content"
                 size="sm"
                 class="flex-1"
-                :placeholder="t('ZBS_DESIGNER.EDITOR.BUTTON_CONTENT')"
+                :placeholder="buttonContentPlaceholder(button.type)"
               />
               <Button
                 v-if="isEditable"
