@@ -14,6 +14,7 @@ import ConversationLabelSuggestion from './conversation/LabelSuggestion.vue';
 import ContactConversationLink from './ContactConversationLink.vue';
 import Banner from 'dashboard/components/ui/Banner.vue';
 import ZaloSessionBanner from './ZaloSessionBanner.vue';
+import ZaloOaWindowBanner from './ZaloOaWindowBanner.vue';
 import Spinner from 'dashboard/components-next/spinner/Spinner.vue';
 import OlderConversationBar from './OlderConversationBar.vue';
 import ResizableEditorWrapper from './ResizableEditorWrapper.vue';
@@ -50,6 +51,7 @@ export default {
     ReplyBox,
     Banner,
     ZaloSessionBanner,
+    ZaloOaWindowBanner,
     ConversationLabelSuggestion,
     ContactConversationLink,
     Spinner,
@@ -508,6 +510,7 @@ export default {
       <!-- First in the stack: a dead Zalo session blocks both directions, so it outranks the
            advisory banners below it. -->
       <ZaloSessionBanner />
+      <ZaloOaWindowBanner />
       <Banner
         v-if="isInstagramRestrictionBannerVisible"
         color-scheme="warning"
