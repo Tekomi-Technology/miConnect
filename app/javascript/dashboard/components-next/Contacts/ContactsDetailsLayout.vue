@@ -8,6 +8,7 @@ import Button from 'dashboard/components-next/button/Button.vue';
 import Breadcrumb from 'dashboard/components-next/breadcrumb/Breadcrumb.vue';
 import ComposeConversation from 'dashboard/components-next/NewConversation/ComposeConversation.vue';
 import VoiceCallButton from 'dashboard/components-next/Contacts/VoiceCallButton.vue';
+import ZbsTemplateButton from 'dashboard/components-next/Contacts/ZbsTemplateButton.vue';
 
 const props = defineProps({
   selectedContact: {
@@ -105,6 +106,11 @@ const closeMobileSidebar = () => {
                 :contact-id="contactId"
                 :label="$t('CONTACT_PANEL.CALL')"
                 size="sm"
+              />
+              <ZbsTemplateButton
+                :phone="selectedContact?.phoneNumber"
+                :contact-id="contactId"
+                :label="$t('ZBS_TEMPLATES.BUTTON')"
               />
               <ComposeConversation :contact-id="contactId">
                 <template #trigger>

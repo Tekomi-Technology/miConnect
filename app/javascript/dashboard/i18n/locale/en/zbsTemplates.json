@@ -1,0 +1,27 @@
+{
+  "ZBS_TEMPLATES": {
+    "BUTTON": "Send ZBS template",
+    "TITLE": "Send Zalo ZBS template",
+    "DESCRIPTION": "Send an approved Zalo ZBS template to the phone number of this contact. Zalo charges the OA for every message sent.",
+    "INBOX_LABEL": "Zalo OA inbox",
+    "TEMPLATE_LABEL": "Template",
+    "TEMPLATE_PLACEHOLDER": "Select a template",
+    "RECIPIENT": "To: {phone}",
+    "NO_PHONE": "This contact has no phone number. Add one before sending a ZBS template.",
+    "NO_TEMPLATES": "No approved templates yet. Sync templates after they are approved in the ZBS account.",
+    "SYNC": "Sync templates",
+    "SYNCED_AT": "Last synced {time}",
+    "NEVER_SYNCED": "Templates have not been synced yet",
+    "SYNC_SUCCESS": "ZBS templates synced",
+    "TAG": "Type: {tag}",
+    "PRICE": "Price: {price} VND per message",
+    "PREVIEW": "Preview",
+    "PARAMS": "Parameters",
+    "PARAM_REQUIRED": "This parameter is required",
+    "PARAM_TOO_LONG": "At most {max} characters",
+    "SEND": "Send",
+    "SENT": "ZBS template queued for sending. Its status appears in the conversation.",
+    "SEND_ERROR": "Could not send the ZBS template",
+    "LOAD_ERROR": "Could not load ZBS templates"
+  }
+}

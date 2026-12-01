@@ -18,10 +18,19 @@ class ZaloOa::Client
     def permanent?
       PERMANENT_ERROR_CODES.key?(code)
     end
+
+    # Agent-facing text for ZBS failures: a hint for known codes, then Zalo's own wording.
+    def zbs_description
+      hint = I18n.t("errors.zalo_oa.zbs.codes.#{code}", default: '') if code
+      [hint.presence, "Zalo #{code}: #{message}".squish].compact.join(' — ')
+    end
   end
 
   OAUTH_BASE = 'https://oauth.zaloapp.com/v4/oa'.freeze
   API_BASE = 'https://openapi.zalo.me'.freeze
+  # ZBS Template Message (formerly ZNS) APIs live on their own host but take the same OA access token.
+  ZBS_BASE = 'https://business.openapi.zalo.me'.freeze
+  ZBS_TEMPLATE_STATUS_ENABLED = 1
 
   class << self
     def permission_url(app_id:, redirect_uri:, state:)
@@ -86,6 +95,30 @@ class ZaloOa::Client
                  data: { user_id: user_id, offset: offset, count: count }.to_json)
       rows = body['data'].is_a?(Array) ? body['data'] : body.dig('data', 'messages')
       Array(rows).filter_map { |row| row.with_indifferent_access if row.respond_to?(:with_indifferent_access) }
+    end
+
+    def list_zbs_templates(access_token, offset:, limit:)
+      body = get("#{ZBS_BASE}/template/all", access_token, offset: offset, limit: limit, status: ZBS_TEMPLATE_STATUS_ENABLED)
+      { templates: Array(body['data']), total: body.dig('metadata', 'total').to_i }
+    end
+
+    def zbs_template_info(access_token, template_id)
+      get("#{ZBS_BASE}/template/info/v2", access_token, template_id: template_id)['data']
+    end
+
+    # Returns Zalo's msg_id. tracking_id is required by Zalo and comes back on the delivery webhook.
+    def send_zbs_template(access_token, phone:, template_id:, template_data:, tracking_id:)
+      Rails.logger.info("[ZBS] POST /message/template template_id=#{template_id} tracking_id=#{tracking_id}")
+      response = HTTParty.post(
+        "#{ZBS_BASE}/message/template",
+        headers: { 'access_token' => access_token, 'Content-Type' => 'application/json' },
+        body: { phone: phone, template_id: template_id, template_data: template_data, tracking_id: tracking_id }.to_json
+      )
+      body = response.parsed_response
+      raise Error, "HTTP #{response.code}" unless body.is_a?(Hash)
+      raise Error.new(body['message'], code: body['error'].to_i) unless body['error'].to_i.zero?
+
+      body.dig('data', 'msg_id').to_s
     end
 
     private

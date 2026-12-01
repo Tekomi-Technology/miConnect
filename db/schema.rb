@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_10_27_000001) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_01_000001) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -727,6 +727,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_27_000001) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "backfill_watermark_ms", default: 0, null: false
+    t.jsonb "zbs_templates", default: [], null: false
+    t.datetime "zbs_templates_synced_at"
     t.index ["oa_id"], name: "index_channel_zalo_oa_on_oa_id", unique: true
   end
 
