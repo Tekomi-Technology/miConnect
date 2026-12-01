@@ -11,6 +11,7 @@ class DeviseOverrides::SessionsController < DeviseTokenAuth::SessionsController
   end
 
   def create
+    return render_unknown_tenant if host_tenant.blank?
     return handle_mfa_verification if mfa_verification_request?
     return handle_sso_authentication if sso_authentication_request?
 
@@ -20,6 +21,10 @@ class DeviseOverrides::SessionsController < DeviseTokenAuth::SessionsController
 
     # Only proceed with standard authentication if no MFA is required
     super
+  end
+
+  def render_unknown_tenant
+    render json: { error: I18n.t('errors.account.not_authorized') }, status: :unauthorized
   end
 
   def render_create_success
@@ -44,8 +49,17 @@ class DeviseOverrides::SessionsController < DeviseTokenAuth::SessionsController
     user = User.from_email(normalized_email)
     return nil unless user&.valid_password?(params[:password])
     return nil unless user.active_for_authentication?
+    return nil unless user_belongs_to_host_tenant?(user)
 
     user
+  end
+
+  def host_tenant
+    @host_tenant ||= Account.for_host(request.host)
+  end
+
+  def user_belongs_to_host_tenant?(user)
+    host_tenant.present? && user.account_users.exists?(account_id: host_tenant.id)
   end
 
   def mfa_verification_request?
@@ -94,6 +108,7 @@ class DeviseOverrides::SessionsController < DeviseTokenAuth::SessionsController
 
     user = User.from_email(params[:email])
     return unless user&.valid_sso_auth_token?(params[:sso_auth_token])
+    return unless user_belongs_to_host_tenant?(user)
 
     @resource = user
     @impersonation = user.sso_auth_token_impersonation?(params[:sso_auth_token])
@@ -109,6 +124,7 @@ class DeviseOverrides::SessionsController < DeviseTokenAuth::SessionsController
   def handle_mfa_verification
     user = Mfa::TokenService.new(token: params[:mfa_token]).verify_token
     return render_mfa_error('errors.mfa.invalid_token', :unauthorized) unless user
+    return render_mfa_error('errors.account.not_authorized', :unauthorized) unless user_belongs_to_host_tenant?(user)
 
     authenticated = Mfa::AuthenticationService.new(
       user: user,
