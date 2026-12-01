@@ -46,6 +46,20 @@ class Account < ApplicationRecord
   # (see `inbound_email_domain`). Do not repurpose it for a website or any
   # non-mail-related domain.
   validates :domain, length: { maximum: 100 }
+  # `subdomain` is the full HTTP host that identifies this tenant
+  # (e.g. "demo.chat.tekomi.vn"). Every account must have exactly one, and
+  # login/API access is denied when `request.host` does not match it.
+  validates :subdomain, presence: true,
+                        uniqueness: { case_sensitive: false },
+                        format: { with: /\A[a-z0-9]([a-z0-9\-.]*[a-z0-9])?\z/i }
+
+  before_validation :normalize_subdomain
+
+  def self.for_host(host)
+    return nil if host.blank?
+
+    find_by('LOWER(subdomain) = ?', host.to_s.downcase)
+  end
   validates_with JsonSchemaValidator,
                  schema: SETTINGS_PARAMS_SCHEMA,
                  attribute_resolver: ->(record) { record.settings }
@@ -273,6 +287,10 @@ class Account < ApplicationRecord
   def remove_account_sequences
     ActiveRecord::Base.connection.exec_query("drop sequence IF EXISTS camp_dpid_seq_#{id}")
     ActiveRecord::Base.connection.exec_query("drop sequence IF EXISTS conv_dpid_seq_#{id}")
+  end
+
+  def normalize_subdomain
+    self.subdomain = subdomain.to_s.strip.downcase.presence
   end
 end
 
