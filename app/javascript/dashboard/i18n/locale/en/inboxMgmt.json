@@ -814,7 +814,8 @@
       "CSAT": "CSAT",
       "VOICE": "Voice",
       "CALLS": "Calls",
-      "SOFTPHONE": "Softphone"
+      "SOFTPHONE": "Softphone",
+      "ZALO_GROUPS": "Zalo groups"
     },
     "VOICE_CONFIGURATION": {
       "ENABLE_VOICE": {
@@ -1529,6 +1530,29 @@
       "ZALO_OA": "Zalo OA",
       "ZALO_PERSONAL": "Zalo Personal",
       "PHONE": "Phone"
+    },
+    "ZALO_GROUPS": {
+      "DESCRIPTION": "Group chats (GMF) this OA manages. Members' messages arrive under Group chats in the inbox and agents reply in the group. Zalo offers groups only to verified OAs on the Advanced or Premium package, and each group uses one group package.",
+      "NEW": "New group",
+      "NAME": "Group name",
+      "GROUP_DESCRIPTION": "Description (optional)",
+      "PACKAGE_LABEL": "Group package",
+      "PACKAGE_PLACEHOLDER": "Select a package",
+      "PACKAGE": "{type} · valid through {date}",
+      "NO_PACKAGES": "The OA has no free group package. Buy or renew one in the OA manager.",
+      "MEMBERS": "Members",
+      "MEMBERS_HINT": "Pick 1–99 contacts who chat with this OA; at least one must be an admin of the OA.",
+      "SEARCH": "Search contacts",
+      "SELECTED": "{count} selected",
+      "CANCEL": "Cancel",
+      "CREATE": "Create group",
+      "CREATED": "Zalo group created",
+      "CREATE_ERROR": "Could not create the Zalo group",
+      "LOAD_ERROR": "Could not load the Zalo groups",
+      "EMPTY": "This OA manages no group chats yet.",
+      "MEMBER_COUNT": "{count} members",
+      "ENABLED": "Active",
+      "DISABLED": "Inactive"
     }
   }
 }

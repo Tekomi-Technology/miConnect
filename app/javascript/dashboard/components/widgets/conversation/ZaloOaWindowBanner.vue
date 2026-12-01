@@ -25,8 +25,10 @@ onMounted(() => {
 });
 onBeforeUnmount(() => clearInterval(timer));
 
+// Group chats have no consultation window: group messages are free at any hour.
 const isZaloOa = computed(
   () =>
+    !currentChat.value?.group_thread &&
     inboxes.value.find(inbox => inbox.id === currentChat.value?.inbox_id)
       ?.channel_type === INBOX_TYPES.ZALO_OA
 );

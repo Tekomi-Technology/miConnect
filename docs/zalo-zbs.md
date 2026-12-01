@@ -88,3 +88,18 @@ Without either, a reply opens a new conversation under a new contact, which an a
   "Quản lý thông tin OA"). Tags changed through the OA Open API by another app arrive on the
   `add_user_to_tag` / `remove_user_from_tag` webhooks and update the labels; tags edited by hand in the OA
   manager produce no webhook, so they are only read when the contact is first created.
+
+## Zalo OA group chats (GMF)
+
+Zalo offers group chats only to verified OAs on the Advanced or Premium package; each group uses one group
+package (10, 50 or 100 members) from the OA's quota. The app needs the group management permission and
+the "Nhận sự kiện Quản lý Nhóm Chat - GMF" webhook events.
+
+- A group is one contact keyed `group:<group_id>` (like Zalo personal groups), so its conversation is listed
+  under Group chats. Members' messages arrive there prefixed with the member's name; agents reply in the
+  group (`POST /v3.0/oa/group/message`). Group messages have no consultation window.
+- Members joining or leaving (`user_join_group`, `user_out_group`) show as activity lines.
+- Settings → Inboxes → the Zalo OA inbox → Zalo groups lists the OA's groups with their invite links and
+  creates a group from a free group package with contacts who chat through the OA (at least one an OA admin).
+- Not built yet: inviting or removing members of an existing group, group renames and deletions arriving
+  by webhook, and quoting a message in a group reply.

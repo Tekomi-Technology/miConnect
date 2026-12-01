@@ -15,6 +15,9 @@ class Webhooks::ZaloOaEventsJob < MutexApplicationJob
   # Customer answers to ZBS templates: quick-response buttons and service ratings.
   TEMPLATE_RESPONSE_EVENTS = %w[user_click_response_button user_feedback].freeze
 
+  # Members joining or leaving a GMF group chat.
+  GROUP_MEMBERSHIP_EVENTS = %w[user_join_group user_out_group].freeze
+
   # Follower and tag events from the OA management webhooks.
   FOLLOWER_EVENTS = %w[follow unfollow add_user_to_tag remove_user_from_tag].freeze
 
@@ -50,6 +53,8 @@ class Webhooks::ZaloOaEventsJob < MutexApplicationJob
     return ZaloOa::SharedInfoService if event_name == 'user_submit_info'
     return ZaloOa::Zbs::TemplateResponseService if TEMPLATE_RESPONSE_EVENTS.include?(event_name)
 
+    return ZaloOa::GroupMembershipService if GROUP_MEMBERSHIP_EVENTS.include?(event_name)
+
     ZaloOa::FollowEventService if FOLLOWER_EVENTS.include?(event_name)
   end
 
@@ -82,7 +87,9 @@ class Webhooks::ZaloOaEventsJob < MutexApplicationJob
     ZaloOa::Zbs::TemplateSyncService.new(channel: channel).perform
   end
 
+  # The thread a message belongs to: the user, or the group for group chat events (always the recipient).
   def user_id(params)
-    params['event_name'].to_s.start_with?('user_') ? params.dig('sender', 'id') : params.dig('recipient', 'id')
+    event_name = params['event_name'].to_s
+    event_name.start_with?('user_') && event_name.exclude?('_group_') ? params.dig('sender', 'id') : params.dig('recipient', 'id')
   end
 end

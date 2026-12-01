@@ -358,6 +358,9 @@ en:
       delivery_status:
         error_code: 'Error code: %{error_code}'
     activity:
+      zalo_group:
+        joined: '%{names} joined the Zalo group'
+        left: '%{names} left the Zalo group'
       tekomi:
         resolved: 'Conversation was marked resolved by %{user_name} due to inactivity'
         resolved_with_reason: 'Conversation was marked resolved by %{user_name} (%{reason})'

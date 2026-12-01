@@ -379,6 +379,10 @@ Rails.application.routes.draw do
             end
             resources :zbs_messages, only: [:create], controller: 'inboxes/zbs_messages'
             resource :zbs_report, only: [:show], controller: 'inboxes/zbs_reports'
+            resources :zalo_groups, only: [:index, :create], controller: 'inboxes/zalo_groups' do
+              get :quota, on: :collection
+              get :candidates, on: :collection
+            end
             resources :zbs_template_designs, only: [:index, :show, :create, :update, :destroy], controller: 'inboxes/zbs_template_designs' do
               post :submit, on: :member
               post :upload_image, on: :collection

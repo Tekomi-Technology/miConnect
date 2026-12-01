@@ -68,6 +68,26 @@ class ZaloOa::Client
       }
     end
 
+    # GMF group chats (verified OA on the Advanced or Premium package).
+    def group_info(access_token, group_id)
+      get("#{API_BASE}/v3.0/oa/group/getgroup", access_token, group_id: group_id).dig('data', 'group_info')
+    end
+
+    def list_groups(access_token, offset:, count:)
+      get("#{API_BASE}/v3.0/oa/group/getgroupsofoa", access_token, offset: offset, count: count)['data']
+    end
+
+    # GMF packages the OA can attach a new group to; each carries the asset_id create_group needs.
+    def group_quota(access_token)
+      Array(post_oa('/v3.0/oa/quota/group', access_token, quota_owner: 'OA'))
+    end
+
+    # member_user_ids must be 1-99 users, at least one of them an admin of the OA.
+    def create_group(access_token, name:, description:, asset_id:, member_user_ids:)
+      body = { group_name: name, group_description: description.presence, asset_id: asset_id, member_user_ids: member_user_ids }.compact
+      post_oa('/v3.0/oa/group/creategroupwithoa', access_token, body)
+    end
+
     # Tags the user on the OA; Zalo creates the tag when it does not exist yet.
     def tag_follower(access_token, user_id, tag_name)
       post_oa('/v2.0/oa/tag/tagfollower', access_token, user_id: user_id.to_i, tag_name: tag_name)

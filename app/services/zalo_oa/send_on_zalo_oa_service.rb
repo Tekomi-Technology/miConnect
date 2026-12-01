@@ -33,7 +33,7 @@ class ZaloOa::SendOnZaloOaService < Base::SendOnChannelService
     return if message.outgoing_content.blank?
 
     record_external_id(sender.send_text(user_id, message.outgoing_content, quoted_message_id))
-    ZaloOa::ConsultationWindow.record_outbound(message.conversation)
+    record_outbound
   end
 
   # Zalo has no multi-attachment send, so each attachment becomes its own Zalo message. Ids are
@@ -47,7 +47,7 @@ class ZaloOa::SendOnZaloOaService < Base::SendOnChannelService
       rescue ZaloOa::MessageSender::FileRejectedError => e
         record_external_id(sender.send_text(user_id, attachment_fallback_text(attachment, e), nil))
       end
-      ZaloOa::ConsultationWindow.record_outbound(message.conversation)
+      record_outbound
       caption = nil # only the first attachment carries the caption
     end
   end
@@ -92,14 +92,24 @@ class ZaloOa::SendOnZaloOaService < Base::SendOnChannelService
   end
 
   def sender
-    @sender ||= ZaloOa::MessageSender.new(channel: channel)
+    @sender ||= ZaloOa::MessageSender.new(channel: channel, group: group?)
+  end
+
+  # A GMF group chat's contact inbox is keyed `group:<group_id>`; replies then go to the group.
+  def group?
+    contact_inbox.source_id.start_with?(Conversation::GROUP_THREAD_SOURCE_PREFIX)
   end
 
   def user_id
-    contact_inbox.source_id
+    contact_inbox.source_id.delete_prefix(Conversation::GROUP_THREAD_SOURCE_PREFIX)
+  end
+
+  # Group messages are free at any hour, so only one-to-one replies use up the consultation window.
+  def record_outbound
+    ZaloOa::ConsultationWindow.record_outbound(message.conversation) unless group?
   end
 
   def quoted_message_id
-    message.content_attributes['in_reply_to_external_id']
+    message.content_attributes['in_reply_to_external_id'] unless group?
   end
 end
