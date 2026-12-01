@@ -8,14 +8,19 @@ class Webhooks::ZaloOaEventsJob < MutexApplicationJob
   # events, the OA is the sender here and the recipient is the user (a phone number for ZBS).
   DELIVERY_EVENTS = %w[user_received_message].freeze
 
-  # ZBS template review results; these carry the OA id at the top level instead of sender/recipient.
+  # ZBS template review results.
   TEMPLATE_STATUS_EVENT = 'change_template_status'.freeze
   TEMPLATE_STATUSES = { 'PENDING_REVIEW' => :pending_review, 'ENABLE' => :enabled, 'REJECT' => :rejected, 'DISABLE' => :disabled }.freeze
 
-  def self.oa_id(params)
-    event_name = params[:event_name].to_s
-    return params[:oa_id].to_s if event_name == TEMPLATE_STATUS_EVENT
+  # Follower and tag events from the OA management webhooks.
+  FOLLOWER_EVENTS = %w[follow unfollow add_user_to_tag remove_user_from_tag].freeze
 
+  # Management events (follow, tags, template review) carry the OA id at the top level; message
+  # events identify it as sender or recipient.
+  def self.oa_id(params)
+    return params[:oa_id].to_s if params[:oa_id].present?
+
+    event_name = params[:event_name].to_s
     oa_is_recipient = event_name.start_with?('user_') && DELIVERY_EVENTS.exclude?(event_name)
     (oa_is_recipient ? params.dig(:recipient, :id) : params.dig(:sender, :id)).to_s
   end
@@ -29,6 +34,7 @@ class Webhooks::ZaloOaEventsJob < MutexApplicationJob
     when 'user_submit_info' then ZaloOa::SharedInfoService.new(inbox: channel.inbox, params: params).perform
     when *DELIVERY_EVENTS then mark_delivered(channel.inbox, params)
     when TEMPLATE_STATUS_EVENT then update_template_status(channel, params)
+    when *FOLLOWER_EVENTS then ZaloOa::FollowEventService.new(inbox: channel.inbox, params: params).perform
     else receive_message(channel, params)
     end
   end

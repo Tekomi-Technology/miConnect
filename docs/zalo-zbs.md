@@ -67,3 +67,15 @@ documented sources:
   the user's Zalo thread.
 
 Without either, a reply opens a new conversation under a new contact, which an agent can merge.
+
+## Zalo OA followers and tags
+
+- A user who follows the OA becomes a contact right away (name and avatar from Zalo); follow and unfollow
+  are recorded per OA and shown as "Zalo OA follower" in the conversation's contact panel.
+- A contact new to miConnect gets the OA tags Zalo reports for them as labels. OA tags may contain spaces
+  and capitals, labels may not, so "Khách VIP" becomes the label `khách_vip`; the original name is kept so
+  the label is pushed back under it.
+- Labels an agent adds to or removes from a contact are pushed to the user's OA tags (the app needs
+  "Quản lý thông tin OA"). Tags changed through the OA Open API by another app arrive on the
+  `add_user_to_tag` / `remove_user_from_tag` webhooks and update the labels; tags edited by hand in the OA
+  manager produce no webhook, so they are only read when the contact is first created.
