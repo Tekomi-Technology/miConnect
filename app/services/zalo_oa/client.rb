@@ -18,10 +18,19 @@ class ZaloOa::Client
     def permanent?
       PERMANENT_ERROR_CODES.key?(code)
     end
+
+    # Agent-facing text for ZBS failures: a hint for known codes, then Zalo's own wording.
+    def zbs_description
+      hint = I18n.t("errors.zalo_oa.zbs.codes.#{code}", default: '') if code
+      [hint.presence, "Zalo #{code}: #{message}".squish].compact.join(' — ')
+    end
   end
 
   OAUTH_BASE = 'https://oauth.zaloapp.com/v4/oa'.freeze
   API_BASE = 'https://openapi.zalo.me'.freeze
+  # ZBS Template Message (formerly ZNS) APIs live on their own host but take the same OA access token.
+  ZBS_BASE = 'https://business.openapi.zalo.me'.freeze
+  ZBS_TEMPLATE_STATUS_ENABLED = 1
 
   class << self
     def permission_url(app_id:, redirect_uri:, state:)
@@ -50,7 +59,7 @@ class ZaloOa::Client
       data = body['data']
       return nil if data.blank? || data['display_name'].blank?
 
-      { name: data['display_name'].to_s, avatar_url: data['avatar'].presence }
+      { name: data['display_name'].to_s, avatar_url: data['avatar'].presence, phone: data.dig('shared_info', 'phone').presence }
     end
 
     def send_request_user_info(access_token:, user_id:, title:, subtitle:, image_url: nil)
@@ -88,7 +97,56 @@ class ZaloOa::Client
       Array(rows).filter_map { |row| row.with_indifferent_access if row.respond_to?(:with_indifferent_access) }
     end
 
+    def list_zbs_templates(access_token, offset:, limit:)
+      body = get("#{ZBS_BASE}/template/all", access_token, offset: offset, limit: limit, status: ZBS_TEMPLATE_STATUS_ENABLED)
+      { templates: Array(body['data']), total: body.dig('metadata', 'total').to_i }
+    end
+
+    def zbs_template_info(access_token, template_id)
+      get("#{ZBS_BASE}/template/info/v2", access_token, template_id: template_id)['data']
+    end
+
+    # Returns Zalo's msg_id. tracking_id is required by Zalo and comes back on the delivery webhook.
+    def send_zbs_template(access_token, phone:, template_id:, template_data:, tracking_id:)
+      Rails.logger.info("[ZBS] POST /message/template template_id=#{template_id} tracking_id=#{tracking_id}")
+      body = { phone: phone, template_id: template_id, template_data: template_data, tracking_id: tracking_id }
+      post_zbs('/message/template', access_token, body)['msg_id'].to_s
+    end
+
+    # Submits a template for Zalo review; returns template_id, status, preview_url and prices.
+    def create_zbs_template(access_token, template)
+      post_zbs('/template/create', access_token, template)
+    end
+
+    # Resubmits a template Zalo rejected (Zalo only allows editing REJECT templates).
+    def edit_zbs_template(access_token, template_id, template)
+      post_zbs('/template/edit', access_token, template.merge(template_id: template_id))
+    end
+
+    # Uploads a logo (PNG 400x96) or image (16:9) for a template, at most 500 KB; returns its media_id.
+    def upload_zbs_image(access_token, file)
+      response = HTTParty.post("#{ZBS_BASE}/upload/image", headers: { 'access_token' => access_token }, body: { file: file })
+      zbs_data(response)['media_id'].to_s
+    end
+
     private
+
+    def post_zbs(path, access_token, body)
+      response = HTTParty.post(
+        "#{ZBS_BASE}#{path}",
+        headers: { 'access_token' => access_token, 'Content-Type' => 'application/json' },
+        body: body.to_json
+      )
+      zbs_data(response)
+    end
+
+    def zbs_data(response)
+      body = response.parsed_response
+      raise Error, "HTTP #{response.code}" unless body.is_a?(Hash)
+      raise Error.new(body['message'], code: body['error'].to_i) unless body['error'].to_i.zero?
+
+      body['data'] || {}
+    end
 
     # The app secret travels in a `secret_key` header, not the form body.
     def request_token(app_secret, fields)

@@ -610,6 +610,26 @@ const menuItems = computed(() => {
           label: t('SIDEBAR.WHATSAPP'),
           to: accountScopedRoute('campaigns_whatsapp_index'),
         },
+        {
+          name: 'Zalo ZBS',
+          label: t('SIDEBAR.ZALO_ZBS'),
+          to: accountScopedRoute('campaigns_zbs_index'),
+        },
+        {
+          name: 'Zalo ZBS usage',
+          label: t('SIDEBAR.ZALO_ZBS_USAGE'),
+          to: accountScopedRoute('campaigns_zbs_usage'),
+        },
+        {
+          name: 'Zalo ZBS templates',
+          label: t('SIDEBAR.ZALO_ZBS_TEMPLATES'),
+          to: accountScopedRoute('campaigns_zbs_templates'),
+          activeOn: [
+            'campaigns_zbs_templates',
+            'campaigns_zbs_template_new',
+            'campaigns_zbs_template_edit',
+          ],
+        },
       ],
     },
     {

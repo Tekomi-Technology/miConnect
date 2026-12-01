@@ -7,8 +7,10 @@ class ZaloOa::SharedInfoService
     contact_inbox = inbox.contact_inboxes.find_by(source_id: user_id)
     return if contact_inbox.blank?
 
-    contact = contact_inbox.contact
-    contact.update!(contact_attributes)
+    # Linking first can merge in the contact that owns this phone, which the update below then keeps.
+    phone = shared_info[:phone_number]
+    ZaloOa::Zbs::ReplyLinker.new(inbox: inbox, user_id: user_id, phone: phone).perform if phone.present?
+    contact_inbox.reload.contact.update!(contact_attributes)
   end
 
   private
@@ -21,10 +23,21 @@ class ZaloOa::SharedInfoService
     info = shared_info
     attributes = {}
     attributes[:name] = info[:name] if info[:name].present?
-    attributes[:phone_number] = info[:phone_number] if info[:phone_number].present? && info[:phone_number].match?(/\A(\+[1-9]\d{1,14}|0\d{8,10})\z/)
+    phone_number = normalized_phone_number(info[:phone_number])
+    attributes[:phone_number] = phone_number if phone_number
     address = [info[:address], info[:district], info[:city]].compact_blank.join(', ')
     attributes[:location] = address if address.present?
     attributes
+  end
+
+  # Zalo shares Vietnamese numbers as 84xxxxxxxxx; contacts store E.164.
+  def normalized_phone_number(raw)
+    return if raw.blank?
+
+    vietnamese = ZaloOa::Zbs::SendTemplateService.normalize_phone(raw)
+    return "+#{vietnamese}" if vietnamese
+
+    raw if raw.match?(/\A\+[1-9]\d{1,14}\z/)
   end
 
   def shared_info

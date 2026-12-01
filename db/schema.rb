@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_10_27_000001) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_01_000002) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -727,6 +727,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_27_000001) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "backfill_watermark_ms", default: 0, null: false
+    t.jsonb "zbs_templates", default: [], null: false
+    t.datetime "zbs_templates_synced_at"
     t.index ["oa_id"], name: "index_channel_zalo_oa_on_oa_id", unique: true
   end
 
@@ -2110,6 +2112,28 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_27_000001) do
     t.index ["inbox_id"], name: "index_working_hours_on_inbox_id"
   end
 
+  create_table "zbs_template_designs", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "inbox_id", null: false
+    t.bigint "created_by_id"
+    t.string "name", null: false
+    t.integer "template_type", default: 1, null: false
+    t.integer "tag", default: 1, null: false
+    t.jsonb "layout", default: {}, null: false
+    t.jsonb "params", default: [], null: false
+    t.text "note"
+    t.integer "status", default: 0, null: false
+    t.string "zalo_template_id"
+    t.text "rejection_reason"
+    t.string "preview_url"
+    t.datetime "submitted_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_zbs_template_designs_on_account_id"
+    t.index ["inbox_id", "zalo_template_id"], name: "index_zbs_template_designs_on_inbox_id_and_zalo_template_id", unique: true, where: "(zalo_template_id IS NOT NULL)"
+    t.index ["inbox_id"], name: "index_zbs_template_designs_on_inbox_id"
+  end
+
   add_foreign_key "account_llm_feature_models", "accounts", on_delete: :cascade
   add_foreign_key "account_llm_providers", "accounts", on_delete: :cascade
   add_foreign_key "account_llm_prompt_templates", "accounts", on_delete: :cascade
@@ -2145,6 +2169,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_27_000001) do
   add_foreign_key "ticket_webhooks", "accounts"
   add_foreign_key "ticket_webhooks", "pipelines"
   add_foreign_key "user_sessions", "users"
+  add_foreign_key "zbs_template_designs", "inboxes", on_delete: :cascade
   create_trigger("accounts_after_insert_row_tr", :generated => true, :compatibility => 1).
       on("accounts").
       after(:insert).

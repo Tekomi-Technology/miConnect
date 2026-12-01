@@ -17,6 +17,7 @@ import ContactDeleteModal from 'dashboard/modules/contact/ContactDeleteModal.vue
 import ComposeConversation from 'dashboard/components-next/NewConversation/ComposeConversation.vue';
 import NextButton from 'dashboard/components-next/button/Button.vue';
 import VoiceCallButton from 'dashboard/components-next/Contacts/VoiceCallButton.vue';
+import ZbsTemplateButton from 'dashboard/components-next/Contacts/ZbsTemplateButton.vue';
 import InlineInput from 'dashboard/components-next/inline-input/InlineInput.vue';
 import VipBadge from 'dashboard/components-next/Contacts/VipBadge.vue';
 
@@ -32,6 +33,7 @@ export default {
     ContactMergeModal,
     ContactDeleteModal,
     VoiceCallButton,
+    ZbsTemplateButton,
     InlineInput,
     VipBadge,
   },
@@ -367,6 +369,13 @@ export default {
           faded
           slate
           :tooltip-label="$t('CONTACT_PANEL.CALL')"
+        />
+        <ZbsTemplateButton
+          :phone="contact.phone_number"
+          :contact-id="contact.id"
+          :inbox-id="currentChat?.inbox_id"
+          icon="i-ph-paper-plane-tilt"
+          :tooltip-label="$t('ZBS_TEMPLATES.BUTTON')"
         />
         <NextButton
           v-tooltip.top-end="

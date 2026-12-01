@@ -6,9 +6,27 @@ class ZaloOa::SendOnZaloOaService < Base::SendOnChannelService
   end
 
   def perform_reply
+    return send_zbs_template if zbs_payload.present?
+
     message.attachments.present? ? send_attachments : send_text
   rescue ZaloOa::MessageSender::WindowError, ZaloOa::MessageSender::PermanentError => e
     message.update!(status: :failed, external_error: e.message)
+  end
+
+  # ZBS template messages are billed by Zalo and sit outside the consultation window, so they
+  # neither need nor update it.
+  def send_zbs_template
+    msg_id = ZaloOa::Client.send_zbs_template(
+      channel.valid_access_token,
+      **zbs_payload.slice('phone', 'template_id', 'template_data', 'tracking_id').symbolize_keys
+    )
+    message.update!(source_id: msg_id)
+  rescue ZaloOa::Client::Error => e
+    message.update!(status: :failed, external_error: e.zbs_description)
+  end
+
+  def zbs_payload
+    message.content_attributes['zbs']
   end
 
   def send_text

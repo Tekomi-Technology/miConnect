@@ -374,6 +374,15 @@ Rails.application.routes.draw do
           resources :inboxes, only: [:index, :show, :create, :update, :destroy] do
             resources :phone_extensions, only: [:index, :create, :update, :destroy], controller: 'inboxes/phone_extensions'
             resources :callbot_webhooks, only: [:index, :create, :update, :destroy], controller: 'inboxes/callbot_webhooks'
+            resources :zbs_templates, only: [:index], controller: 'inboxes/zbs_templates' do
+              post :sync, on: :collection
+            end
+            resources :zbs_messages, only: [:create], controller: 'inboxes/zbs_messages'
+            resource :zbs_report, only: [:show], controller: 'inboxes/zbs_reports'
+            resources :zbs_template_designs, only: [:index, :show, :create, :update, :destroy], controller: 'inboxes/zbs_template_designs' do
+              post :submit, on: :member
+              post :upload_image, on: :collection
+            end
             get :assignable_agents, on: :member
             get :campaigns, on: :member
             get :agent_bot, on: :member
