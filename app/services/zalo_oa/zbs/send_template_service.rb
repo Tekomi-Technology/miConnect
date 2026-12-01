@@ -7,7 +7,7 @@ class ZaloOa::Zbs::SendTemplateService
   # ZBS sends to the phone number linked to the customer's Zalo account, in 84xxxxxxxxx form.
   PHONE_FORMAT = /\A84\d{9}\z/
 
-  pattr_initialize [:inbox!, :contact!, :template_id!, :template_data!, :sender]
+  pattr_initialize [:inbox!, :contact!, :template_id!, :template_data!, :sender, :campaign]
 
   def perform
     @phone = normalized_phone
@@ -19,7 +19,8 @@ class ZaloOa::Zbs::SendTemplateService
       message_type: :outgoing,
       sender: sender,
       content: render_content(template, data),
-      content_attributes: { 'zbs' => zbs_attributes(template, data) }
+      content_attributes: { 'zbs' => zbs_attributes(template, data) },
+      additional_attributes: campaign ? { 'campaign_id' => campaign.id } : {}
     )
   end
 
@@ -51,7 +52,8 @@ class ZaloOa::Zbs::SendTemplateService
       account_id: inbox.account_id,
       inbox_id: inbox.id,
       contact_id: contact.id,
-      contact_inbox_id: contact_inbox.id
+      contact_inbox_id: contact_inbox.id,
+      campaign_id: campaign&.id
     )
   end
 

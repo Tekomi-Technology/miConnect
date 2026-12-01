@@ -610,6 +610,11 @@ const menuItems = computed(() => {
           label: t('SIDEBAR.WHATSAPP'),
           to: accountScopedRoute('campaigns_whatsapp_index'),
         },
+        {
+          name: 'Zalo ZBS',
+          label: t('SIDEBAR.ZALO_ZBS'),
+          to: accountScopedRoute('campaigns_zbs_index'),
+        },
       ],
     },
     {
