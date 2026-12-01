@@ -12,6 +12,9 @@ class Webhooks::ZaloOaEventsJob < MutexApplicationJob
   TEMPLATE_STATUS_EVENT = 'change_template_status'.freeze
   TEMPLATE_STATUSES = { 'PENDING_REVIEW' => :pending_review, 'ENABLE' => :enabled, 'REJECT' => :rejected, 'DISABLE' => :disabled }.freeze
 
+  # Customer answers to ZBS templates: quick-response buttons and service ratings.
+  TEMPLATE_RESPONSE_EVENTS = %w[user_click_response_button user_feedback].freeze
+
   # Follower and tag events from the OA management webhooks.
   FOLLOWER_EVENTS = %w[follow unfollow add_user_to_tag remove_user_from_tag].freeze
 
@@ -30,16 +33,25 @@ class Webhooks::ZaloOaEventsJob < MutexApplicationJob
     channel = find_channel(params)
     return if channel.blank? || channel.inbox.blank?
 
-    case params[:event_name].to_s
-    when 'user_submit_info' then ZaloOa::SharedInfoService.new(inbox: channel.inbox, params: params).perform
+    event_name = params[:event_name].to_s
+    service = event_service(event_name)
+    return service.new(inbox: channel.inbox, params: params).perform if service
+
+    case event_name
     when *DELIVERY_EVENTS then mark_delivered(channel.inbox, params)
     when TEMPLATE_STATUS_EVENT then update_template_status(channel, params)
-    when *FOLLOWER_EVENTS then ZaloOa::FollowEventService.new(inbox: channel.inbox, params: params).perform
     else receive_message(channel, params)
     end
   end
 
   private
+
+  def event_service(event_name)
+    return ZaloOa::SharedInfoService if event_name == 'user_submit_info'
+    return ZaloOa::Zbs::TemplateResponseService if TEMPLATE_RESPONSE_EVENTS.include?(event_name)
+
+    ZaloOa::FollowEventService if FOLLOWER_EVENTS.include?(event_name)
+  end
 
   def receive_message(channel, params)
     # Serialize per (inbox, user) so the first event creates the conversation and the rest append.

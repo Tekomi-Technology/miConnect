@@ -73,7 +73,8 @@
       "LOGO_DARK": "Logo for dark mode (PNG 400×96)",
       "IMAGE_SLOT": "Image (16:9, JPG or PNG)",
       "UPLOADING": "Uploading…",
-      "UPLOAD_ERROR": "Could not upload the image to Zalo"
+      "UPLOAD_ERROR": "Could not upload the image to Zalo",
+      "TEMPLATE_KIND": "Template kind"
     },
     "BLOCK_TYPES": {
       "TITLE": "Title",
@@ -118,7 +119,54 @@
       "SAMPLE": "Parameter <{name}> needs a sample value of at most {max} characters.",
       "IMAGE_SIZE": "The image must be at most 500 KB.",
       "LOGO_SHAPE": "The logo must be a PNG of exactly 400×96 pixels.",
-      "IMAGE_SHAPE": "The image must have a 16:9 ratio."
+      "IMAGE_SHAPE": "The image must have a 16:9 ratio.",
+      "PAYMENT": "Payment needs a bank, an account name and number (1–100 characters), an amount from 2,000 to 500,000,000 VND or a parameter, and a note of at most 90 characters.",
+      "VOUCHER": "Voucher needs a name (1–30 characters), a condition (1–40), an end date, and a code (1–25) or a parameter.",
+      "RATING": "Each rating level needs a title (1–50 characters), a thank-you message (1–100) and a description (1–200); questions are at most 100 characters.",
+      "RATING_BODY": "A rating template allows at most one paragraph."
+    },
+    "TYPES": {
+      "CUSTOM": "Custom",
+      "PAYMENT": "Payment request",
+      "VOUCHER": "Voucher",
+      "RATING": "Service rating"
+    },
+    "PAYMENT": {
+      "TITLE": "Payment details",
+      "HINT": "Zalo shows the bank account with a fixed \"Pay now\" button. The amount can be a fixed value from 2,000 to 500,000,000 VND or a parameter such as <amount>.",
+      "BANK": "Bank",
+      "BANK_PLACEHOLDER": "Select a bank",
+      "ACCOUNT_NAME": "Account name",
+      "ACCOUNT_NUMBER": "Account number",
+      "AMOUNT": "Amount (VND)",
+      "AMOUNT_PLACEHOLDER": "500000 or <amount>",
+      "NOTE": "Transfer note (optional)",
+      "NOTE_PLACEHOLDER": "Order payment or <transfer_note>",
+      "FIXED_BUTTON": "Pay now"
+    },
+    "VOUCHER": {
+      "TITLE": "Voucher details",
+      "HINT": "Zalo adds a fixed \"View details\" button for the voucher code. Dates and the code can be parameters such as <end_date> or <voucher_code>.",
+      "NAME": "Voucher name",
+      "CONDITION": "Condition",
+      "START_DATE": "Start date (optional)",
+      "END_DATE": "End date",
+      "DATE_PLACEHOLDER": "31/12/2026 or <end_date>",
+      "CODE": "Voucher code",
+      "CODE_PLACEHOLDER": "SALE70 or <voucher_code>"
+    },
+    "RATING": {
+      "TITLE": "Rating scale",
+      "HINT": "For each level, set what the customer sees after choosing it. Answers are comma-separated choices the customer can tick.",
+      "FIVE_STARS": "Five stars",
+      "FIVE_EMOTIONS": "Five emotions",
+      "THREE_EMOTIONS": "Three emotions",
+      "LEVEL": "Level {rate}",
+      "ITEM_TITLE": "Level title, for example \"Very satisfied\"",
+      "QUESTION": "Follow-up question (optional)",
+      "ANSWERS": "Answers, comma-separated (optional)",
+      "THANKS": "Thank-you message",
+      "DESCRIPTION": "Description"
     }
   }
 }

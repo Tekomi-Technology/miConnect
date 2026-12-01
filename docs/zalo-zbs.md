@@ -33,6 +33,15 @@ each OA is billed on its own ZBS account. No ZNS partner is involved.
   webhook: a rejected template shows the reason and can be edited and resubmitted, an approved one is
   synced and appears wherever a ZBS template is picked. The app webhook needs "Nhận sự kiện quản lý
   Message Template".
+- **Template kinds:** besides custom templates the designer builds payment requests (bank from Zalo's
+  BIN list, account, amount, transfer note; Zalo adds a fixed "Pay now" button), vouchers (name,
+  condition, dates, code) and service ratings (three or five levels with their follow-up texts). Each
+  kind only offers the tags and blocks Zalo allows for it. Quick-response templates cannot be created
+  through Zalo's API; make them in the ZBS account and send them from miConnect as usual.
+- **Customer answers:** when a customer taps a quick-response button or submits a rating on a template
+  sent from miConnect, the answer appears in that conversation as their reply to the template
+  (webhooks `user_click_response_button` and `user_feedback`, permission "Nhận sự kiện quản lý Message
+  Template").
 - **Usage report:** Campaigns → Zalo ZBS usage shows, per template and month, the messages by status
   and an estimated cost (messages Zalo accepted × template price at send time).
 
