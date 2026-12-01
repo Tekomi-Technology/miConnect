@@ -74,7 +74,9 @@
       "IMAGE_SLOT": "Image (16:9, JPG or PNG)",
       "UPLOADING": "Uploading…",
       "UPLOAD_ERROR": "Could not upload the image to Zalo",
-      "TEMPLATE_KIND": "Template kind"
+      "TEMPLATE_KIND": "Template kind",
+      "BUTTON_PHONE": "Phone number, for example 0901234567",
+      "BUTTON_MINI_APP": "Mini App link, for example https://zalo.me/s/1234567890/booking"
     },
     "BLOCK_TYPES": {
       "TITLE": "Title",
@@ -84,7 +86,9 @@
     "BUTTON_TYPES": {
       "WEBSITE": "Open website",
       "PHONE": "Call phone",
-      "OA_PAGE": "Open OA page"
+      "OA_PAGE": "Open OA page",
+      "MINI_APP": "Open your Zalo Mini App",
+      "OTHER_MINI_APP": "Open another web page or Mini App"
     },
     "TAGS": {
       "TRANSACTION": "Transaction",
