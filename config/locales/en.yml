@@ -338,6 +338,10 @@ en:
     tekomi:
       handoff: 'Transferring to another agent for further assistance.'
     messages:
+      zbs_response:
+        button: 'Tapped "%{data}" on the ZBS template'
+        rating: 'Rated the service %{rate}/%{scale}'
+        feedbacks: 'Feedback: %{feedbacks}'
       instagram_story_content: '%{story_sender} mentioned you in the story: '
       instagram_deleted_story_content: This story is no longer available.
       instagram_shared_story_content: 'Shared story'

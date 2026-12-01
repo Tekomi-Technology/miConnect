@@ -1,6 +1,7 @@
 # Sends a template designed in miConnect to Zalo for review: a draft is created, a template Zalo
 # rejected is edited and resubmitted. The designer stores its own simple layout (header, title,
-# paragraph/table blocks, buttons); this maps it to Zalo's header/body/footer components.
+# paragraph/table blocks, buttons, and the payment, voucher or rating block of those template types);
+# this maps it to Zalo's header/body/footer components.
 class ZaloOa::Zbs::TemplateSubmitService
   pattr_initialize [:design!]
 
@@ -49,10 +50,26 @@ class ZaloOa::Zbs::TemplateSubmitService
   end
 
   def body
-    [{ TITLE: { value: layout[:title] } }] + Array(layout[:blocks]).map do |block|
+    blocks = Array(layout[:blocks]).map do |block|
       next { TABLE: { rows: block[:rows].map { |row| row.slice(:title, :value) } } } if block[:type] == 'table'
 
       { PARAGRAPH: { value: block[:text] } }
+    end
+    [{ TITLE: { value: layout[:title] } }, *blocks, type_component].compact
+  end
+
+  # Template types 3, 4 and 5 end their body with their own component.
+  def type_component
+    case design.template_type
+    when 3 then { PAYMENT: layout[:payment].slice(:bank_code, :account_name, :bank_account, :amount, :note).compact_blank }
+    when 4 then { VOUCHER: layout[:voucher].slice(:name, :condition, :start_date, :end_date, :voucher_code).compact_blank }
+    when 5 then { RATING: { rating_type: 'csat', option: layout.dig(:rating, :option), items: rating_items } }
+    end
+  end
+
+  def rating_items
+    layout.dig(:rating, :items).map do |item|
+      item.slice(:rate, :title, :question, :thanks, :description).compact_blank.merge(answers: Array(item[:answers]).compact_blank).compact_blank
     end
   end
 
