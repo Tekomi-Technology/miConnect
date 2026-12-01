@@ -496,6 +496,14 @@
       "VIEW_CHAT_HISTORY": "View chat history",
       "GO_TO_CONVERSATION": "Go to conversation thread"
     },
+    "ZALO_OA_WINDOW": {
+      "REMAINING": "{hours}h {minutes}m",
+      "OPEN": "Free Zalo reply window: {time} left, {sent}/{limit} replies used.",
+      "NEAR": "Free Zalo reply window: {time} left, {sent}/{limit} replies used. Almost at the limit.",
+      "LIMIT": "All {limit} free replies in this window are used. Zalo may reject further replies until the customer messages again.",
+      "EXPIRED": "The 48-hour free reply window has closed. Zalo may reject regular replies until the customer messages again. Send a ZBS template instead.",
+      "NEVER": "The customer has not messaged this OA yet, so Zalo may reject regular replies. Send a ZBS template instead."
+    },
     "ZALO_SESSION_EXPIRED": {
       "MESSAGE": "The Zalo session for this inbox has ended, so messages cannot be sent or received. Scan the QR code again to reconnect.",
       "MESSAGE_AGENT": "The Zalo session for this inbox has ended, so messages cannot be sent or received. Ask an administrator to scan the QR code again.",
