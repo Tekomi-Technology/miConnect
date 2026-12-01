@@ -59,7 +59,7 @@ class ZaloOa::Client
       data = body['data']
       return nil if data.blank? || data['display_name'].blank?
 
-      { name: data['display_name'].to_s, avatar_url: data['avatar'].presence }
+      { name: data['display_name'].to_s, avatar_url: data['avatar'].presence, phone: data.dig('shared_info', 'phone').presence }
     end
 
     def send_request_user_info(access_token:, user_id:, title:, subtitle:, image_url: nil)

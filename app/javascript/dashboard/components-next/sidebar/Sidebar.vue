@@ -615,6 +615,11 @@ const menuItems = computed(() => {
           label: t('SIDEBAR.ZALO_ZBS'),
           to: accountScopedRoute('campaigns_zbs_index'),
         },
+        {
+          name: 'Zalo ZBS usage',
+          label: t('SIDEBAR.ZALO_ZBS_USAGE'),
+          to: accountScopedRoute('campaigns_zbs_usage'),
+        },
       ],
     },
     {

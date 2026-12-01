@@ -65,6 +65,7 @@ class ZaloOa::IncomingMessageService
   end
 
   def set_contact
+    link_zbs_messages
     @contact_inbox = ::ContactInboxWithContactBuilder.new(
       source_id: user_id,
       inbox: inbox,
@@ -73,6 +74,15 @@ class ZaloOa::IncomingMessageService
     @contact = @contact_inbox.contact
     profile = fetch_profile
     ::Avatar::AvatarFromUrlJob.perform_later(@contact, profile[:avatar_url]) if profile&.dig(:avatar_url).present? && !@contact.avatar.attached?
+  end
+
+  # A customer replying to a ZBS template can be new to us under their Zalo user id. When they have
+  # shared their phone with the OA, the reply joins the conversation the template was sent in.
+  def link_zbs_messages
+    return if inbox.contact_inboxes.exists?(source_id: user_id)
+
+    phone = fetch_profile&.dig(:phone)
+    ZaloOa::Zbs::ReplyLinker.new(inbox: inbox, user_id: user_id, phone: phone).perform if phone.present?
   end
 
   def contact_attributes

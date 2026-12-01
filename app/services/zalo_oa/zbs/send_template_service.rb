@@ -9,6 +9,12 @@ class ZaloOa::Zbs::SendTemplateService
 
   pattr_initialize [:inbox!, :contact!, :template_id!, :template_data!, :sender, :campaign]
 
+  # Returns the number in Zalo's 84xxxxxxxxx form, or nil when it is not a Vietnamese mobile number.
+  def self.normalize_phone(raw)
+    digits = raw.to_s.gsub(/\D/, '').sub(/\A0/, '84')
+    digits if PHONE_FORMAT.match?(digits)
+  end
+
   def perform
     @phone = normalized_phone
     template = find_template
@@ -31,10 +37,8 @@ class ZaloOa::Zbs::SendTemplateService
   def normalized_phone
     raise InvalidRequest, I18n.t('errors.zalo_oa.zbs.phone_missing') if contact.phone_number.blank?
 
-    digits = contact.phone_number.gsub(/\D/, '').sub(/\A0/, '84')
-    raise InvalidRequest, I18n.t('errors.zalo_oa.zbs.phone_invalid', phone: contact.phone_number) unless PHONE_FORMAT.match?(digits)
-
-    digits
+    self.class.normalize_phone(contact.phone_number) ||
+      raise(InvalidRequest, I18n.t('errors.zalo_oa.zbs.phone_invalid', phone: contact.phone_number))
   end
 
   # Customers found through Zalo already have a contact inbox keyed by their Zalo user id; reuse it so
@@ -70,6 +74,7 @@ class ZaloOa::Zbs::SendTemplateService
       'template_name' => template['name'],
       'template_data' => data,
       'phone' => phone,
+      'price' => template['price'],
       'tracking_id' => SecureRandom.hex(16)
     }
   end

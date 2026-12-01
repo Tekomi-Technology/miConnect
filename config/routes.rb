@@ -378,6 +378,7 @@ Rails.application.routes.draw do
               post :sync, on: :collection
             end
             resources :zbs_messages, only: [:create], controller: 'inboxes/zbs_messages'
+            resource :zbs_report, only: [:show], controller: 'inboxes/zbs_reports'
             get :assignable_agents, on: :member
             get :campaigns, on: :member
             get :agent_bot, on: :member

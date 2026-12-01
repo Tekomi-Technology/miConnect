@@ -188,6 +188,21 @@
             "ERROR_MESSAGE": "There was an error. Please try again."
           }
         }
+      },
+      "REPORT": {
+        "HEADER_TITLE": "Zalo ZBS usage",
+        "DESCRIPTION": "ZBS template messages sent from this inbox in the selected month (Vietnam time). The cost is an estimate: messages Zalo accepted times the template price when they were sent. Zalo's invoice is authoritative.",
+        "EMPTY": "No ZBS template messages were sent in this month.",
+        "LOAD_ERROR": "Could not load the ZBS usage report",
+        "TOTAL_ROW": "Total",
+        "COLUMNS": {
+          "TEMPLATE": "Template",
+          "TOTAL": "Messages",
+          "SENT": "Sent",
+          "DELIVERED": "Delivered",
+          "FAILED": "Failed",
+          "COST": "Estimated cost (VND)"
+        }
       }
     },
     "WHATSAPP": {

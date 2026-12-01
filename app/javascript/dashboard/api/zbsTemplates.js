@@ -21,6 +21,12 @@ class ZbsTemplatesAPI extends ApiClient {
       template_data: templateData,
     });
   }
+
+  getReport(inboxId, month) {
+    return axios.get(`${this.url}/${inboxId}/zbs_report`, {
+      params: { month },
+    });
+  }
 }
 
 export default new ZbsTemplatesAPI();
