@@ -1,5 +1,12 @@
 {
   "CONTACT_PANEL": {
+    "ZALO_OA_FOLLOW": {
+      "TITLE": "Zalo OA follower",
+      "FOLLOWING": "Follows this OA",
+      "FOLLOWING_SINCE": "Follows this OA since {date}",
+      "NOT_FOLLOWING": "Does not follow this OA",
+      "UNFOLLOWED_AT": "Unfollowed this OA on {date}"
+    },
     "NOT_AVAILABLE": "Not Available",
     "EMAIL_ADDRESS": "Email Address",
     "PHONE_NUMBER": "Phone number",

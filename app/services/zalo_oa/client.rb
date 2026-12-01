@@ -59,7 +59,22 @@ class ZaloOa::Client
       data = body['data']
       return nil if data.blank? || data['display_name'].blank?
 
-      { name: data['display_name'].to_s, avatar_url: data['avatar'].presence, phone: data.dig('shared_info', 'phone').presence }
+      {
+        name: data['display_name'].to_s,
+        avatar_url: data['avatar'].presence,
+        phone: data.dig('shared_info', 'phone').presence,
+        follower: data['user_is_follower'],
+        tags: Array(data.dig('tags_and_notes_info', 'tag_names'))
+      }
+    end
+
+    # Tags the user on the OA; Zalo creates the tag when it does not exist yet.
+    def tag_follower(access_token, user_id, tag_name)
+      post_oa('/v2.0/oa/tag/tagfollower', access_token, user_id: user_id.to_i, tag_name: tag_name)
+    end
+
+    def untag_follower(access_token, user_id, tag_name)
+      post_oa('/v2.0/oa/tag/rmfollowerfromtag', access_token, user_id: user_id.to_i, tag_name: tag_name)
     end
 
     def send_request_user_info(access_token:, user_id:, title:, subtitle:, image_url: nil)
@@ -130,6 +145,15 @@ class ZaloOa::Client
     end
 
     private
+
+    def post_oa(path, access_token, body)
+      response = HTTParty.post(
+        "#{API_BASE}#{path}",
+        headers: { 'access_token' => access_token, 'Content-Type' => 'application/json' },
+        body: body.to_json
+      )
+      zbs_data(response)
+    end
 
     def post_zbs(path, access_token, body)
       response = HTTParty.post(

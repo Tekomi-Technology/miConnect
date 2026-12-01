@@ -73,6 +73,24 @@ export default {
     additionalAttributes() {
       return this.contact.additional_attributes || {};
     },
+    // Follow status the Zalo OA of the open conversation reported for this contact.
+    zaloOaFollow() {
+      const follow =
+        this.additionalAttributes.zalo_oa_follow?.[this.currentChat?.inbox_id];
+      if (!follow) return '';
+      if (!follow.following) {
+        return follow.changed_at
+          ? this.$t('CONTACT_PANEL.ZALO_OA_FOLLOW.UNFOLLOWED_AT', {
+              date: new Date(follow.changed_at).toLocaleDateString(),
+            })
+          : this.$t('CONTACT_PANEL.ZALO_OA_FOLLOW.NOT_FOLLOWING');
+      }
+      return follow.changed_at
+        ? this.$t('CONTACT_PANEL.ZALO_OA_FOLLOW.FOLLOWING_SINCE', {
+            date: new Date(follow.changed_at).toLocaleDateString(),
+          })
+        : this.$t('CONTACT_PANEL.ZALO_OA_FOLLOW.FOLLOWING');
+    },
     location() {
       const {
         country = '',
@@ -336,6 +354,13 @@ export default {
                   },
                 })
             "
+          />
+          <ContactInfoRow
+            v-if="zaloOaFollow"
+            :value="zaloOaFollow"
+            icon="people"
+            emoji="💙"
+            :title="$t('CONTACT_PANEL.ZALO_OA_FOLLOW.TITLE')"
           />
           <ContactInfoRow
             v-if="location || additionalAttributes.location"
