@@ -23,5 +23,102 @@
     "SENT": "ZBS template queued for sending. Its status appears in the conversation.",
     "SEND_ERROR": "Could not send the ZBS template",
     "LOAD_ERROR": "Could not load ZBS templates"
+  },
+  "ZBS_DESIGNER": {
+    "STATUS": {
+      "DRAFT": "Draft",
+      "PENDING_REVIEW": "Waiting for Zalo review",
+      "ENABLED": "Approved",
+      "REJECTED": "Rejected",
+      "DISABLED": "Disabled"
+    },
+    "LIST": {
+      "HEADER_TITLE": "Zalo ZBS templates",
+      "DESCRIPTION": "Design your own ZBS templates. Submitting sends a template to Zalo for review; once approved it appears wherever you pick a ZBS template.",
+      "NEW": "New template",
+      "EMPTY": "No templates designed for this inbox yet.",
+      "EDIT": "Edit",
+      "VIEW": "View",
+      "DELETED": "Template deleted",
+      "REJECTED_REASON": "Zalo rejected it: {reason}",
+      "ZALO_ID": "Zalo template ID: {id}"
+    },
+    "EDITOR": {
+      "NEW_TITLE": "New ZBS template",
+      "EDIT_TITLE": "ZBS template",
+      "HINT": "Write <param_name> where a value changes for each customer, for example <customer_name>. Each parameter gets a type and a sample value that Zalo reviews. Zalo needs a logo or an image, one title, up to 4 paragraphs and 1 table.",
+      "NAME": "Template name",
+      "TAG": "Template type",
+      "BLOCKS": "Content",
+      "ROW_TITLE": "Label",
+      "ROW_VALUE": "Value",
+      "ADD_ROW": "Add row",
+      "BUTTONS": "Buttons",
+      "BUTTON_TITLE": "Button text",
+      "BUTTON_CONTENT": "Link or phone number",
+      "ADD_BUTTON": "Add button",
+      "PARAMS": "Parameters",
+      "SAMPLE_VALUE": "Sample value",
+      "NOTE": "Note for the Zalo reviewer",
+      "PREVIEW": "Preview on Zalo",
+      "SAVE_DRAFT": "Save draft",
+      "SUBMIT": "Submit to Zalo",
+      "SAVED": "Draft saved",
+      "SUBMITTED": "Template sent to Zalo for review",
+      "SAVE_ERROR": "Could not save the template",
+      "HEADER": "Header",
+      "HEADER_LOGO": "Logo",
+      "HEADER_IMAGE": "Image",
+      "LOGO_LIGHT": "Logo for light mode (PNG 400×96)",
+      "LOGO_DARK": "Logo for dark mode (PNG 400×96)",
+      "IMAGE_SLOT": "Image (16:9, JPG or PNG)",
+      "UPLOADING": "Uploading…",
+      "UPLOAD_ERROR": "Could not upload the image to Zalo"
+    },
+    "BLOCK_TYPES": {
+      "TITLE": "Title",
+      "PARAGRAPH": "Paragraph",
+      "TABLE": "Table"
+    },
+    "BUTTON_TYPES": {
+      "WEBSITE": "Open website",
+      "PHONE": "Call phone",
+      "OA_PAGE": "Open OA page"
+    },
+    "TAGS": {
+      "TRANSACTION": "Transaction",
+      "CUSTOMER_CARE": "Customer care",
+      "PROMOTION": "Promotion"
+    },
+    "PARAM_TYPES": {
+      "CUSTOMER_NAME": "Customer name",
+      "PHONE": "Phone number",
+      "ADDRESS": "Address",
+      "CODE": "Code",
+      "LABEL": "Custom label",
+      "STATUS": "Transaction status",
+      "CONTACT": "Contact info",
+      "GENDER": "Title / gender",
+      "PRODUCT": "Product or brand",
+      "QUANTITY": "Quantity or amount",
+      "TIME": "Time",
+      "URL": "URL",
+      "CURRENCY": "Amount in VND",
+      "TRANSFER_NOTE": "Bank transfer note"
+    },
+    "RULES": {
+      "NAME": "Template name must be 10–60 characters.",
+      "HEADER": "Upload both logos (light and dark), or the image.",
+      "TITLE": "Title must be 9–65 characters.",
+      "PARAGRAPH": "Each paragraph must be 9–400 characters.",
+      "TABLE_ROWS": "A table needs 2–8 rows.",
+      "TABLE_CELLS": "Table labels must be 3–36 characters and values 3–90 characters.",
+      "IMAGE_BUTTON": "A template with an image needs at least one button.",
+      "BUTTON": "Button text must be 5–30 characters and each button needs a link or phone number.",
+      "SAMPLE": "Parameter <{name}> needs a sample value of at most {max} characters.",
+      "IMAGE_SIZE": "The image must be at most 500 KB.",
+      "LOGO_SHAPE": "The logo must be a PNG of exactly 400×96 pixels.",
+      "IMAGE_SHAPE": "The image must have a 16:9 ratio."
+    }
   }
 }

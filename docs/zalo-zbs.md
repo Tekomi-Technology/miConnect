@@ -25,6 +25,14 @@ each OA is billed on its own ZBS account. No ZNS partner is involved.
   campaign only starts between 07:00 and 22:00 Vietnam time (Zalo rejects night sends, error -133).
 - **Automation:** the "Send Zalo ZBS template" action sends to the conversation's contact through the
   chosen Zalo OA inbox. Parameters accept `{{contact.*}}` and `{{conversation.*}}`.
+- **Design your own templates:** Campaigns → Zalo ZBS templates. Build a custom template from a logo
+  (light and dark PNG, 400×96) or a 16:9 image, one title, up to 4 paragraphs and 1 table, and up to 2
+  buttons; write `<param_name>` where a value changes per customer and give each parameter a type and a
+  sample value. "Submit to Zalo" uploads it through Zalo's create-template API (100 requests per day;
+  Zalo marks this API as under review). Zalo's verdict arrives on the `change_template_status`
+  webhook: a rejected template shows the reason and can be edited and resubmitted, an approved one is
+  synced and appears wherever a ZBS template is picked. The app webhook needs "Nhận sự kiện quản lý
+  Message Template".
 - **Usage report:** Campaigns → Zalo ZBS usage shows, per template and month, the messages by status
   and an estimated cost (messages Zalo accepted × template price at send time).
 

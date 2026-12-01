@@ -160,6 +160,7 @@ en:
         template_not_found: 'This ZBS template is not among the approved templates synced for this inbox. Sync templates and try again.'
         phone_missing: 'The contact has no phone number. ZBS template messages are sent to the phone number linked to the customer Zalo account.'
         phone_invalid: 'The phone number %{phone} is not a valid Vietnamese mobile number for ZBS.'
+        design_locked: 'This template is waiting for or already passed Zalo review and can no longer be changed. Create a new template instead.'
         codes:
           '-108': 'Invalid phone number.'
           '-109': 'Invalid template ID.'

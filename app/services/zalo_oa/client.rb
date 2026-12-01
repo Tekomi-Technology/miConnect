@@ -109,19 +109,44 @@ class ZaloOa::Client
     # Returns Zalo's msg_id. tracking_id is required by Zalo and comes back on the delivery webhook.
     def send_zbs_template(access_token, phone:, template_id:, template_data:, tracking_id:)
       Rails.logger.info("[ZBS] POST /message/template template_id=#{template_id} tracking_id=#{tracking_id}")
+      body = { phone: phone, template_id: template_id, template_data: template_data, tracking_id: tracking_id }
+      post_zbs('/message/template', access_token, body)['msg_id'].to_s
+    end
+
+    # Submits a template for Zalo review; returns template_id, status, preview_url and prices.
+    def create_zbs_template(access_token, template)
+      post_zbs('/template/create', access_token, template)
+    end
+
+    # Resubmits a template Zalo rejected (Zalo only allows editing REJECT templates).
+    def edit_zbs_template(access_token, template_id, template)
+      post_zbs('/template/edit', access_token, template.merge(template_id: template_id))
+    end
+
+    # Uploads a logo (PNG 400x96) or image (16:9) for a template, at most 500 KB; returns its media_id.
+    def upload_zbs_image(access_token, file)
+      response = HTTParty.post("#{ZBS_BASE}/upload/image", headers: { 'access_token' => access_token }, body: { file: file })
+      zbs_data(response)['media_id'].to_s
+    end
+
+    private
+
+    def post_zbs(path, access_token, body)
       response = HTTParty.post(
-        "#{ZBS_BASE}/message/template",
+        "#{ZBS_BASE}#{path}",
         headers: { 'access_token' => access_token, 'Content-Type' => 'application/json' },
-        body: { phone: phone, template_id: template_id, template_data: template_data, tracking_id: tracking_id }.to_json
+        body: body.to_json
       )
+      zbs_data(response)
+    end
+
+    def zbs_data(response)
       body = response.parsed_response
       raise Error, "HTTP #{response.code}" unless body.is_a?(Hash)
       raise Error.new(body['message'], code: body['error'].to_i) unless body['error'].to_i.zero?
 
-      body.dig('data', 'msg_id').to_s
+      body['data'] || {}
     end
-
-    private
 
     # The app secret travels in a `secret_key` header, not the form body.
     def request_token(app_secret, fields)
