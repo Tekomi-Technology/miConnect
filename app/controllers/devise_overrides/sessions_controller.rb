@@ -16,6 +16,8 @@ class DeviseOverrides::SessionsController < DeviseTokenAuth::SessionsController
     return handle_sso_authentication if sso_authentication_request?
 
     user = find_user_for_authentication
+    # Reject here: falling through to `super` would let Devise sign the user in on another tenant's host.
+    return render_unknown_tenant if user && !user_belongs_to_host_tenant?(user)
     return render_tenant_branding_access_denied if user && !tenant_branding_access_allowed?(user)
     return handle_mfa_required(user) if user&.mfa_enabled?
     return if user && enforce_session_limit_for_password_login(user)
@@ -63,7 +65,6 @@ class DeviseOverrides::SessionsController < DeviseTokenAuth::SessionsController
     user = User.from_email(normalized_email)
     return nil unless user&.valid_password?(params[:password])
     return nil unless user.active_for_authentication?
-    return nil unless user_belongs_to_host_tenant?(user)
 
     user
   end
