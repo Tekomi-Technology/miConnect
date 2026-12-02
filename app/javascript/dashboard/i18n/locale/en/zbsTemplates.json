@@ -2,7 +2,6 @@
   "ZBS_TEMPLATES": {
     "BUTTON": "Send ZBS template",
     "TITLE": "Send Zalo ZBS template",
-    "DESCRIPTION": "Send an approved Zalo ZBS template to the phone number of this contact. Zalo charges the OA for every message sent.",
     "INBOX_LABEL": "Zalo OA inbox",
     "TEMPLATE_LABEL": "Template",
     "TEMPLATE_PLACEHOLDER": "Select a template",
