@@ -174,7 +174,6 @@ const sendTemplate = async () => {
   <Dialog
     ref="dialogRef"
     :title="t('ZBS_TEMPLATES.TITLE')"
-    :description="t('ZBS_TEMPLATES.DESCRIPTION')"
     :confirm-button-label="t('ZBS_TEMPLATES.SEND')"
     :is-loading="isSending"
     :disable-confirm-button="!selectedTemplate || !phone"
