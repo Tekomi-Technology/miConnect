@@ -42,7 +42,8 @@
       "ZALO_ID": "ID mẫu trên Zalo: {id}",
       "PRESETS_TITLE": "Mẫu có sẵn",
       "USE": "Dùng mẫu này",
-      "YOUR_TEMPLATES": "Mẫu của hộp thư này"
+      "YOUR_TEMPLATES": "Mẫu của hộp thư này",
+      "ALL": "Tất cả"
     },
     "EDITOR": {
       "HINT": "Nội dung đã được soạn sẵn theo đúng quy định của Zalo. Anh/chị chỉ cần thêm logo hoặc ảnh và nơi mỗi nút dẫn tới; các giá trị trong <ngoặc nhọn> được điền theo từng khách khi gửi.",
@@ -145,7 +146,9 @@
       "ACCOUNT_NAME": "Tên tài khoản",
       "ACCOUNT_NUMBER": "Số tài khoản",
       "VOUCHER_NAME": "Tên voucher",
-      "VOUCHER_CONDITION": "Điều kiện voucher"
+      "VOUCHER_CONDITION": "Điều kiện voucher",
+      "OA_NAME": "Tên OA của bạn",
+      "CURRENCY": "đ"
     }
   }
 }
