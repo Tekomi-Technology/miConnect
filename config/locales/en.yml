@@ -950,9 +950,7 @@ en:
         description: 'Generates a tagline for the customer-facing widget.'
   super_admin:
     tenant_branding_profiles:
-      provisioning_started: 'DNS provisioning has been queued.'
       disable_before_removal: 'Disable the branding profile before removing its DNS record.'
-      provision_now: 'Provision DNS now'
     color_field:
       default: 'Default'
       custom: 'Pick a custom color'

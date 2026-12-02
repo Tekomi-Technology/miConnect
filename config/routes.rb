@@ -864,9 +864,7 @@ Rails.application.routes.draw do
         post :update_license, on: :member
         post :save_license, on: :member
       end
-      resources :tenant_branding_profiles, except: [:destroy] do
-        post :provision, on: :member
-      end
+      resources :tenant_branding_profiles, except: [:destroy]
       resources :users, only: [:index, :new, :create, :show, :edit, :update, :destroy] do
         delete :avatar, on: :member, action: :destroy_avatar
         post :resend_confirmation, on: :member

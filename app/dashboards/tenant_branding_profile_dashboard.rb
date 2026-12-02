@@ -21,12 +21,7 @@ class TenantBrandingProfileDashboard < Administrate::BaseDashboard
       contrast_with: :sidebar_color,
       preview: true
     ),
-    origin_ip: Field::String,
     enabled: Field::Boolean,
-    provisioning_status: Field::String,
-    cloudflare_dns_record_id: Field::String,
-    provisioning_error: Field::Text,
-    provisioned_at: Field::DateTime,
     logo: Field::ActiveStorage,
     logo_dark: Field::ActiveStorage,
     favicon: Field::ActiveStorage,
@@ -34,20 +29,18 @@ class TenantBrandingProfileDashboard < Administrate::BaseDashboard
     updated_at: Field::DateTime
   }.freeze
 
-  COLLECTION_ATTRIBUTES = %i[account subdomain brand_name origin_ip provisioning_status enabled].freeze
+  COLLECTION_ATTRIBUTES = %i[account subdomain brand_name enabled].freeze
 
   SHOW_PAGE_ATTRIBUTES = %i[
-    id account subdomain brand_name tagline primary_color sidebar_color sidebar_text_color origin_ip enabled provisioning_status
-    cloudflare_dns_record_id provisioning_error provisioned_at logo logo_dark favicon created_at updated_at
+    id account subdomain brand_name tagline primary_color sidebar_color sidebar_text_color enabled
+    logo logo_dark favicon created_at updated_at
   ].freeze
 
   FORM_ATTRIBUTES = %i[
-    account subdomain brand_name tagline primary_color sidebar_color sidebar_text_color origin_ip enabled logo logo_dark favicon
+    account subdomain brand_name tagline primary_color sidebar_color sidebar_text_color enabled logo logo_dark favicon
   ].freeze
 
   COLLECTION_FILTERS = {
-    active: ->(resources) { resources.where(provisioning_status: 'active') },
-    failed: ->(resources) { resources.where(provisioning_status: 'failed') },
     enabled: ->(resources) { resources.where(enabled: true) }
   }.freeze
 

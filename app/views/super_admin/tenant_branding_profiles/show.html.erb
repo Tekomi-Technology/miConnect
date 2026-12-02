@@ -4,10 +4,6 @@
   <header class="flex flex-wrap gap-4 justify-between items-center">
     <h1 class="text-2xl font-bold text-slate-800"><%= content_for(:title) %></h1>
     <div class="flex flex-wrap gap-3 items-center">
-      <%= button_to t('super_admin.tenant_branding_profiles.provision_now'),
-                    provision_super_admin_tenant_branding_profile_path(page.resource),
-                    method: :post,
-                    class: 'inline-flex items-center px-3.5 py-2 text-sm font-semibold text-white rounded-lg bg-woot-500 hover:bg-woot-600' %>
       <%= link_to t('administrate.actions.edit'), [:edit, namespace, page.resource],
                   class: 'inline-flex items-center px-3.5 py-2 text-sm font-semibold text-white rounded-lg bg-woot-500 hover:bg-woot-600' %>
     </div>

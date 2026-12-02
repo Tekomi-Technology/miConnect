@@ -1,7 +1,4 @@
-require 'ipaddr'
-
 class TenantBrandingProfile < ApplicationRecord
-  PROVISIONING_STATUSES = %w[pending provisioning active failed].freeze
   RESERVED_SUBDOMAINS = %w[api app mail smtp www].freeze
   HEX_COLOR_FORMAT = /\A#[0-9A-F]{6}\z/i
 
@@ -15,20 +12,17 @@ class TenantBrandingProfile < ApplicationRecord
   normalizes :sidebar_color, :sidebar_text_color, with: ->(value) { value.presence }
 
   validates :account_id, uniqueness: true
-  validates :brand_name, :origin_ip, :subdomain, presence: true
+  # DNS is not managed here: a DNS-only wildcard record *.<base domain> points every subdomain at the VPS.
+  validates :brand_name, :subdomain, presence: true
   validates :primary_color, format: { with: HEX_COLOR_FORMAT }
   validates :sidebar_color, :sidebar_text_color, format: { with: HEX_COLOR_FORMAT }, allow_nil: true
-  validates :provisioning_status, inclusion: { in: PROVISIONING_STATUSES }
   validates :subdomain,
             format: { with: /\A[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\z/ },
             exclusion: { in: RESERVED_SUBDOMAINS },
             uniqueness: { case_sensitive: false }
-  validate :origin_ip_must_be_ipv4
   validate :hostname_must_not_be_canonical
   validate :hostname_must_not_conflict_with_help_center
   validate :branding_assets_must_be_images
-
-  after_commit :enqueue_dns_provisioning, on: %i[create update], if: :dns_provisioning_required?
 
   scope :enabled, -> { where(enabled: true) }
 
@@ -53,13 +47,6 @@ class TenantBrandingProfile < ApplicationRecord
     self.subdomain = value.delete_suffix(suffix)
   end
 
-  def origin_ip_must_be_ipv4
-    address = IPAddr.new(origin_ip.to_s)
-    errors.add(:origin_ip, 'must be a public IPv4 address') unless address.ipv4? && !address.private? && !address.loopback?
-  rescue IPAddr::InvalidAddressError
-    errors.add(:origin_ip, 'must be a valid IPv4 address')
-  end
-
   def hostname_must_not_conflict_with_help_center
     errors.add(:subdomain, 'is already used by a Help Center custom domain') if Portal.exists?(custom_domain: hostname)
   end
@@ -81,13 +68,5 @@ class TenantBrandingProfile < ApplicationRecord
 
       errors.add(attachment_name, 'must be a PNG, WebP, JPEG, SVG, or ICO image')
     end
-  end
-
-  def dns_provisioning_required?
-    enabled? && (previous_changes.key?('id') || previous_changes.keys.intersect?(%w[subdomain origin_ip enabled]))
-  end
-
-  def enqueue_dns_provisioning
-    TenantBranding::ProvisionDnsJob.perform_later(id)
   end
 end
