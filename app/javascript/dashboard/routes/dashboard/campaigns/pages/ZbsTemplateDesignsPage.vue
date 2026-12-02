@@ -46,12 +46,46 @@ const statusLabel = status =>
 const isEditable = design => ['draft', 'rejected'].includes(design.status);
 
 const presetKey = preset => preset.key.toUpperCase();
-const tagLabel = tag =>
-  ({
-    1: t('ZBS_DESIGNER.TAGS.TRANSACTION'),
-    2: t('ZBS_DESIGNER.TAGS.CUSTOMER_CARE'),
-    3: t('ZBS_DESIGNER.TAGS.PROMOTION'),
-  })[tag];
+// Each Zalo tag gets one colour across the card: transaction, customer care, promotion. Blue and
+// teal are both the miConnect brand colour, so transaction uses violet.
+const TAGS = computed(() => ({
+  1: {
+    label: t('ZBS_DESIGNER.TAGS.TRANSACTION'),
+    strip: 'bg-n-violet-9',
+    soft: 'bg-n-violet-3 text-n-violet-11',
+  },
+  2: {
+    label: t('ZBS_DESIGNER.TAGS.CUSTOMER_CARE'),
+    strip: 'bg-n-teal-9',
+    soft: 'bg-n-teal-3 text-n-teal-11',
+  },
+  3: {
+    label: t('ZBS_DESIGNER.TAGS.PROMOTION'),
+    strip: 'bg-n-ruby-9',
+    soft: 'bg-n-ruby-3 text-n-ruby-11',
+  },
+}));
+const PRESET_ICONS = {
+  appointment_confirmation: 'i-lucide-calendar-check',
+  order_confirmation: 'i-lucide-receipt',
+  progress_update: 'i-lucide-refresh-cw',
+  payment_request: 'i-lucide-credit-card',
+  service_completed: 'i-lucide-shield-check',
+  periodic_reminder: 'i-lucide-alarm-clock',
+  service_rating: 'i-lucide-star',
+  loyalty_voucher: 'i-lucide-gift',
+  quote: 'i-lucide-file-text',
+};
+const tagFilter = ref(0);
+const filteredPresets = computed(() =>
+  presets.value.filter(
+    preset => !tagFilter.value || preset.tag === tagFilter.value
+  )
+);
+const filterOptions = computed(() => [
+  { value: 0, label: t('ZBS_DESIGNER.LIST.ALL') },
+  ...[1, 2, 3].map(tag => ({ value: tag, label: TAGS.value[tag].label })),
+]);
 
 const loadDesigns = async () => {
   if (!selectedInboxId.value) return;
@@ -101,7 +135,7 @@ watch(selectedInboxId, loadDesigns, { immediate: true });
   <section class="flex flex-col w-full h-full overflow-hidden bg-n-surface-1">
     <header class="px-6">
       <div
-        class="flex flex-wrap items-center justify-between w-full max-w-5xl gap-3 py-5 mx-auto"
+        class="flex flex-wrap items-center justify-between w-full max-w-6xl gap-3 py-5 mx-auto"
       >
         <span class="text-heading-1 text-n-slate-12">
           {{ t('ZBS_DESIGNER.LIST.HEADER_TITLE') }}
@@ -114,7 +148,7 @@ watch(selectedInboxId, loadDesigns, { immediate: true });
       </div>
     </header>
     <main class="flex-1 px-6 overflow-y-auto">
-      <div class="flex flex-col w-full max-w-5xl gap-3 py-4 mx-auto">
+      <div class="flex flex-col w-full max-w-6xl gap-3 py-4 mx-auto">
         <p class="mb-0 text-sm text-n-slate-11">
           {{ t('ZBS_DESIGNER.LIST.DESCRIPTION') }}
         </p>
@@ -122,40 +156,70 @@ watch(selectedInboxId, loadDesigns, { immediate: true });
           <Spinner />
         </div>
         <template v-else>
-          <span class="mt-2 text-sm font-medium text-n-slate-12">
-            {{ t('ZBS_DESIGNER.LIST.PRESETS_TITLE') }}
-          </span>
-          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="flex flex-wrap items-center justify-between gap-3 mt-2">
+            <span class="text-base font-semibold text-n-slate-12">
+              {{ t('ZBS_DESIGNER.LIST.PRESETS_TITLE') }}
+            </span>
+            <div class="flex flex-wrap gap-1.5">
+              <button
+                v-for="option in filterOptions"
+                :key="option.value"
+                type="button"
+                class="px-3 py-1 text-xs border rounded-full"
+                :class="
+                  tagFilter === option.value
+                    ? 'bg-n-slate-12 border-n-slate-12 text-n-slate-1'
+                    : 'border-n-weak text-n-slate-11 hover:bg-n-alpha-1'
+                "
+                @click="tagFilter = option.value"
+              >
+                {{ option.label }}
+              </button>
+            </div>
+          </div>
+          <div class="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <div
-              v-for="preset in presets"
+              v-for="preset in filteredPresets"
               :key="preset.key"
-              class="flex flex-col gap-2 p-4 border rounded-xl border-n-weak"
+              class="flex flex-col overflow-hidden transition-shadow border shadow-sm rounded-2xl border-n-weak bg-n-solid-1 hover:shadow-md"
             >
-              <div class="flex items-start justify-between gap-2">
-                <span class="text-sm font-medium text-n-slate-12">
-                  {{ t(`ZBS_DESIGNER.PRESETS.${presetKey(preset)}.NAME`) }}
-                </span>
+              <span class="h-1" :class="TAGS[preset.tag].strip" />
+              <div class="flex items-start gap-3 px-4 pt-3.5 pb-3">
                 <span
-                  class="px-2 py-0.5 text-xs rounded-md shrink-0 bg-n-alpha-2 text-n-slate-11"
+                  class="flex items-center justify-center rounded-lg size-9 shrink-0"
+                  :class="TAGS[preset.tag].soft"
                 >
-                  {{ tagLabel(preset.tag) }}
+                  <span class="size-5" :class="PRESET_ICONS[preset.key]" />
+                </span>
+                <div class="flex flex-col flex-1 min-w-0 gap-0.5">
+                  <span class="text-sm font-semibold text-n-slate-12">
+                    {{ t(`ZBS_DESIGNER.PRESETS.${presetKey(preset)}.NAME`) }}
+                  </span>
+                  <span class="text-xs text-n-slate-11">
+                    {{
+                      t(`ZBS_DESIGNER.PRESETS.${presetKey(preset)}.DESCRIPTION`)
+                    }}
+                  </span>
+                </div>
+                <span
+                  class="px-2 py-0.5 text-xs font-medium rounded-full shrink-0"
+                  :class="TAGS[preset.tag].soft"
+                >
+                  {{ TAGS[preset.tag].label }}
                 </span>
               </div>
-              <p class="mb-0 text-xs text-n-slate-11">
-                {{ t(`ZBS_DESIGNER.PRESETS.${presetKey(preset)}.DESCRIPTION`) }}
-              </p>
-              <div class="flex-1 p-3 rounded-2xl bg-n-alpha-1">
+              <div class="px-3">
                 <ZbsPresetPreview :preset="preset" />
               </div>
-              <Button
-                :label="t('ZBS_DESIGNER.LIST.USE')"
-                size="sm"
-                slate
-                faded
-                class="self-start"
-                :disabled="!selectedInboxId"
-                @click="usePreset(preset)"
-              />
+              <div class="p-4">
+                <Button
+                  :label="t('ZBS_DESIGNER.LIST.USE')"
+                  teal
+                  class="justify-center w-full"
+                  :disabled="!selectedInboxId"
+                  @click="usePreset(preset)"
+                />
+              </div>
             </div>
           </div>
           <span class="mt-4 text-sm font-medium text-n-slate-12">

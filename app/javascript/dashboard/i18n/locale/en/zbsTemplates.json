@@ -42,7 +42,8 @@
       "ZALO_ID": "Zalo template ID: {id}",
       "PRESETS_TITLE": "Ready-made templates",
       "USE": "Use this template",
-      "YOUR_TEMPLATES": "This inbox's templates"
+      "YOUR_TEMPLATES": "This inbox's templates",
+      "ALL": "All"
     },
     "EDITOR": {
       "HINT": "The wording is written for you and follows Zalo's rules. Add your logo or image and where each button leads; the values in <angle brackets> are filled in per customer when you send.",
@@ -145,7 +146,9 @@
       "ACCOUNT_NAME": "Account name",
       "ACCOUNT_NUMBER": "Account number",
       "VOUCHER_NAME": "Voucher name",
-      "VOUCHER_CONDITION": "Voucher condition"
+      "VOUCHER_CONDITION": "Voucher condition",
+      "OA_NAME": "Your OA name",
+      "CURRENCY": "VND"
     }
   }
 }
