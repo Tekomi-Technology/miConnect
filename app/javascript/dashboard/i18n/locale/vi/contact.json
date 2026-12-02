@@ -36,7 +36,8 @@
     },
     "CONVERSATIONS": {
       "NO_RECORDS_FOUND": "Không có hội thoại trước đó được liên kết với liên hệ này.",
-      "TITLE": "Hội thoại trước đó"
+      "TITLE": "Hội thoại trước đó",
+      "VIEW_ALL": "Xem tất cả hội thoại"
     },
     "LABELS": {
       "CONTACT": {
@@ -67,6 +68,13 @@
       "CONTACT_LABELS": "Nhãn danh bạ",
       "PREVIOUS_CONVERSATIONS": "Hội thoại trước đó",
       "NO_RECORDS_FOUND": "Không có thuộc tính nào được tìm thấy"
+    },
+    "ZALO_OA_FOLLOW": {
+      "TITLE": "Người quan tâm Zalo OA",
+      "FOLLOWING": "Đang quan tâm OA này",
+      "FOLLOWING_SINCE": "Quan tâm OA này từ {date}",
+      "NOT_FOLLOWING": "Chưa quan tâm OA này",
+      "UNFOLLOWED_AT": "Đã bỏ quan tâm OA này ngày {date}"
     }
   },
   "EDIT_CONTACT": {

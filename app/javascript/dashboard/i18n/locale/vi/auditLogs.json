@@ -95,7 +95,8 @@
         "INBOXES": "Hộp thư",
         "AUTOMATION_RULES": "Quy tắc tự động hoá",
         "MACROS": "Macro",
-        "CONVERSATION_DELETIONS": "Xoá hội thoại"
+        "CONVERSATION_DELETIONS": "Xoá hội thoại",
+        "WEBHOOKS": "Webhooks"
       },
       "SORT": {
         "NEWEST": "Mới nhất trước",

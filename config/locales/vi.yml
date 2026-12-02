@@ -121,6 +121,38 @@ vi:
         verification_failed: 'Could not verify Cloudflare RealtimeKit credentials right now. Please try again.'
     slack:
       invalid_channel_id: 'Invalid slack channel. Please try again'
+    zalo_oa:
+      zbs:
+        template_not_found: 'Mẫu ZBS này không có trong danh sách mẫu đã duyệt và đồng bộ của hộp thư. Hãy đồng bộ mẫu rồi thử lại.'
+        phone_missing: 'Liên hệ chưa có số điện thoại. Tin mẫu ZBS được gửi tới số điện thoại gắn với tài khoản Zalo của khách.'
+        phone_invalid: 'Số điện thoại %{phone} không phải số di động Việt Nam hợp lệ để gửi ZBS.'
+        design_locked: 'Mẫu này đang chờ hoặc đã qua bước Zalo duyệt nên không sửa được nữa. Hãy tạo mẫu mới.'
+        codes:
+          '-108': 'Số điện thoại không hợp lệ.'
+          '-109': 'ID mẫu không hợp lệ.'
+          '-115': 'Số dư tài khoản ZBS không đủ.'
+          '-117': 'OA hoặc ứng dụng không được phép dùng mẫu này.'
+          '-118': 'Số điện thoại này không có tài khoản Zalo, hoặc tài khoản đã bị vô hiệu hoá.'
+          '-120': 'OA chưa mua gói dịch vụ.'
+          '-124': 'Access token của OA không hợp lệ. Hãy kết nối lại hộp thư Zalo OA.'
+          '-131': 'Mẫu chưa được duyệt.'
+          '-133': 'Zalo không gửi tin mẫu vào ban đêm (giờ Việt Nam). Hãy gửi lại vào ban ngày.'
+          '-135': 'OA không được phép gửi tin qua số điện thoại (chưa xác thực hoặc đang dùng gói miễn phí).'
+          '-136': 'Tài khoản ZBS chưa được liên kết với ứng dụng Zalo mà OA đã cấp quyền. Liên kết tại account.zalo.solutions → Cài đặt → Quản lý tài sản → Liên kết ứng dụng.'
+          '-137': 'Không trừ tiền được từ tài khoản ZBS, ví dụ do số dư không đủ.'
+          '-139': 'Khách đã từ chối nhận loại tin mẫu này.'
+          '-140': 'Khách không nhận được tin này theo chính sách gửi tin hiện tại của Zalo.'
+          '-141': 'Khách đã từ chối nhận tin qua số điện thoại từ OA này.'
+          '-144': 'OA đã hết hạn mức gửi trong ngày.'
+          '-147': 'Mẫu này đã hết hạn mức gửi trong ngày.'
+          '-1121': 'Có tham số dài hơn mức mẫu cho phép.'
+          '-1122': 'Thiếu tham số của mẫu.'
+          '-1124': 'Có tham số sai định dạng.'
+          '-1471': 'Khách đã đạt giới hạn tin khuyến mãi trong tháng.'
+          '-1472': 'Khách đã đạt giới hạn tin khuyến mãi trong ngày.'
+    zalo_personal:
+      no_session: 'Chưa gửi được tin vì phiên Zalo đã kết thúc. Zalo chỉ giữ một phiên web cho mỗi tài khoản, nên đăng nhập tài khoản đó vào Zalo Web ở nơi khác sẽ làm phiên này kết thúc. Hãy quét lại mã QR trong cài đặt hộp thư để kết nối lại.'
+      file_rejected: 'Zalo từ chối tệp này. Hãy thử gửi ở định dạng khác hoặc tệp nhỏ hơn.'
     whatsapp:
       token_exchange_failed: 'Failed to exchange code for access token. Please try again.'
       invalid_token_permissions: 'The access token does not have the required permissions for WhatsApp.'
@@ -266,6 +298,10 @@ vi:
     tekomi:
       handoff: 'Đang chuyển hội thoại cho nhân viên hỗ trợ tiếp.'
     messages:
+      zbs_response:
+        button: 'Đã bấm "%{data}" trên mẫu ZBS'
+        rating: 'Đã đánh giá dịch vụ %{rate}/%{scale}'
+        feedbacks: 'Góp ý: %{feedbacks}'
       instagram_story_content: '%{story_sender} đã đề cập đến bạn trong hội thoại: '
       instagram_deleted_story_content: Hội thoại này không còn nữa.
       instagram_shared_story_content: 'Shared story'
@@ -282,6 +318,9 @@ vi:
       delivery_status:
         error_code: 'Error code: %{error_code}'
     activity:
+      zalo_group:
+        joined: '%{names} đã tham gia nhóm Zalo'
+        left: '%{names} đã rời nhóm Zalo'
       tekomi:
         resolved: 'Hội thoại được đánh dấu đã giải quyết bởi %{user_name} do không còn hoạt động'
         resolved_with_reason: 'Hội thoại được đánh dấu đã giải quyết bởi %{user_name} (%{reason})'

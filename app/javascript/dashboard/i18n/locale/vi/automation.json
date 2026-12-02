@@ -144,7 +144,10 @@
       "TEAM_DROPDOWN_PLACEHOLDER": "Chọn nhóm",
       "EMAIL_INPUT_PLACEHOLDER": "Nhập email",
       "URL_INPUT_PLACEHOLDER": "Nhập đường dẫn",
-      "INSERT_CONTACT_EMAIL": "Dùng email của liên hệ"
+      "INSERT_CONTACT_EMAIL": "Dùng email của liên hệ",
+      "ZBS_INBOX_PLACEHOLDER": "Chọn hộp thư Zalo OA",
+      "ZBS_TEMPLATE_PLACEHOLDER": "Chọn mẫu ZBS",
+      "ZBS_PARAMS_HINT": "Tham số của mẫu. Có thể dùng biến như {'{{contact.name}}'} hoặc {'{{conversation.display_id}}'}."
     },
     "TOGGLE": {
       "ACTIVATION_TITLE": "Kích hoạt Luật Tự động hoá",
@@ -202,7 +205,8 @@
       "CHANGE_PRIORITY": "Đổi mức ưu tiên",
       "ADD_SLA": "Gán SLA",
       "OPEN_CONVERSATION": "Mở hội thoại",
-      "PENDING_CONVERSATION": "Đánh dấu hội thoại đang chờ"
+      "PENDING_CONVERSATION": "Đánh dấu hội thoại đang chờ",
+      "SEND_ZBS_TEMPLATE": "Gửi mẫu Zalo ZBS"
     },
     "MESSAGE_TYPES": {
       "INCOMING": "Tin nhắn đến",

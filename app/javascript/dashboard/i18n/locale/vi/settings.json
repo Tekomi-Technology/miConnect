@@ -255,7 +255,8 @@
     "SUPER_ADMIN_CONSOLE": "Bảng quản trị hệ thống",
     "DOCS": "Đọc tài liệu",
     "CHANGELOG": "Nhật ký thay đổi",
-    "LOGOUT": "Đăng xuất"
+    "LOGOUT": "Đăng xuất",
+    "BRAND_NAME": "miConnect"
   },
   "APP_GLOBAL": {
     "TRIAL_MESSAGE": "ngày dùng thử còn lại.",
@@ -432,7 +433,10 @@
     "TICKET_SOURCES": "Nguồn ticket",
     "REPORTS_TICKET_BOARD": "Bảng ticket",
     "COLLAPSE": "Thu gọn thanh bên",
-    "EXPAND": "Mở thanh bên"
+    "EXPAND": "Mở thanh bên",
+    "ZALO_ZBS": "Zalo ZBS",
+    "ZALO_ZBS_USAGE": "Thống kê Zalo ZBS",
+    "ZALO_ZBS_TEMPLATES": "Mẫu Zalo ZBS"
   },
   "DATA_IMPORTS": {
     "HEADER": "Dữ liệu",

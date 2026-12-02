@@ -46,6 +46,7 @@ import sla from './sla.json';
 import teamsSettings from './teamsSettings.json';
 import whatsappTemplates from './whatsappTemplates.json';
 import whatsappTemplateMgmt from './whatsappTemplateMgmt.json';
+import zbsTemplates from './zbsTemplates.json';
 
 export default {
   ...advancedFilters,
@@ -96,4 +97,5 @@ export default {
   ...teamsSettings,
   ...whatsappTemplates,
   ...whatsappTemplateMgmt,
+  ...zbsTemplates,
 };

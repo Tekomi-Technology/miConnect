@@ -236,7 +236,8 @@
         "SENT_ON": "Gửi ngày {date}",
         "PAGE_INFO": "Hiển thị {startItem} - {endItem} trong {totalItems} liên hệ | Hiển thị {startItem} - {endItem} trong {totalItems} liên hệ",
         "BREADCRUMB": {
-          "CAMPAIGNS": "Chiến dịch"
+          "CAMPAIGNS": "Chiến dịch",
+          "WHATSAPP": "WhatsApp"
         },
         "FILTERS": {
           "ALL": "Tất cả"
@@ -304,6 +305,73 @@
       "API": {
         "SUCCESS_MESSAGE": "Chiến dịch được xoá thành công",
         "ERROR_MESSAGE": "Đã có lỗi. Vui lòng thử lại."
+      }
+    },
+    "ZBS": {
+      "HEADER_TITLE": "Chiến dịch Zalo ZBS",
+      "NEW_CAMPAIGN": "Tạo chiến dịch",
+      "EMPTY_STATE": {
+        "TITLE": "Chưa có chiến dịch Zalo ZBS nào",
+        "SUBTITLE": "Gửi một mẫu ZBS đã duyệt tới mọi liên hệ có nhãn đã chọn. Mỗi tin nằm trong hội thoại Zalo OA của liên hệ đó. Bấm 'Tạo chiến dịch' để bắt đầu."
+      },
+      "CREATE": {
+        "TITLE": "Tạo chiến dịch Zalo ZBS",
+        "WINDOW_NOTE": "Zalo chỉ gửi tin mẫu trong khoảng 07:00–22:00 giờ Việt Nam. Chiến dịch hẹn giờ ngoài khung này sẽ bắt đầu lúc 07:00.",
+        "FORM": {
+          "TITLE": {
+            "LABEL": "Tiêu đề",
+            "PLACEHOLDER": "Nhập tiêu đề chiến dịch",
+            "ERROR": "Cần nhập tiêu đề"
+          },
+          "INBOX": {
+            "LABEL": "Hộp thư Zalo OA",
+            "PLACEHOLDER": "Chọn hộp thư",
+            "ERROR": "Cần chọn hộp thư"
+          },
+          "TEMPLATE": {
+            "LABEL": "Mẫu ZBS",
+            "PLACEHOLDER": "Chọn mẫu",
+            "ERROR": "Cần chọn mẫu",
+            "EMPTY": "Hộp thư này chưa có mẫu ZBS nào được đồng bộ. Hãy đồng bộ bằng nút Gửi mẫu ZBS trên một liên hệ."
+          },
+          "PARAMS": {
+            "LABEL": "Tham số của mẫu",
+            "HINT": "Có thể dùng biến như {'{{contact.name}}'} hoặc {'{{contact.phone_number}}'}."
+          },
+          "AUDIENCE": {
+            "LABEL": "Đối tượng nhận",
+            "PLACEHOLDER": "Chọn nhãn khách hàng",
+            "ERROR": "Cần chọn đối tượng nhận"
+          },
+          "SCHEDULED_AT": {
+            "LABEL": "Thời gian gửi",
+            "PLACEHOLDER": "Chọn thời gian",
+            "ERROR": "Cần chọn thời gian gửi"
+          },
+          "BUTTONS": {
+            "CREATE": "Tạo",
+            "CANCEL": "Huỷ"
+          },
+          "API": {
+            "SUCCESS_MESSAGE": "Đã tạo chiến dịch Zalo ZBS",
+            "ERROR_MESSAGE": "Đã có lỗi xảy ra. Vui lòng thử lại."
+          }
+        }
+      },
+      "REPORT": {
+        "HEADER_TITLE": "Thống kê Zalo ZBS",
+        "DESCRIPTION": "Tin mẫu ZBS gửi từ hộp thư này trong tháng đã chọn (giờ Việt Nam). Chi phí là ước tính: số tin Zalo đã nhận gửi nhân với giá mẫu tại thời điểm gửi. Hoá đơn của Zalo là số liệu chính thức.",
+        "EMPTY": "Không có tin mẫu ZBS nào được gửi trong tháng này.",
+        "LOAD_ERROR": "Không tải được thống kê ZBS",
+        "TOTAL_ROW": "Tổng",
+        "COLUMNS": {
+          "TEMPLATE": "Mẫu",
+          "TOTAL": "Số tin",
+          "SENT": "Đã gửi",
+          "DELIVERED": "Đã nhận",
+          "FAILED": "Thất bại",
+          "COST": "Chi phí ước tính (VNĐ)"
+        }
       }
     }
   }
