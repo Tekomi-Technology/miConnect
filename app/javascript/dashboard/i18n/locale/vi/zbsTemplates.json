@@ -97,7 +97,8 @@
       "TITLE": "Thông tin voucher",
       "HINT": "Zalo thêm nút cố định \"Xem chi tiết\". Mã voucher và ngày hết hạn được điền theo từng khách.",
       "NAME": "Tên voucher",
-      "CONDITION": "Điều kiện"
+      "CONDITION": "Điều kiện",
+      "FIXED_BUTTON": "Xem chi tiết"
     },
     "PRESETS": {
       "APPOINTMENT_CONFIRMATION": {
@@ -136,6 +137,15 @@
         "NAME": "Báo giá",
         "DESCRIPTION": "Thi công, thiết bị, gói dịch vụ, in ấn, vận chuyển"
       }
+    },
+    "PREVIEW": {
+      "LOGO": "Logo của bạn",
+      "IMAGE": "Ảnh 16:9 của bạn",
+      "BANK": "Ngân hàng của bạn",
+      "ACCOUNT_NAME": "Tên tài khoản",
+      "ACCOUNT_NUMBER": "Số tài khoản",
+      "VOUCHER_NAME": "Tên voucher",
+      "VOUCHER_CONDITION": "Điều kiện voucher"
     }
   }
 }
