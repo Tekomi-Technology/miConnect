@@ -25,19 +25,20 @@ each OA is billed on its own ZBS account. No ZNS partner is involved.
   campaign only starts between 07:00 and 22:00 Vietnam time (Zalo rejects night sends, error -133).
 - **Automation:** the "Send Zalo ZBS template" action sends to the conversation's contact through the
   chosen Zalo OA inbox. Parameters accept `{{contact.*}}` and `{{conversation.*}}`.
-- **Design your own templates:** Campaigns → Zalo ZBS templates. Build a custom template from a logo
-  (light and dark PNG, 400×96) or a 16:9 image, one title, up to 4 paragraphs and 1 table, and up to 2
-  buttons (website, phone, OA page, your Zalo Mini App or another web page / Mini App); write `<param_name>` where a value changes per customer and give each parameter a type and a
-  sample value. "Submit to Zalo" uploads it through Zalo's create-template API (100 requests per day;
-  Zalo marks this API as under review). Zalo's verdict arrives on the `change_template_status`
-  webhook: a rejected template shows the reason and can be edited and resubmitted, an approved one is
-  synced and appears wherever a ZBS template is picked. The app webhook needs "Nhận sự kiện quản lý
-  Message Template".
-- **Template kinds:** besides custom templates the designer builds payment requests (bank from Zalo's
-  BIN list, account, amount, transfer note; Zalo adds a fixed "Pay now" button), vouchers (name,
-  condition, dates, code) and service ratings (three or five levels with their follow-up texts). Each
-  kind only offers the tags and blocks Zalo allows for it. Quick-response templates cannot be created
-  through Zalo's API; make them in the ZBS account and send them from miConnect as usual.
+- **Ready-made templates:** Campaigns → Zalo ZBS templates lists the templates Tekomi wrote for every
+  account (`config/zbs_template_presets.yml`: appointment, order, progress, payment request, completion
+  and warranty, periodic reminder, service rating, thank-you voucher, quote). Accounts cannot write
+  their own template text in miConnect. "Use this template" asks only for what belongs to the unit: the
+  logo (light and dark PNG, 400×96) or a 16:9 image, where each button leads, the bank account of the
+  payment template and the voucher name and condition. The server builds the template from the preset,
+  so the API accepts nothing else. "Submit to Zalo" uploads it under the inbox's OA through Zalo's
+  create-template API (100 requests per day); Zalo's verdict arrives on the `change_template_status`
+  webhook. A rejected template shows the reason and can be resubmitted; an approved one is synced and
+  appears wherever a ZBS template is picked. The app webhook needs "Nhận sự kiện quản lý Message
+  Template". To add or change a ready-made template, edit the YAML file (and its name and description
+  under `ZBS_DESIGNER.PRESETS` in `zbsTemplates.json`) and deploy.
+- **Templates made in the ZBS account:** templates a unit creates directly in its ZBS account are still
+  synced and can be sent from miConnect as usual.
 - **Customer answers:** when a customer taps a quick-response button or submits a rating on a template
   sent from miConnect, the answer appears in that conversation as their reply to the template
   (webhooks `user_click_response_button` and `user_feedback`, permission "Nhận sự kiện quản lý Message

@@ -1,5 +1,5 @@
 <script setup>
-import { computed, reactive, ref, watch, onMounted } from 'vue';
+import { computed, reactive, ref, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { useAlert } from 'dashboard/composables';
@@ -8,10 +8,10 @@ import { ZALO_BANK_BINS } from 'dashboard/helper/zaloBankBins';
 
 import Button from 'dashboard/components-next/button/Button.vue';
 import Input from 'dashboard/components-next/input/Input.vue';
-import TextArea from 'dashboard/components-next/textarea/TextArea.vue';
 import Select from 'dashboard/components-next/select/Select.vue';
-import ZbsTemplateTypeFields from '../components/ZbsTemplateTypeFields.vue';
 
+// The template text comes from a Tekomi preset; a unit only adds its logo or image, where the buttons
+// lead, and the bank account or voucher of payment and voucher presets.
 const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
@@ -22,57 +22,17 @@ const designId = ref(
 );
 
 const PARAM_PATTERN = /<([a-zA-Z0-9_]+)>/g;
-// Zalo's limits for ZBS templates.
+// Zalo's image limit for ZBS templates.
 const MAX_IMAGE_BYTES = 500 * 1024;
-const MAX_BUTTONS = 2;
-// Template types: 1 custom, 3 payment request, 4 voucher, 5 service rating, and the tags each allows.
-const TYPE_TAGS = { 1: [1, 2, 3], 3: [1, 3], 4: [1, 2, 3], 5: [2] };
-// Params placed in these fields must have the Zalo type given here.
-const FIELD_PARAM_TYPES = {
-  amount: 14,
-  note: 15,
-  start_date: 11,
-  end_date: 11,
-  voucher_code: 4,
-};
 
-const ratingItems = count =>
-  Array.from({ length: count }, (_, index) => ({
-    rate: index + 1,
-    title: '',
-    question: '',
-    answers_text: '',
-    thanks: '',
-    description: '',
-  }));
-
+const preset = ref(null);
 const state = reactive({
-  name: '',
-  templateType: 1,
-  tag: 1,
-  note: '',
   status: 'draft',
   rejectionReason: '',
   header: { type: 'logo', light: null, dark: null, image: null },
-  title: '',
-  blocks: [{ type: 'paragraph', text: '' }],
-  buttons: [],
-  params: [],
-  payment: {
-    bank_code: '',
-    account_name: '',
-    bank_account: '',
-    amount: '',
-    note: '',
-  },
-  voucher: {
-    name: '',
-    condition: '',
-    start_date: '',
-    end_date: '',
-    voucher_code: '',
-  },
-  rating: { option: 'five_stars', items: ratingItems(5) },
+  buttonContents: [],
+  payment: { bank_code: '', account_name: '', bank_account: '' },
+  voucher: { name: '', condition: '' },
 });
 const isSaving = ref(false);
 const uploadingSlot = ref('');
@@ -80,77 +40,15 @@ const errorMessage = ref('');
 const showProblems = ref(false);
 
 const isEditable = computed(() => ['draft', 'rejected'].includes(state.status));
-
-// Zalo's parameter types for ZBS templates, with their maximum lengths.
-const PARAM_TYPES = computed(() => [
-  { value: 1, max: 30, label: t('ZBS_DESIGNER.PARAM_TYPES.CUSTOMER_NAME') },
-  { value: 2, max: 15, label: t('ZBS_DESIGNER.PARAM_TYPES.PHONE') },
-  { value: 3, max: 200, label: t('ZBS_DESIGNER.PARAM_TYPES.ADDRESS') },
-  { value: 4, max: 30, label: t('ZBS_DESIGNER.PARAM_TYPES.CODE') },
-  { value: 5, max: 30, label: t('ZBS_DESIGNER.PARAM_TYPES.LABEL') },
-  { value: 6, max: 30, label: t('ZBS_DESIGNER.PARAM_TYPES.STATUS') },
-  { value: 7, max: 50, label: t('ZBS_DESIGNER.PARAM_TYPES.CONTACT') },
-  { value: 8, max: 5, label: t('ZBS_DESIGNER.PARAM_TYPES.GENDER') },
-  { value: 9, max: 200, label: t('ZBS_DESIGNER.PARAM_TYPES.PRODUCT') },
-  { value: 10, max: 20, label: t('ZBS_DESIGNER.PARAM_TYPES.QUANTITY') },
-  { value: 11, max: 20, label: t('ZBS_DESIGNER.PARAM_TYPES.TIME') },
-  { value: 13, max: 200, label: t('ZBS_DESIGNER.PARAM_TYPES.URL') },
-  { value: 14, max: 12, label: t('ZBS_DESIGNER.PARAM_TYPES.CURRENCY') },
-  { value: 15, max: 90, label: t('ZBS_DESIGNER.PARAM_TYPES.TRANSFER_NOTE') },
-]);
-const paramTypeOptions = computed(() =>
-  PARAM_TYPES.value.map(type => ({
-    value: type.value,
-    label: `${type.label} (≤${type.max})`,
-  }))
+const presetName = computed(() =>
+  preset.value
+    ? t(`ZBS_DESIGNER.PRESETS.${preset.value.key.toUpperCase()}.NAME`)
+    : ''
 );
-const buttonTypeOptions = computed(() => [
-  { value: 1, label: t('ZBS_DESIGNER.BUTTON_TYPES.WEBSITE') },
-  { value: 2, label: t('ZBS_DESIGNER.BUTTON_TYPES.PHONE') },
-  { value: 3, label: t('ZBS_DESIGNER.BUTTON_TYPES.OA_PAGE') },
-  { value: 4, label: t('ZBS_DESIGNER.BUTTON_TYPES.MINI_APP') },
-  { value: 7, label: t('ZBS_DESIGNER.BUTTON_TYPES.OTHER_MINI_APP') },
-]);
-// What a button's content holds for each Zalo button type.
-const buttonContentPlaceholder = type =>
-  ({
-    2: t('ZBS_DESIGNER.EDITOR.BUTTON_PHONE'),
-    4: t('ZBS_DESIGNER.EDITOR.BUTTON_MINI_APP'),
-    7: t('ZBS_DESIGNER.EDITOR.BUTTON_MINI_APP'),
-  })[type] || t('ZBS_DESIGNER.EDITOR.BUTTON_CONTENT');
-const typeOptions = computed(() => [
-  { value: 1, label: t('ZBS_DESIGNER.TYPES.CUSTOM') },
-  { value: 3, label: t('ZBS_DESIGNER.TYPES.PAYMENT') },
-  { value: 4, label: t('ZBS_DESIGNER.TYPES.VOUCHER') },
-  { value: 5, label: t('ZBS_DESIGNER.TYPES.RATING') },
-]);
-const tagOptions = computed(() =>
-  [
-    { value: 1, label: t('ZBS_DESIGNER.TAGS.TRANSACTION') },
-    { value: 2, label: t('ZBS_DESIGNER.TAGS.CUSTOMER_CARE') },
-    { value: 3, label: t('ZBS_DESIGNER.TAGS.PROMOTION') },
-  ].filter(tag => TYPE_TAGS[state.templateType].includes(tag.value))
-);
-// Payment and rating templates take a logo only; ratings allow one paragraph and no table.
-const allowsImageHeader = computed(() => [1, 4].includes(state.templateType));
-const maxParagraphs = computed(() => (state.templateType === 5 ? 1 : 4));
-const allowsTable = computed(() => state.templateType !== 5);
-
-watch(
-  () => state.templateType,
-  type => {
-    if (!TYPE_TAGS[type].includes(state.tag)) [state.tag] = TYPE_TAGS[type];
-    if (!allowsImageHeader.value) state.header.type = 'logo';
-  }
-);
-watch(
-  () => state.rating.option,
-  option => {
-    const count = option === 'three_emotions' ? 3 : 5;
-    if (state.rating.items.length !== count)
-      state.rating.items = ratingItems(count);
-  }
-);
+const bankOptions = ZALO_BANK_BINS.map(bank => ({
+  value: bank.bin,
+  label: `${bank.name} (${bank.bin})`,
+}));
 const imageSlots = computed(() =>
   state.header.type === 'image'
     ? [{ key: 'image', label: t('ZBS_DESIGNER.EDITOR.IMAGE_SLOT') }]
@@ -159,184 +57,62 @@ const imageSlots = computed(() =>
         { key: 'dark', label: t('ZBS_DESIGNER.EDITOR.LOGO_DARK') },
       ]
 );
-const paragraphCount = computed(
-  () => state.blocks.filter(block => block.type === 'paragraph').length
-);
-const hasTable = computed(() =>
-  state.blocks.some(block => block.type === 'table')
-);
-
-// Parameters are whatever <name> placeholders appear in the title and blocks; their type and
-// sample are kept when the text changes.
-const typeFields = computed(
-  () => ({ 3: state.payment, 4: state.voucher })[state.templateType] || {}
-);
-const referencedParams = computed(() => {
-  const texts = [
-    state.title,
-    ...state.blocks.flatMap(block =>
-      block.type === 'table' ? block.rows.map(row => row.value) : [block.text]
-    ),
-    ...Object.values(typeFields.value),
-  ];
-  const names = texts.flatMap(text =>
-    [...(text || '').matchAll(PARAM_PATTERN)].map(match => match[1])
-  );
-  return [...new Set(names)];
-});
-const requiredParamType = name =>
-  FIELD_PARAM_TYPES[
-    Object.keys(typeFields.value).find(field =>
-      String(typeFields.value[field] || '').includes(`<${name}>`)
-    )
-  ];
-watch(referencedParams, names => {
-  state.params = names.map(name => {
-    const param = state.params.find(item => item.name === name) || {
-      name,
-      type: 5,
-      sample_value: '',
-    };
-    return { ...param, type: requiredParamType(name) || param.type };
-  });
-});
+const buttonLabel = button =>
+  `${button.title} · ${
+    button.type === 2
+      ? t('ZBS_DESIGNER.BUTTON_TYPES.PHONE')
+      : t('ZBS_DESIGNER.BUTTON_TYPES.WEBSITE')
+  }`;
+const buttonPlaceholder = button =>
+  button.type === 2
+    ? t('ZBS_DESIGNER.EDITOR.BUTTON_PHONE')
+    : t('ZBS_DESIGNER.EDITOR.BUTTON_URL');
 
 const lengthOutside = (text, min, max) => {
   const length = (text || '').trim().length;
   return length < min || length > max;
 };
 
-const isParam = value => /^<[a-zA-Z0-9_]+>$/.test((value || '').trim());
-
-function typeProblems() {
-  const list = [];
-  const { payment, voucher, rating } = state;
-  if (state.templateType === 3) {
-    const amount = Number(String(payment.amount).replace(/[.,\s]/g, ''));
-    if (
-      !payment.bank_code ||
-      lengthOutside(payment.account_name, 1, 100) ||
-      lengthOutside(payment.bank_account, 1, 100) ||
-      (!isParam(payment.amount) && !(amount >= 2000 && amount <= 500000000)) ||
-      (payment.note && !isParam(payment.note) && payment.note.length > 90)
-    )
-      list.push(t('ZBS_DESIGNER.RULES.PAYMENT'));
-  }
-  if (
-    state.templateType === 4 &&
-    (lengthOutside(voucher.name, 1, 30) ||
-      lengthOutside(voucher.condition, 1, 40) ||
-      !voucher.end_date.trim() ||
-      (!isParam(voucher.voucher_code) &&
-        lengthOutside(voucher.voucher_code, 1, 25)))
-  )
-    list.push(t('ZBS_DESIGNER.RULES.VOUCHER'));
-  if (
-    state.templateType === 5 &&
-    rating.items.some(
-      item =>
-        lengthOutside(item.title, 1, 50) ||
-        lengthOutside(item.thanks, 1, 100) ||
-        lengthOutside(item.description, 1, 200) ||
-        (item.question || '').length > 100
-    )
-  )
-    list.push(t('ZBS_DESIGNER.RULES.RATING'));
-  if (
-    state.templateType === 5 &&
-    state.blocks.filter(block => block.type === 'paragraph').length > 1
-  )
-    list.push(t('ZBS_DESIGNER.RULES.RATING_BODY'));
-  return list;
-}
-
 // Zalo rejects a submission that breaks these rules, so they are checked before submitting.
 const problems = computed(() => {
+  if (!preset.value) return [];
   const list = [];
-  const header = state.header;
-  if (lengthOutside(state.name, 10, 60))
-    list.push(t('ZBS_DESIGNER.RULES.NAME'));
+  const { header, payment, voucher } = state;
   if (
     header.type === 'logo'
       ? !header.light?.media_id || !header.dark?.media_id
       : !header.image?.media_id
   )
     list.push(t('ZBS_DESIGNER.RULES.HEADER'));
-  if (lengthOutside(state.title, 9, 65))
-    list.push(t('ZBS_DESIGNER.RULES.TITLE'));
-  state.blocks.forEach(block => {
-    if (block.type === 'paragraph' && lengthOutside(block.text, 9, 400))
-      list.push(t('ZBS_DESIGNER.RULES.PARAGRAPH'));
-    if (block.type === 'table') {
-      if (block.rows.length < 2 || block.rows.length > 8)
-        list.push(t('ZBS_DESIGNER.RULES.TABLE_ROWS'));
-      if (
-        block.rows.some(
-          row =>
-            lengthOutside(row.title, 3, 36) || lengthOutside(row.value, 3, 90)
-        )
-      )
-        list.push(t('ZBS_DESIGNER.RULES.TABLE_CELLS'));
-    }
-  });
-  if (header.type === 'image' && !state.buttons.length)
-    list.push(t('ZBS_DESIGNER.RULES.IMAGE_BUTTON'));
   if (
-    state.buttons.some(
-      button =>
-        lengthOutside(button.title, 5, 30) || !(button.content || '').trim()
+    preset.value.buttons.some(
+      (_, index) => !(state.buttonContents[index] || '').trim()
     )
   )
     list.push(t('ZBS_DESIGNER.RULES.BUTTON'));
-  list.push(...typeProblems());
-  state.params.forEach(param => {
-    const max = PARAM_TYPES.value.find(type => type.value === param.type)?.max;
-    const sample = String(param.sample_value || '');
-    if (!sample.trim() || sample.length > max)
-      list.push(t('ZBS_DESIGNER.RULES.SAMPLE', { name: param.name, max }));
-  });
-  return [...new Set(list)];
-});
-
-const ratingPayload = () => ({
-  option: state.rating.option,
-  items: state.rating.items.map(item => ({
-    ...item,
-    answers: item.answers_text
-      .split(',')
-      .map(answer => answer.trim())
-      .filter(Boolean),
-  })),
+  if (
+    preset.value.template_type === 3 &&
+    (!payment.bank_code ||
+      lengthOutside(payment.account_name, 1, 100) ||
+      lengthOutside(payment.bank_account, 1, 100))
+  )
+    list.push(t('ZBS_DESIGNER.RULES.PAYMENT'));
+  if (
+    preset.value.template_type === 4 &&
+    (lengthOutside(voucher.name, 1, 30) ||
+      lengthOutside(voucher.condition, 1, 40))
+  )
+    list.push(t('ZBS_DESIGNER.RULES.VOUCHER'));
+  return list;
 });
 
 const bankName = bin =>
   ZALO_BANK_BINS.find(bank => bank.bin === bin)?.name || '';
-
 const sampleFor = name =>
-  state.params.find(param => param.name === name)?.sample_value || `<${name}>`;
+  preset.value.params.find(param => param.name === name)?.sample_value ||
+  `<${name}>`;
 const preview = text =>
   (text || '').replace(PARAM_PATTERN, (_, name) => sampleFor(name));
-
-const addBlock = type => {
-  state.blocks.push(
-    type === 'table'
-      ? {
-          type,
-          rows: [
-            { title: '', value: '' },
-            { title: '', value: '' },
-          ],
-        }
-      : { type, text: '' }
-  );
-};
-const moveBlock = (index, offset) => {
-  const target = index + offset;
-  if (target < 0 || target >= state.blocks.length) return;
-  const [block] = state.blocks.splice(index, 1);
-  state.blocks.splice(target, 0, block);
-};
-const addButton = () => state.buttons.push({ type: 1, title: '', content: '' });
 
 const readAsDataUrl = file =>
   new Promise(resolve => {
@@ -388,20 +164,11 @@ const uploadImage = async (slot, event) => {
 };
 
 const payload = () => ({
-  name: state.name,
-  tag: state.tag,
-  template_type: state.templateType,
-  note: state.note,
-  layout: {
-    header: state.header,
-    title: state.title,
-    blocks: state.blocks,
-    buttons: state.buttons,
-    ...(state.templateType === 3 && { payment: state.payment }),
-    ...(state.templateType === 4 && { voucher: state.voucher }),
-    ...(state.templateType === 5 && { rating: ratingPayload() }),
-  },
-  params: state.params,
+  preset: preset.value.key,
+  header: state.header,
+  button_contents: state.buttonContents,
+  payment: state.payment,
+  voucher: state.voucher,
 });
 
 const responseError = error =>
@@ -420,7 +187,6 @@ const save = async () => {
     });
   }
   designId.value = data.id;
-  return data;
 };
 
 const saveDraft = async () => {
@@ -454,25 +220,23 @@ const submit = async () => {
 };
 
 onMounted(async () => {
-  if (!designId.value) return;
+  const { data: presets } = await ZbsTemplateDesignsAPI.presets(inboxId);
+  if (!designId.value) {
+    preset.value = presets.find(item => item.key === route.query.preset);
+    [state.header.type] = preset.value.header_types;
+    return;
+  }
   const { data } = await ZbsTemplateDesignsAPI.show(inboxId, designId.value);
-  const layout = data.layout || {};
+  const { layout } = data;
+  preset.value = presets.find(item => item.key === layout.preset);
   Object.assign(state, {
-    name: data.name,
-    templateType: data.template_type,
-    tag: data.tag,
-    note: data.note || '',
     status: data.status,
     rejectionReason: data.rejection_reason || '',
     header: { ...state.header, ...layout.header },
-    title: layout.title || '',
-    blocks: layout.blocks || [],
-    buttons: layout.buttons || [],
+    buttonContents: (layout.buttons || []).map(button => button.content),
     payment: { ...state.payment, ...layout.payment },
     voucher: { ...state.voucher, ...layout.voucher },
-    rating: layout.rating || state.rating,
   });
-  state.params = data.params || [];
 });
 </script>
 
@@ -482,21 +246,14 @@ onMounted(async () => {
       <div
         class="flex flex-wrap items-center justify-between w-full max-w-6xl gap-3 py-5 mx-auto"
       >
-        <span class="text-heading-1 text-n-slate-12">
-          {{
-            designId
-              ? t('ZBS_DESIGNER.EDITOR.EDIT_TITLE')
-              : t('ZBS_DESIGNER.EDITOR.NEW_TITLE')
-          }}
-        </span>
-        <div v-if="isEditable" class="flex items-center gap-2">
+        <span class="text-heading-1 text-n-slate-12">{{ presetName }}</span>
+        <div v-if="isEditable && preset" class="flex items-center gap-2">
           <Button
             :label="t('ZBS_DESIGNER.EDITOR.SAVE_DRAFT')"
             size="sm"
             slate
             faded
             :is-loading="isSaving"
-            :disabled="!state.name"
             @click="saveDraft"
           />
           <Button
@@ -508,7 +265,7 @@ onMounted(async () => {
         </div>
       </div>
     </header>
-    <main class="flex-1 px-6 overflow-y-auto">
+    <main v-if="preset" class="flex-1 px-6 overflow-y-auto">
       <div
         class="grid w-full max-w-6xl grid-cols-1 gap-6 py-4 mx-auto lg:grid-cols-[minmax(0,1fr)_20rem]"
       >
@@ -532,43 +289,27 @@ onMounted(async () => {
           >
             <li v-for="problem in problems" :key="problem">{{ problem }}</li>
           </ul>
-          <p class="mb-0 text-xs text-n-slate-11">
+          <p class="mb-0 text-sm text-n-slate-11">
             {{ t('ZBS_DESIGNER.EDITOR.HINT') }}
           </p>
-
-          <Input v-model="state.name" :label="t('ZBS_DESIGNER.EDITOR.NAME')" />
-          <div class="flex flex-col gap-1">
-            <span class="text-sm font-medium text-n-slate-12">
-              {{ t('ZBS_DESIGNER.EDITOR.TEMPLATE_KIND') }}
-            </span>
-            <Select v-model="state.templateType" :options="typeOptions" />
-          </div>
-          <div class="flex flex-col gap-1">
-            <span class="text-sm font-medium text-n-slate-12">
-              {{ t('ZBS_DESIGNER.EDITOR.TAG') }}
-            </span>
-            <Select v-model="state.tag" :options="tagOptions" />
-          </div>
 
           <div class="flex flex-col gap-2">
             <span class="text-sm font-medium text-n-slate-12">
               {{ t('ZBS_DESIGNER.EDITOR.HEADER') }}
             </span>
-            <div class="flex gap-2">
+            <div v-if="preset.header_types.length > 1" class="flex gap-2">
               <Button
-                :label="t('ZBS_DESIGNER.EDITOR.HEADER_LOGO')"
+                v-for="type in preset.header_types"
+                :key="type"
+                :label="
+                  type === 'image'
+                    ? t('ZBS_DESIGNER.EDITOR.HEADER_IMAGE')
+                    : t('ZBS_DESIGNER.EDITOR.HEADER_LOGO')
+                "
                 size="xs"
-                :slate="state.header.type !== 'logo'"
-                :faded="state.header.type !== 'logo'"
-                @click="state.header.type = 'logo'"
-              />
-              <Button
-                v-if="allowsImageHeader"
-                :label="t('ZBS_DESIGNER.EDITOR.HEADER_IMAGE')"
-                size="xs"
-                :slate="state.header.type !== 'image'"
-                :faded="state.header.type !== 'image'"
-                @click="state.header.type = 'image'"
+                :slate="state.header.type !== type"
+                :faded="state.header.type !== type"
+                @click="state.header.type = type"
               />
             </div>
             <div class="flex flex-wrap gap-3">
@@ -597,196 +338,80 @@ onMounted(async () => {
             </div>
           </div>
 
-          <Input
-            v-model="state.title"
-            :label="t('ZBS_DESIGNER.BLOCK_TYPES.TITLE')"
-          />
-
-          <div class="flex flex-col gap-3">
-            <span class="text-sm font-medium text-n-slate-12">
-              {{ t('ZBS_DESIGNER.EDITOR.BLOCKS') }}
-            </span>
-            <div
-              v-for="(block, index) in state.blocks"
-              :key="index"
-              class="flex flex-col gap-2 p-3 border rounded-xl border-n-weak"
-            >
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-medium text-n-slate-11">
-                  {{
-                    block.type === 'table'
-                      ? t('ZBS_DESIGNER.BLOCK_TYPES.TABLE')
-                      : t('ZBS_DESIGNER.BLOCK_TYPES.PARAGRAPH')
-                  }}
-                </span>
-                <div v-if="isEditable" class="flex gap-1">
-                  <Button
-                    icon="i-lucide-arrow-up"
-                    size="xs"
-                    slate
-                    faded
-                    @click="moveBlock(index, -1)"
-                  />
-                  <Button
-                    icon="i-lucide-arrow-down"
-                    size="xs"
-                    slate
-                    faded
-                    @click="moveBlock(index, 1)"
-                  />
-                  <Button
-                    icon="i-lucide-trash"
-                    size="xs"
-                    ruby
-                    faded
-                    @click="state.blocks.splice(index, 1)"
-                  />
-                </div>
-              </div>
-              <TextArea
-                v-if="block.type === 'paragraph'"
-                v-model="block.text"
-                :max-length="400"
-                show-character-count
-              />
-              <template v-else>
-                <div
-                  v-for="(row, rowIndex) in block.rows"
-                  :key="rowIndex"
-                  class="flex items-center gap-2"
-                >
-                  <Input
-                    v-model="row.title"
-                    size="sm"
-                    class="flex-1"
-                    :placeholder="t('ZBS_DESIGNER.EDITOR.ROW_TITLE')"
-                  />
-                  <Input
-                    v-model="row.value"
-                    size="sm"
-                    class="flex-1"
-                    :placeholder="t('ZBS_DESIGNER.EDITOR.ROW_VALUE')"
-                  />
-                  <Button
-                    v-if="isEditable"
-                    icon="i-lucide-x"
-                    size="xs"
-                    slate
-                    faded
-                    @click="block.rows.splice(rowIndex, 1)"
-                  />
-                </div>
-                <Button
-                  v-if="isEditable && block.rows.length < 8"
-                  :label="t('ZBS_DESIGNER.EDITOR.ADD_ROW')"
-                  icon="i-lucide-plus"
-                  size="xs"
-                  slate
-                  faded
-                  class="self-start"
-                  @click="block.rows.push({ title: '', value: '' })"
-                />
-              </template>
-            </div>
-            <div v-if="isEditable" class="flex flex-wrap gap-2">
-              <Button
-                v-if="paragraphCount < maxParagraphs"
-                :label="t('ZBS_DESIGNER.BLOCK_TYPES.PARAGRAPH')"
-                icon="i-lucide-plus"
-                size="xs"
-                slate
-                faded
-                @click="addBlock('paragraph')"
-              />
-              <Button
-                v-if="allowsTable && !hasTable"
-                :label="t('ZBS_DESIGNER.BLOCK_TYPES.TABLE')"
-                icon="i-lucide-plus"
-                size="xs"
-                slate
-                faded
-                @click="addBlock('table')"
-              />
-            </div>
-          </div>
-
-          <ZbsTemplateTypeFields
-            v-model:payment="state.payment"
-            v-model:voucher="state.voucher"
-            v-model:rating="state.rating"
-            :template-type="state.templateType"
-          />
-
-          <div class="flex flex-col gap-3">
+          <div v-if="preset.buttons.length" class="flex flex-col gap-3">
             <span class="text-sm font-medium text-n-slate-12">
               {{ t('ZBS_DESIGNER.EDITOR.BUTTONS') }}
             </span>
-            <div
-              v-for="(button, index) in state.buttons"
+            <Input
+              v-for="(button, index) in preset.buttons"
               :key="index"
-              class="flex flex-wrap items-center gap-2"
-            >
-              <Select v-model="button.type" :options="buttonTypeOptions" />
-              <Input
-                v-model="button.title"
-                size="sm"
-                class="flex-1"
-                :placeholder="t('ZBS_DESIGNER.EDITOR.BUTTON_TITLE')"
-              />
-              <Input
-                v-model="button.content"
-                size="sm"
-                class="flex-1"
-                :placeholder="buttonContentPlaceholder(button.type)"
-              />
-              <Button
-                v-if="isEditable"
-                icon="i-lucide-x"
-                size="xs"
-                slate
-                faded
-                @click="state.buttons.splice(index, 1)"
-              />
-            </div>
-            <Button
-              v-if="isEditable && state.buttons.length < MAX_BUTTONS"
-              :label="t('ZBS_DESIGNER.EDITOR.ADD_BUTTON')"
-              icon="i-lucide-plus"
-              size="xs"
-              slate
-              faded
-              class="self-start"
-              @click="addButton"
+              v-model="state.buttonContents[index]"
+              :label="buttonLabel(button)"
+              :placeholder="buttonPlaceholder(button)"
             />
           </div>
 
-          <div v-if="state.params.length" class="flex flex-col gap-3">
+          <div v-if="preset.template_type === 3" class="flex flex-col gap-3">
+            <span class="text-sm font-medium text-n-slate-12">
+              {{ t('ZBS_DESIGNER.PAYMENT.TITLE') }}
+            </span>
+            <p class="mb-0 text-xs text-n-slate-11">
+              {{ t('ZBS_DESIGNER.PAYMENT.HINT') }}
+            </p>
+            <div class="flex flex-col gap-1">
+              <span class="text-sm text-n-slate-12">
+                {{ t('ZBS_DESIGNER.PAYMENT.BANK') }}
+              </span>
+              <Select
+                v-model="state.payment.bank_code"
+                :options="bankOptions"
+                :placeholder="t('ZBS_DESIGNER.PAYMENT.BANK_PLACEHOLDER')"
+              />
+            </div>
+            <Input
+              v-model="state.payment.account_name"
+              :label="t('ZBS_DESIGNER.PAYMENT.ACCOUNT_NAME')"
+            />
+            <Input
+              v-model="state.payment.bank_account"
+              :label="t('ZBS_DESIGNER.PAYMENT.ACCOUNT_NUMBER')"
+            />
+          </div>
+
+          <div v-if="preset.template_type === 4" class="flex flex-col gap-3">
+            <span class="text-sm font-medium text-n-slate-12">
+              {{ t('ZBS_DESIGNER.VOUCHER.TITLE') }}
+            </span>
+            <p class="mb-0 text-xs text-n-slate-11">
+              {{ t('ZBS_DESIGNER.VOUCHER.HINT') }}
+            </p>
+            <Input
+              v-model="state.voucher.name"
+              :label="t('ZBS_DESIGNER.VOUCHER.NAME')"
+            />
+            <Input
+              v-model="state.voucher.condition"
+              :label="t('ZBS_DESIGNER.VOUCHER.CONDITION')"
+            />
+          </div>
+
+          <div class="flex flex-col gap-1">
             <span class="text-sm font-medium text-n-slate-12">
               {{ t('ZBS_DESIGNER.EDITOR.PARAMS') }}
             </span>
-            <div
-              v-for="param in state.params"
-              :key="param.name"
-              class="flex flex-wrap items-center gap-2"
-            >
-              <code class="text-sm text-n-slate-12">{{
-                `<${param.name}>`
-              }}</code>
-              <Select v-model="param.type" :options="paramTypeOptions" />
-              <Input
-                v-model="param.sample_value"
-                size="sm"
-                class="flex-1"
-                :placeholder="t('ZBS_DESIGNER.EDITOR.SAMPLE_VALUE')"
-              />
+            <span class="text-xs text-n-slate-11">
+              {{ t('ZBS_DESIGNER.EDITOR.PARAMS_HINT') }}
+            </span>
+            <div class="flex flex-wrap gap-2">
+              <code
+                v-for="param in preset.params"
+                :key="param.name"
+                class="px-2 py-0.5 text-xs rounded-md bg-n-alpha-2 text-n-slate-12"
+              >
+                {{ `<${param.name}>` }}
+              </code>
             </div>
           </div>
-
-          <TextArea
-            v-model="state.note"
-            :label="t('ZBS_DESIGNER.EDITOR.NOTE')"
-            :max-length="400"
-          />
         </fieldset>
 
         <aside class="flex justify-center lg:sticky lg:top-0 lg:self-start">
@@ -815,8 +440,8 @@ onMounted(async () => {
                 :alt="t('ZBS_DESIGNER.EDITOR.IMAGE_SLOT')"
                 class="w-full rounded-lg"
               />
-              <p class="mb-0 font-medium">{{ preview(state.title) }}</p>
-              <template v-for="(block, index) in state.blocks" :key="index">
+              <p class="mb-0 font-medium">{{ preview(preset.title) }}</p>
+              <template v-for="(block, index) in preset.blocks" :key="index">
                 <p
                   v-if="block.type === 'paragraph'"
                   class="mb-0 whitespace-pre-line"
@@ -838,7 +463,7 @@ onMounted(async () => {
                 </div>
               </template>
               <div
-                v-if="state.templateType === 3"
+                v-if="preset.template_type === 3"
                 class="flex flex-col gap-1 p-2 rounded-lg bg-n-alpha-2"
               >
                 <span class="text-xs text-n-slate-11">
@@ -847,45 +472,48 @@ onMounted(async () => {
                 <span>{{ state.payment.account_name }}</span>
                 <span>{{ state.payment.bank_account }}</span>
                 <span class="font-medium">
-                  {{ preview(String(state.payment.amount || '')) }}
+                  {{ preview(preset.payment.amount) }}
                 </span>
               </div>
               <div
-                v-else-if="state.templateType === 4"
+                v-else-if="preset.template_type === 4"
                 class="flex flex-col gap-1 p-2 border border-dashed rounded-lg border-n-strong"
               >
                 <span class="font-medium">{{ state.voucher.name }}</span>
                 <span class="text-xs text-n-slate-11">
                   {{ state.voucher.condition }}
                 </span>
-                <span>{{ preview(state.voucher.voucher_code) }}</span>
+                <span>{{ preview(preset.voucher.voucher_code) }}</span>
                 <span class="text-xs text-n-slate-11">
-                  {{ preview(state.voucher.end_date) }}
+                  {{ preview(preset.voucher.end_date) }}
                 </span>
               </div>
               <div
-                v-else-if="state.templateType === 5"
+                v-else-if="preset.template_type === 5"
                 class="flex justify-center gap-2 py-2 text-lg text-n-amber-9"
               >
                 <span
-                  v-for="item in state.rating.items"
+                  v-for="item in preset.rating.items"
                   :key="item.rate"
                   class="i-lucide-star"
                 />
               </div>
               <span
-                v-if="state.templateType === 3"
+                v-if="preset.template_type === 3"
                 class="py-1 text-center rounded-lg bg-n-alpha-2"
               >
                 {{ t('ZBS_DESIGNER.PAYMENT.FIXED_BUTTON') }}
               </span>
-              <div v-if="state.buttons.length" class="flex flex-col gap-1 pt-1">
+              <div
+                v-if="preset.buttons.length"
+                class="flex flex-col gap-1 pt-1"
+              >
                 <span
-                  v-for="(button, index) in state.buttons"
+                  v-for="(button, index) in preset.buttons"
                   :key="index"
                   class="py-1 text-center rounded-lg bg-n-alpha-2"
                 >
-                  {{ button.title || t('ZBS_DESIGNER.EDITOR.BUTTON_TITLE') }}
+                  {{ button.title }}
                 </span>
               </div>
             </div>

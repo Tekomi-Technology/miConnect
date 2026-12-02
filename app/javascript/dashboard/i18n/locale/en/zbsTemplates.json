@@ -33,32 +33,21 @@
     },
     "LIST": {
       "HEADER_TITLE": "Zalo ZBS templates",
-      "DESCRIPTION": "Design your own ZBS templates. Submitting sends a template to Zalo for review; once approved it appears wherever you pick a ZBS template.",
-      "NEW": "New template",
+      "DESCRIPTION": "Pick one of the ready-made templates, add your logo and where its buttons lead, then submit it to Zalo for review under this OA. Once approved it appears wherever you pick a ZBS template.",
       "EMPTY": "No templates designed for this inbox yet.",
       "EDIT": "Edit",
       "VIEW": "View",
       "DELETED": "Template deleted",
       "REJECTED_REASON": "Zalo rejected it: {reason}",
-      "ZALO_ID": "Zalo template ID: {id}"
+      "ZALO_ID": "Zalo template ID: {id}",
+      "PRESETS_TITLE": "Ready-made templates",
+      "USE": "Use this template",
+      "YOUR_TEMPLATES": "This inbox's templates"
     },
     "EDITOR": {
-      "NEW_TITLE": "New ZBS template",
-      "EDIT_TITLE": "ZBS template",
-      "HINT": "Write <param_name> where a value changes for each customer, for example <customer_name>. Each parameter gets a type and a sample value that Zalo reviews. Zalo needs a logo or an image, one title, up to 4 paragraphs and 1 table.",
-      "NAME": "Template name",
-      "TAG": "Template type",
-      "BLOCKS": "Content",
-      "ROW_TITLE": "Label",
-      "ROW_VALUE": "Value",
-      "ADD_ROW": "Add row",
+      "HINT": "The wording is written for you and follows Zalo's rules. Add your logo or image and where each button leads; the values in <angle brackets> are filled in per customer when you send.",
       "BUTTONS": "Buttons",
-      "BUTTON_TITLE": "Button text",
-      "BUTTON_CONTENT": "Link or phone number",
-      "ADD_BUTTON": "Add button",
       "PARAMS": "Parameters",
-      "SAMPLE_VALUE": "Sample value",
-      "NOTE": "Note for the Zalo reviewer",
       "PREVIEW": "Preview on Zalo",
       "SAVE_DRAFT": "Save draft",
       "SUBMIT": "Submit to Zalo",
@@ -73,103 +62,80 @@
       "IMAGE_SLOT": "Image (16:9, JPG or PNG)",
       "UPLOADING": "Uploading…",
       "UPLOAD_ERROR": "Could not upload the image to Zalo",
-      "TEMPLATE_KIND": "Template kind",
       "BUTTON_PHONE": "Phone number, for example 0901234567",
-      "BUTTON_MINI_APP": "Mini App link, for example https://zalo.me/s/1234567890/booking"
-    },
-    "BLOCK_TYPES": {
-      "TITLE": "Title",
-      "PARAGRAPH": "Paragraph",
-      "TABLE": "Table"
+      "BUTTON_URL": "Link, for example https://example.com/booking",
+      "PARAMS_HINT": "Filled in for each customer when the template is sent."
     },
     "BUTTON_TYPES": {
       "WEBSITE": "Open website",
-      "PHONE": "Call phone",
-      "OA_PAGE": "Open OA page",
-      "MINI_APP": "Open your Zalo Mini App",
-      "OTHER_MINI_APP": "Open another web page or Mini App"
+      "PHONE": "Call phone"
     },
     "TAGS": {
       "TRANSACTION": "Transaction",
       "CUSTOMER_CARE": "Customer care",
       "PROMOTION": "Promotion"
     },
-    "PARAM_TYPES": {
-      "CUSTOMER_NAME": "Customer name",
-      "PHONE": "Phone number",
-      "ADDRESS": "Address",
-      "CODE": "Code",
-      "LABEL": "Custom label",
-      "STATUS": "Transaction status",
-      "CONTACT": "Contact info",
-      "GENDER": "Title / gender",
-      "PRODUCT": "Product or brand",
-      "QUANTITY": "Quantity or amount",
-      "TIME": "Time",
-      "URL": "URL",
-      "CURRENCY": "Amount in VND",
-      "TRANSFER_NOTE": "Bank transfer note"
-    },
     "RULES": {
-      "NAME": "Template name must be 10–60 characters.",
       "HEADER": "Upload both logos (light and dark), or the image.",
-      "TITLE": "Title must be 9–65 characters.",
-      "PARAGRAPH": "Each paragraph must be 9–400 characters.",
-      "TABLE_ROWS": "A table needs 2–8 rows.",
-      "TABLE_CELLS": "Table labels must be 3–36 characters and values 3–90 characters.",
-      "IMAGE_BUTTON": "A template with an image needs at least one button.",
-      "BUTTON": "Button text must be 5–30 characters and each button needs a link or phone number.",
-      "SAMPLE": "Parameter <{name}> needs a sample value of at most {max} characters.",
+      "BUTTON": "Each button needs a link or phone number.",
       "IMAGE_SIZE": "The image must be at most 500 KB.",
       "LOGO_SHAPE": "The logo must be a PNG of exactly 400×96 pixels.",
       "IMAGE_SHAPE": "The image must have a 16:9 ratio.",
-      "PAYMENT": "Payment needs a bank, an account name and number (1–100 characters), an amount from 2,000 to 500,000,000 VND or a parameter, and a note of at most 90 characters.",
-      "VOUCHER": "Voucher needs a name (1–30 characters), a condition (1–40), an end date, and a code (1–25) or a parameter.",
-      "RATING": "Each rating level needs a title (1–50 characters), a thank-you message (1–100) and a description (1–200); questions are at most 100 characters.",
-      "RATING_BODY": "A rating template allows at most one paragraph."
-    },
-    "TYPES": {
-      "CUSTOM": "Custom",
-      "PAYMENT": "Payment request",
-      "VOUCHER": "Voucher",
-      "RATING": "Service rating"
+      "PAYMENT": "Choose a bank and enter the account name and number (1–100 characters).",
+      "VOUCHER": "The voucher needs a name (1–30 characters) and a condition (1–40 characters)."
     },
     "PAYMENT": {
       "TITLE": "Payment details",
-      "HINT": "Zalo shows the bank account with a fixed \"Pay now\" button. The amount can be a fixed value from 2,000 to 500,000,000 VND or a parameter such as <amount>.",
+      "HINT": "The account customers transfer to. Zalo shows it with a fixed \"Pay now\" button; the amount and transfer note are filled in per customer.",
       "BANK": "Bank",
       "BANK_PLACEHOLDER": "Select a bank",
       "ACCOUNT_NAME": "Account name",
       "ACCOUNT_NUMBER": "Account number",
-      "AMOUNT": "Amount (VND)",
-      "AMOUNT_PLACEHOLDER": "500000 or <amount>",
-      "NOTE": "Transfer note (optional)",
-      "NOTE_PLACEHOLDER": "Order payment or <transfer_note>",
       "FIXED_BUTTON": "Pay now"
     },
     "VOUCHER": {
       "TITLE": "Voucher details",
-      "HINT": "Zalo adds a fixed \"View details\" button for the voucher code. Dates and the code can be parameters such as <end_date> or <voucher_code>.",
+      "HINT": "Zalo adds a fixed \"View details\" button. The voucher code and end date are filled in per customer.",
       "NAME": "Voucher name",
-      "CONDITION": "Condition",
-      "START_DATE": "Start date (optional)",
-      "END_DATE": "End date",
-      "DATE_PLACEHOLDER": "31/12/2026 or <end_date>",
-      "CODE": "Voucher code",
-      "CODE_PLACEHOLDER": "SALE70 or <voucher_code>"
+      "CONDITION": "Condition"
     },
-    "RATING": {
-      "TITLE": "Rating scale",
-      "HINT": "For each level, set what the customer sees after choosing it. Answers are comma-separated choices the customer can tick.",
-      "FIVE_STARS": "Five stars",
-      "FIVE_EMOTIONS": "Five emotions",
-      "THREE_EMOTIONS": "Three emotions",
-      "LEVEL": "Level {rate}",
-      "ITEM_TITLE": "Level title, for example \"Very satisfied\"",
-      "QUESTION": "Follow-up question (optional)",
-      "ANSWERS": "Answers, comma-separated (optional)",
-      "THANKS": "Thank-you message",
-      "DESCRIPTION": "Description"
+    "PRESETS": {
+      "APPOINTMENT_CONFIRMATION": {
+        "NAME": "Appointment confirmation",
+        "DESCRIPTION": "Spas, clinics, on-site surveys, consultations, test drives"
+      },
+      "ORDER_CONFIRMATION": {
+        "NAME": "Order confirmation",
+        "DESCRIPTION": "Retail orders, deposits, accepted quotes, course sign-ups"
+      },
+      "PROGRESS_UPDATE": {
+        "NAME": "Progress update",
+        "DESCRIPTION": "Deliveries, repairs, construction, applications, complaints"
+      },
+      "PAYMENT_REQUEST": {
+        "NAME": "Payment request",
+        "DESCRIPTION": "Instalments, tuition, monthly fees, outstanding invoices"
+      },
+      "SERVICE_COMPLETED": {
+        "NAME": "Completion and warranty",
+        "DESCRIPTION": "Handovers, installations, finished repairs, warranty activation"
+      },
+      "PERIODIC_REMINDER": {
+        "NAME": "Periodic reminder",
+        "DESCRIPTION": "Maintenance, follow-up visits, contract renewals, filter changes"
+      },
+      "SERVICE_RATING": {
+        "NAME": "Service rating",
+        "DESCRIPTION": "After each visit, handover or resolved complaint"
+      },
+      "LOYALTY_VOUCHER": {
+        "NAME": "Thank-you voucher",
+        "DESCRIPTION": "Loyal customers, birthdays, bringing customers back"
+      },
+      "QUOTE": {
+        "NAME": "Quote",
+        "DESCRIPTION": "Construction, equipment, service packages, printing, shipping"
+      }
     }
   }
 }

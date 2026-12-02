@@ -386,6 +386,7 @@ Rails.application.routes.draw do
             resources :zbs_template_designs, only: [:index, :show, :create, :update, :destroy], controller: 'inboxes/zbs_template_designs' do
               post :submit, on: :member
               post :upload_image, on: :collection
+              get :presets, on: :collection
             end
             get :assignable_agents, on: :member
             get :campaigns, on: :member
