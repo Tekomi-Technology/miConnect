@@ -22,7 +22,7 @@ class ZaloOa::SendOnZaloOaService < Base::SendOnChannelService
     )
     message.update!(source_id: msg_id)
   rescue ZaloOa::Client::Error => e
-    message.update!(status: :failed, external_error: e.zbs_description)
+    message.update!(status: :failed, external_error: I18n.with_locale(message.account.locale) { e.zbs_description })
   end
 
   def zbs_payload

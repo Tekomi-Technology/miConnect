@@ -110,7 +110,8 @@
 ## Project-Specific
 
 - **Translations**:
-  - For product and source-string changes, only update `en.yml` and `en.json`; other languages are handled through Crowdin and the community
+  - For product and source-string changes, update English (`en.yml`, `locale/en/*.json`) and Vietnamese (`vi.yml`, `locale/vi/*.json`, plus `locale/vi/index.js` for a new file). Crowdin only covers strings that come from upstream Chatwoot, so a fork string left without Vietnamese shows in English to Vietnamese users; leave the other languages to Crowdin and the community
+  - Background jobs run in the default locale (English); wrap user-facing text a job stores, such as `external_error` or activity messages, in `I18n.with_locale(account.locale)`
   - Crowdin-generated translation sync PRs may update non-English locale files; do not flag those changes solely for modifying translated locale files
   - Preserve product and brand names, OAuth scopes, API values, and other machine-readable identifiers unless an official localized form exists
   - When reviewing Crowdin syncs, verify protected terms remain unchanged. Add newly introduced product names, brand names, and machine-readable identifiers to the Crowdin glossary as non-translatable, and keep the glossary current

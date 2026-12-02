@@ -611,7 +611,8 @@
           "ALLOW_CONVERSATION_FAQS": "Tạo câu hỏi thường gặp từ hội thoại đã xử lý xong",
           "ALLOW_MEMORIES": "Ghi lại thông tin quan trọng như trí nhớ từ tương tác với khách.",
           "ALLOW_CITATIONS": "Kèm trích dẫn nguồn trong câu trả lời",
-          "ALLOW_CONTACT_ATTRIBUTES": "Cho phép truy cập thông tin liên hệ"
+          "ALLOW_CONTACT_ATTRIBUTES": "Cho phép truy cập thông tin liên hệ",
+          "ALLOW_GENERAL_KNOWLEDGE": "Trả lời cả câu hỏi kiến thức chung ngoài kho kiến thức (thông tin doanh nghiệp vẫn chỉ lấy từ tài liệu của bạn)"
         },
         "INACTIVITY_RESOLUTION": {
           "TITLE": "Khi khách ngừng trả lời",

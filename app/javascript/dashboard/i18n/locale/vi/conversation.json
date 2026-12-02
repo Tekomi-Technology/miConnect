@@ -160,6 +160,15 @@
         "METADATA": "Metadata",
         "CALLBOT": "Callbot",
         "CUSTOMER": "Khách hàng"
+      },
+      "EMOTION_ANALYSIS": {
+        "ANALYZE": "Phân tích cảm xúc cuộc gọi",
+        "ANALYZING": "Đang phân tích cuộc gọi…",
+        "RESULT": "Cảm xúc nổi bật: {emotion}",
+        "REVIEW": "Ghi chú cho nhân viên: Hãy xem lại cuộc gọi này vì khách có trải nghiệm tiêu cực.",
+        "NOTE": "Đánh giá cảm xúc cuộc gọi: {emotion}. Hãy nghe lại bản ghi âm. {reason}",
+        "NOTE_SAVED": "Đã thêm ghi chú nội bộ vào hội thoại.",
+        "NOTE_ERROR": "Đã có kết quả cảm xúc nhưng không lưu được ghi chú nội bộ."
       }
     },
     "HEADER": {
@@ -492,6 +501,23 @@
       "AI": "AI",
       "NOTE": "Ghi chú nội bộ · chỉ nhân viên thấy",
       "AUTO": "Tự động"
+    },
+    "ZALO_OA_WINDOW": {
+      "REMAINING": "{hours} giờ {minutes} phút",
+      "OPEN": "Khung trả lời miễn phí trên Zalo: còn {time}, đã dùng {sent}/{limit} tin.",
+      "NEAR": "Khung trả lời miễn phí trên Zalo: còn {time}, đã dùng {sent}/{limit} tin. Sắp hết lượt.",
+      "LIMIT": "Đã dùng hết {limit} tin trả lời miễn phí trong khung này. Zalo có thể từ chối tin tiếp theo cho đến khi khách nhắn lại.",
+      "EXPIRED": "Khung trả lời miễn phí 48 giờ đã đóng. Zalo có thể từ chối tin trả lời thường cho đến khi khách nhắn lại. Hãy gửi mẫu ZBS thay thế.",
+      "NEVER": "Khách chưa từng nhắn tới OA này nên Zalo có thể từ chối tin trả lời thường. Hãy gửi mẫu ZBS thay thế."
+    },
+    "CONTACT_HISTORY": {
+      "OLDER": "Hội thoại trước với khách này",
+      "NEWER": "Hội thoại sau với khách này",
+      "OLDER_WITH": "Hội thoại trước với {name} · {time}",
+      "NEWER_WITH": "Hội thoại sau với {name} · {time}",
+      "CUSTOMER": "khách này",
+      "REPLY_TO_OLDER": "Trả lời trong hội thoại cũ này",
+      "GO_TO_LATEST": "Tới hội thoại mới nhất"
     }
   },
   "EMAIL_TRANSCRIPT": {

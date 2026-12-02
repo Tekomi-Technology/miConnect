@@ -485,7 +485,8 @@
           "ERROR_MESSAGE": "Không thể tạo kênh điện thoại"
         },
         "TURN_URLS": "URL TURN (không bắt buộc, mỗi dòng một URL)",
-        "TURN_SECRET": "Khoá bí mật dùng chung TURN"
+        "TURN_SECRET": "Khoá bí mật dùng chung TURN",
+        "TURN_PLACEHOLDER": "turn:turn.example.com:3478?transport=udp"
       },
       "SOFTPHONE": {
         "HIDE": "Ẩn bàn phím gọi điện",
@@ -798,7 +799,8 @@
       "CSAT": "CSAT",
       "VOICE": "Thoại",
       "CALLS": "Cuộc gọi",
-      "SOFTPHONE": "Điện thoại mềm"
+      "SOFTPHONE": "Điện thoại mềm",
+      "ZALO_GROUPS": "Nhóm Zalo"
     },
     "VOICE_CONFIGURATION": {
       "ENABLE_VOICE": {
@@ -1532,6 +1534,29 @@
       "HINT": "Đổi cài đặt này sẽ kết nối lại phiên Zalo ngay lập tức.",
       "SAVED": "Đã lưu cài đặt proxy",
       "ERROR": "Không cập nhật được cài đặt proxy"
+    },
+    "ZALO_GROUPS": {
+      "DESCRIPTION": "Các nhóm chat (GMF) do OA này quản lý. Tin của thành viên hiện trong mục Nhóm chat của hộp thư và nhân viên trả lời ngay trong nhóm. Zalo chỉ cung cấp nhóm cho OA đã xác thực dùng gói Nâng cao hoặc Cao cấp, và mỗi nhóm dùng một gói nhóm.",
+      "NEW": "Tạo nhóm",
+      "NAME": "Tên nhóm",
+      "GROUP_DESCRIPTION": "Mô tả (không bắt buộc)",
+      "PACKAGE_LABEL": "Gói nhóm",
+      "PACKAGE_PLACEHOLDER": "Chọn gói",
+      "PACKAGE": "{type} · hiệu lực đến {date}",
+      "NO_PACKAGES": "OA chưa có gói nhóm nào còn trống. Hãy mua hoặc gia hạn trong trang quản lý OA.",
+      "MEMBERS": "Thành viên",
+      "MEMBERS_HINT": "Chọn 1–99 liên hệ đang chat với OA này; ít nhất một người phải là quản trị viên của OA.",
+      "SEARCH": "Tìm liên hệ",
+      "SELECTED": "Đã chọn {count}",
+      "CANCEL": "Huỷ",
+      "CREATE": "Tạo nhóm",
+      "CREATED": "Đã tạo nhóm Zalo",
+      "CREATE_ERROR": "Không tạo được nhóm Zalo",
+      "LOAD_ERROR": "Không tải được danh sách nhóm Zalo",
+      "EMPTY": "OA này chưa quản lý nhóm chat nào.",
+      "MEMBER_COUNT": "{count} thành viên",
+      "ENABLED": "Đang hoạt động",
+      "DISABLED": "Ngừng hoạt động"
     }
   }
 }
