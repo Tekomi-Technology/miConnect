@@ -10,6 +10,7 @@ import ZbsTemplateDesignsAPI from 'dashboard/api/zbsTemplateDesigns';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Select from 'dashboard/components-next/select/Select.vue';
 import Spinner from 'dashboard/components-next/spinner/Spinner.vue';
+import ZbsPresetPreview from '../components/ZbsPresetPreview.vue';
 
 const { t } = useI18n();
 const router = useRouter();
@@ -140,9 +141,12 @@ watch(selectedInboxId, loadDesigns, { immediate: true });
                   {{ tagLabel(preset.tag) }}
                 </span>
               </div>
-              <p class="flex-1 mb-0 text-xs text-n-slate-11">
+              <p class="mb-0 text-xs text-n-slate-11">
                 {{ t(`ZBS_DESIGNER.PRESETS.${presetKey(preset)}.DESCRIPTION`) }}
               </p>
+              <div class="flex-1 p-3 rounded-2xl bg-n-alpha-1">
+                <ZbsPresetPreview :preset="preset" />
+              </div>
               <Button
                 :label="t('ZBS_DESIGNER.LIST.USE')"
                 size="sm"

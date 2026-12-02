@@ -97,7 +97,8 @@
       "TITLE": "Voucher details",
       "HINT": "Zalo adds a fixed \"View details\" button. The voucher code and end date are filled in per customer.",
       "NAME": "Voucher name",
-      "CONDITION": "Condition"
+      "CONDITION": "Condition",
+      "FIXED_BUTTON": "View details"
     },
     "PRESETS": {
       "APPOINTMENT_CONFIRMATION": {
@@ -136,6 +137,15 @@
         "NAME": "Quote",
         "DESCRIPTION": "Construction, equipment, service packages, printing, shipping"
       }
+    },
+    "PREVIEW": {
+      "LOGO": "Your logo",
+      "IMAGE": "Your 16:9 image",
+      "BANK": "Your bank",
+      "ACCOUNT_NAME": "Account name",
+      "ACCOUNT_NUMBER": "Account number",
+      "VOUCHER_NAME": "Voucher name",
+      "VOUCHER_CONDITION": "Voucher condition"
     }
   }
 }
