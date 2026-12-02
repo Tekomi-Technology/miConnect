@@ -24,6 +24,7 @@ const inboxOptions = computed(() =>
 
 const selectedInboxId = ref(zaloOaInboxes.value[0]?.id || '');
 const designs = ref([]);
+const presets = ref([]);
 const isLoading = ref(false);
 
 const STATUS_CLASSES = {
@@ -43,12 +44,24 @@ const statusLabel = status =>
   })[status];
 const isEditable = design => ['draft', 'rejected'].includes(design.status);
 
+const presetKey = preset => preset.key.toUpperCase();
+const tagLabel = tag =>
+  ({
+    1: t('ZBS_DESIGNER.TAGS.TRANSACTION'),
+    2: t('ZBS_DESIGNER.TAGS.CUSTOMER_CARE'),
+    3: t('ZBS_DESIGNER.TAGS.PROMOTION'),
+  })[tag];
+
 const loadDesigns = async () => {
   if (!selectedInboxId.value) return;
   isLoading.value = true;
   try {
-    const { data } = await ZbsTemplateDesignsAPI.getAll(selectedInboxId.value);
-    designs.value = data;
+    const [designsResponse, presetsResponse] = await Promise.all([
+      ZbsTemplateDesignsAPI.getAll(selectedInboxId.value),
+      ZbsTemplateDesignsAPI.presets(selectedInboxId.value),
+    ]);
+    designs.value = designsResponse.data;
+    presets.value = presetsResponse.data;
   } finally {
     isLoading.value = false;
   }
@@ -56,10 +69,16 @@ const loadDesigns = async () => {
 
 const openEditor = designId => {
   router.push({
-    name: designId
-      ? 'campaigns_zbs_template_edit'
-      : 'campaigns_zbs_template_new',
+    name: 'campaigns_zbs_template_edit',
     params: { inboxId: selectedInboxId.value, designId },
+  });
+};
+
+const usePreset = preset => {
+  router.push({
+    name: 'campaigns_zbs_template_new',
+    params: { inboxId: selectedInboxId.value },
+    query: { preset: preset.key },
   });
 };
 
@@ -86,20 +105,11 @@ watch(selectedInboxId, loadDesigns, { immediate: true });
         <span class="text-heading-1 text-n-slate-12">
           {{ t('ZBS_DESIGNER.LIST.HEADER_TITLE') }}
         </span>
-        <div class="flex items-center gap-2">
-          <Select
-            v-if="inboxOptions.length > 1"
-            v-model="selectedInboxId"
-            :options="inboxOptions"
-          />
-          <Button
-            :label="t('ZBS_DESIGNER.LIST.NEW')"
-            icon="i-lucide-plus"
-            size="sm"
-            :disabled="!selectedInboxId"
-            @click="openEditor()"
-          />
-        </div>
+        <Select
+          v-if="inboxOptions.length > 1"
+          v-model="selectedInboxId"
+          :options="inboxOptions"
+        />
       </div>
     </header>
     <main class="flex-1 px-6 overflow-y-auto">
@@ -110,10 +120,46 @@ watch(selectedInboxId, loadDesigns, { immediate: true });
         <div v-if="isLoading" class="flex justify-center py-10">
           <Spinner />
         </div>
-        <p v-else-if="!designs.length" class="mb-0 text-sm text-n-slate-11">
-          {{ t('ZBS_DESIGNER.LIST.EMPTY') }}
-        </p>
         <template v-else>
+          <span class="mt-2 text-sm font-medium text-n-slate-12">
+            {{ t('ZBS_DESIGNER.LIST.PRESETS_TITLE') }}
+          </span>
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div
+              v-for="preset in presets"
+              :key="preset.key"
+              class="flex flex-col gap-2 p-4 border rounded-xl border-n-weak"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-n-slate-12">
+                  {{ t(`ZBS_DESIGNER.PRESETS.${presetKey(preset)}.NAME`) }}
+                </span>
+                <span
+                  class="px-2 py-0.5 text-xs rounded-md shrink-0 bg-n-alpha-2 text-n-slate-11"
+                >
+                  {{ tagLabel(preset.tag) }}
+                </span>
+              </div>
+              <p class="flex-1 mb-0 text-xs text-n-slate-11">
+                {{ t(`ZBS_DESIGNER.PRESETS.${presetKey(preset)}.DESCRIPTION`) }}
+              </p>
+              <Button
+                :label="t('ZBS_DESIGNER.LIST.USE')"
+                size="sm"
+                slate
+                faded
+                class="self-start"
+                :disabled="!selectedInboxId"
+                @click="usePreset(preset)"
+              />
+            </div>
+          </div>
+          <span class="mt-4 text-sm font-medium text-n-slate-12">
+            {{ t('ZBS_DESIGNER.LIST.YOUR_TEMPLATES') }}
+          </span>
+          <p v-if="!designs.length" class="mb-0 text-sm text-n-slate-11">
+            {{ t('ZBS_DESIGNER.LIST.EMPTY') }}
+          </p>
           <div
             v-for="design in designs"
             :key="design.id"

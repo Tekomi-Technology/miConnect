@@ -33,32 +33,21 @@
     },
     "LIST": {
       "HEADER_TITLE": "Mẫu Zalo ZBS",
-      "DESCRIPTION": "Tự thiết kế mẫu ZBS. Khi gửi duyệt, mẫu được chuyển cho Zalo xét duyệt; sau khi được duyệt, mẫu xuất hiện ở mọi nơi chọn mẫu ZBS.",
-      "NEW": "Tạo mẫu",
+      "DESCRIPTION": "Chọn một mẫu có sẵn, thêm logo và nơi các nút dẫn tới, rồi gửi Zalo duyệt dưới OA này. Sau khi được duyệt, mẫu xuất hiện ở mọi nơi chọn mẫu ZBS.",
       "EMPTY": "Hộp thư này chưa có mẫu nào được thiết kế.",
       "EDIT": "Sửa",
       "VIEW": "Xem",
       "DELETED": "Đã xoá mẫu",
       "REJECTED_REASON": "Zalo từ chối: {reason}",
-      "ZALO_ID": "ID mẫu trên Zalo: {id}"
+      "ZALO_ID": "ID mẫu trên Zalo: {id}",
+      "PRESETS_TITLE": "Mẫu có sẵn",
+      "USE": "Dùng mẫu này",
+      "YOUR_TEMPLATES": "Mẫu của hộp thư này"
     },
     "EDITOR": {
-      "NEW_TITLE": "Mẫu ZBS mới",
-      "EDIT_TITLE": "Mẫu ZBS",
-      "HINT": "Viết <param_name> ở chỗ giá trị thay đổi theo từng khách, ví dụ <customer_name>. Mỗi tham số cần một kiểu và một giá trị mẫu để Zalo duyệt. Zalo yêu cầu có logo hoặc hình ảnh, một tiêu đề, tối đa 4 đoạn văn và 1 bảng.",
-      "NAME": "Tên mẫu",
-      "TAG": "Loại mẫu",
-      "BLOCKS": "Nội dung",
-      "ROW_TITLE": "Nhãn",
-      "ROW_VALUE": "Giá trị",
-      "ADD_ROW": "Thêm dòng",
+      "HINT": "Nội dung đã được soạn sẵn theo đúng quy định của Zalo. Anh/chị chỉ cần thêm logo hoặc ảnh và nơi mỗi nút dẫn tới; các giá trị trong <ngoặc nhọn> được điền theo từng khách khi gửi.",
       "BUTTONS": "Nút bấm",
-      "BUTTON_TITLE": "Chữ trên nút",
-      "BUTTON_CONTENT": "Đường dẫn hoặc số điện thoại",
-      "ADD_BUTTON": "Thêm nút",
       "PARAMS": "Tham số",
-      "SAMPLE_VALUE": "Giá trị mẫu",
-      "NOTE": "Ghi chú cho người duyệt của Zalo",
       "PREVIEW": "Xem trước trên Zalo",
       "SAVE_DRAFT": "Lưu nháp",
       "SUBMIT": "Gửi Zalo duyệt",
@@ -73,103 +62,80 @@
       "IMAGE_SLOT": "Hình ảnh (16:9, JPG hoặc PNG)",
       "UPLOADING": "Đang tải lên…",
       "UPLOAD_ERROR": "Không tải được hình ảnh lên Zalo",
-      "TEMPLATE_KIND": "Kiểu mẫu",
       "BUTTON_PHONE": "Số điện thoại, ví dụ 0901234567",
-      "BUTTON_MINI_APP": "Đường dẫn Mini App, ví dụ https://zalo.me/s/1234567890/booking"
-    },
-    "BLOCK_TYPES": {
-      "TITLE": "Tiêu đề",
-      "PARAGRAPH": "Đoạn văn",
-      "TABLE": "Bảng"
+      "BUTTON_URL": "Đường dẫn, ví dụ https://example.com/dat-lich",
+      "PARAMS_HINT": "Được điền theo từng khách khi gửi mẫu."
     },
     "BUTTON_TYPES": {
       "WEBSITE": "Mở website",
-      "PHONE": "Gọi điện",
-      "OA_PAGE": "Mở trang OA",
-      "MINI_APP": "Mở Zalo Mini App của bạn",
-      "OTHER_MINI_APP": "Mở trang web hoặc Mini App khác"
+      "PHONE": "Gọi điện"
     },
     "TAGS": {
       "TRANSACTION": "Giao dịch",
       "CUSTOMER_CARE": "Chăm sóc khách hàng",
       "PROMOTION": "Khuyến mãi"
     },
-    "PARAM_TYPES": {
-      "CUSTOMER_NAME": "Tên khách hàng",
-      "PHONE": "Số điện thoại",
-      "ADDRESS": "Địa chỉ",
-      "CODE": "Mã",
-      "LABEL": "Nhãn tuỳ chỉnh",
-      "STATUS": "Trạng thái giao dịch",
-      "CONTACT": "Thông tin liên hệ",
-      "GENDER": "Danh xưng / giới tính",
-      "PRODUCT": "Sản phẩm hoặc thương hiệu",
-      "QUANTITY": "Số lượng hoặc số tiền",
-      "TIME": "Thời gian",
-      "URL": "URL",
-      "CURRENCY": "Số tiền (VNĐ)",
-      "TRANSFER_NOTE": "Nội dung chuyển khoản"
-    },
     "RULES": {
-      "NAME": "Tên mẫu phải dài 10–60 ký tự.",
       "HEADER": "Tải lên đủ cả hai logo (sáng và tối), hoặc một hình ảnh.",
-      "TITLE": "Tiêu đề phải dài 9–65 ký tự.",
-      "PARAGRAPH": "Mỗi đoạn văn phải dài 9–400 ký tự.",
-      "TABLE_ROWS": "Bảng cần có 2–8 dòng.",
-      "TABLE_CELLS": "Nhãn trong bảng phải dài 3–36 ký tự và giá trị dài 3–90 ký tự.",
-      "IMAGE_BUTTON": "Mẫu có hình ảnh cần ít nhất một nút bấm.",
-      "BUTTON": "Chữ trên nút phải dài 5–30 ký tự và mỗi nút cần một đường dẫn hoặc số điện thoại.",
-      "SAMPLE": "Tham số <{name}> cần giá trị mẫu dài tối đa {max} ký tự.",
+      "BUTTON": "Mỗi nút cần một đường dẫn hoặc số điện thoại.",
       "IMAGE_SIZE": "Hình ảnh tối đa 500 KB.",
       "LOGO_SHAPE": "Logo phải là ảnh PNG đúng kích thước 400×96 pixel.",
       "IMAGE_SHAPE": "Hình ảnh phải có tỉ lệ 16:9.",
-      "PAYMENT": "Yêu cầu thanh toán cần ngân hàng, tên và số tài khoản (1–100 ký tự), số tiền từ 2.000 đến 500.000.000 VNĐ hoặc một tham số, và nội dung chuyển khoản tối đa 90 ký tự.",
-      "VOUCHER": "Voucher cần tên (1–30 ký tự), điều kiện (1–40), ngày kết thúc, và mã (1–25) hoặc một tham số.",
-      "RATING": "Mỗi mức đánh giá cần tiêu đề (1–50 ký tự), lời cảm ơn (1–100) và mô tả (1–200); câu hỏi tối đa 100 ký tự.",
-      "RATING_BODY": "Mẫu đánh giá chỉ được có tối đa một đoạn văn."
-    },
-    "TYPES": {
-      "CUSTOM": "Tuỳ chỉnh",
-      "PAYMENT": "Yêu cầu thanh toán",
-      "VOUCHER": "Voucher",
-      "RATING": "Đánh giá dịch vụ"
+      "PAYMENT": "Chọn ngân hàng và nhập tên, số tài khoản (1–100 ký tự).",
+      "VOUCHER": "Voucher cần tên (1–30 ký tự) và điều kiện (1–40 ký tự)."
     },
     "PAYMENT": {
       "TITLE": "Thông tin thanh toán",
-      "HINT": "Zalo hiển thị tài khoản ngân hàng kèm nút cố định \"Thanh toán ngay\". Số tiền có thể là giá trị cố định từ 2.000 đến 500.000.000 VNĐ hoặc một tham số như <amount>.",
+      "HINT": "Tài khoản khách chuyển tiền vào. Zalo hiển thị kèm nút cố định \"Thanh toán ngay\"; số tiền và nội dung chuyển khoản được điền theo từng khách.",
       "BANK": "Ngân hàng",
       "BANK_PLACEHOLDER": "Chọn ngân hàng",
       "ACCOUNT_NAME": "Tên tài khoản",
       "ACCOUNT_NUMBER": "Số tài khoản",
-      "AMOUNT": "Số tiền (VNĐ)",
-      "AMOUNT_PLACEHOLDER": "500000 hoặc <amount>",
-      "NOTE": "Nội dung chuyển khoản (không bắt buộc)",
-      "NOTE_PLACEHOLDER": "Thanh toán đơn hàng hoặc <transfer_note>",
       "FIXED_BUTTON": "Thanh toán ngay"
     },
     "VOUCHER": {
       "TITLE": "Thông tin voucher",
-      "HINT": "Zalo thêm nút cố định \"Xem chi tiết\" cho mã voucher. Ngày và mã có thể là tham số như <end_date> hoặc <voucher_code>.",
+      "HINT": "Zalo thêm nút cố định \"Xem chi tiết\". Mã voucher và ngày hết hạn được điền theo từng khách.",
       "NAME": "Tên voucher",
-      "CONDITION": "Điều kiện",
-      "START_DATE": "Ngày bắt đầu (không bắt buộc)",
-      "END_DATE": "Ngày kết thúc",
-      "DATE_PLACEHOLDER": "31/12/2026 hoặc <end_date>",
-      "CODE": "Mã voucher",
-      "CODE_PLACEHOLDER": "SALE70 hoặc <voucher_code>"
+      "CONDITION": "Điều kiện"
     },
-    "RATING": {
-      "TITLE": "Thang đánh giá",
-      "HINT": "Với mỗi mức, đặt nội dung khách thấy sau khi chọn mức đó. Câu trả lời là các lựa chọn cách nhau bằng dấu phẩy để khách đánh dấu.",
-      "FIVE_STARS": "Năm sao",
-      "FIVE_EMOTIONS": "Năm cảm xúc",
-      "THREE_EMOTIONS": "Ba cảm xúc",
-      "LEVEL": "Mức {rate}",
-      "ITEM_TITLE": "Tiêu đề mức, ví dụ \"Rất hài lòng\"",
-      "QUESTION": "Câu hỏi tiếp theo (không bắt buộc)",
-      "ANSWERS": "Câu trả lời, cách nhau bằng dấu phẩy (không bắt buộc)",
-      "THANKS": "Lời cảm ơn",
-      "DESCRIPTION": "Mô tả"
+    "PRESETS": {
+      "APPOINTMENT_CONFIRMATION": {
+        "NAME": "Xác nhận lịch hẹn",
+        "DESCRIPTION": "Spa, phòng khám, khảo sát kỹ thuật, tư vấn, lái thử xe"
+      },
+      "ORDER_CONFIRMATION": {
+        "NAME": "Xác nhận đơn hàng",
+        "DESCRIPTION": "Bán lẻ, đặt cọc, báo giá đã chốt, đăng ký khoá học"
+      },
+      "PROGRESS_UPDATE": {
+        "NAME": "Cập nhật tiến độ",
+        "DESCRIPTION": "Giao hàng, sửa chữa, thi công, hồ sơ, xử lý khiếu nại"
+      },
+      "PAYMENT_REQUEST": {
+        "NAME": "Yêu cầu thanh toán",
+        "DESCRIPTION": "Thanh toán đợt, học phí, phí dịch vụ tháng, công nợ"
+      },
+      "SERVICE_COMPLETED": {
+        "NAME": "Hoàn tất và bảo hành",
+        "DESCRIPTION": "Bàn giao, lắp đặt, sửa chữa xong, kích hoạt bảo hành"
+      },
+      "PERIODIC_REMINDER": {
+        "NAME": "Nhắc lịch định kỳ",
+        "DESCRIPTION": "Bảo dưỡng, tái khám, gia hạn hợp đồng, thay lõi lọc"
+      },
+      "SERVICE_RATING": {
+        "NAME": "Đánh giá dịch vụ",
+        "DESCRIPTION": "Sau mỗi lần phục vụ, bàn giao hoặc xử lý khiếu nại"
+      },
+      "LOYALTY_VOUCHER": {
+        "NAME": "Ưu đãi tri ân",
+        "DESCRIPTION": "Khách quen, sinh nhật, kéo khách quay lại"
+      },
+      "QUOTE": {
+        "NAME": "Báo giá",
+        "DESCRIPTION": "Thi công, thiết bị, gói dịch vụ, in ấn, vận chuyển"
+      }
     }
   }
 }

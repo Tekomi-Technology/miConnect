@@ -1,9 +1,10 @@
-# ZBS templates designed in miConnect for one Zalo OA inbox. A draft or a template Zalo rejected can
-# be edited; submit sends it to Zalo for review.
+# ZBS templates of one Zalo OA inbox, each built from a Tekomi preset (ZaloOa::Zbs::Preset) and the unit's
+# own logo, button targets, bank account or voucher. A draft or a template Zalo rejected can be edited;
+# submit sends it to Zalo for review.
 class Api::V1::Accounts::Inboxes::ZbsTemplateDesignsController < Api::V1::Accounts::BaseController
   before_action :check_admin_authorization?
   before_action :fetch_inbox
-  before_action :fetch_design, except: [:index, :create, :upload_image]
+  before_action :fetch_design, except: [:index, :presets, :create, :upload_image]
   before_action :ensure_editable, only: [:update, :submit]
 
   rescue_from(ZaloOa::Client::Error) { |error| render_could_not_create_error(error.zbs_description) }
@@ -12,17 +13,22 @@ class Api::V1::Accounts::Inboxes::ZbsTemplateDesignsController < Api::V1::Accoun
     render json: ZbsTemplateDesign.where(inbox: @inbox).order(updated_at: :desc).map { |design| design_payload(design) }
   end
 
+  def presets
+    render json: ZaloOa::Zbs::Preset::ALL
+  end
+
   def show
     render json: design_payload(@design)
   end
 
   def create
-    design = ZbsTemplateDesign.create!(design_params.merge(account: Current.account, inbox: @inbox, created_by: Current.user))
+    attributes = ZaloOa::Zbs::Preset.design_attributes(design_params.require(:preset), unit_values)
+    design = ZbsTemplateDesign.create!(attributes.merge(account: Current.account, inbox: @inbox, created_by: Current.user))
     render json: design_payload(design), status: :created
   end
 
   def update
-    @design.update!(design_params)
+    @design.update!(ZaloOa::Zbs::Preset.design_attributes(@design.layout['preset'], unit_values))
     render json: design_payload(@design)
   end
 
@@ -60,11 +66,17 @@ class Api::V1::Accounts::Inboxes::ZbsTemplateDesignsController < Api::V1::Accoun
   end
 
   def design_params
-    attributes = params.require(:zbs_template_design)
-    attributes.permit(:name, :template_type, :tag, :note).merge(
-      layout: attributes.fetch(:layout, {}).permit!.to_h,
-      params: attributes.fetch(:params, []).map { |param| param.permit(:name, :type, :sample_value).to_h }
-    )
+    params.require(:zbs_template_design)
+  end
+
+  def unit_values
+    {
+      header: design_params.require(:header).permit(:type, light: [:media_id, :preview], dark: [:media_id, :preview],
+                                                            image: [:media_id, :preview]).to_h,
+      button_contents: design_params.fetch(:button_contents, []),
+      payment: design_params.fetch(:payment, {}).permit(:bank_code, :account_name, :bank_account).to_h,
+      voucher: design_params.fetch(:voucher, {}).permit(:name, :condition).to_h
+    }
   end
 
   def design_payload(design)

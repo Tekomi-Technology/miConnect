@@ -10,6 +10,10 @@ class ZbsTemplateDesignsAPI extends ApiClient {
     return axios.get(`${this.url}/${inboxId}/zbs_template_designs`);
   }
 
+  presets(inboxId) {
+    return axios.get(`${this.url}/${inboxId}/zbs_template_designs/presets`);
+  }
+
   show(inboxId, id) {
     return axios.get(`${this.url}/${inboxId}/zbs_template_designs/${id}`);
   }
