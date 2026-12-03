@@ -383,6 +383,8 @@ Rails.application.routes.draw do
               collection do
                 get :consent
                 post :consent, action: :request_consent
+                get :call_center
+                post :inbound_link
               end
             end
             resources :zalo_groups, only: [:index, :create], controller: 'inboxes/zalo_groups' do

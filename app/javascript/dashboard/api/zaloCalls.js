@@ -19,6 +19,17 @@ class ZaloCallsAPI extends ApiClient {
       call_type: callType,
     });
   }
+
+  getCallCenter(inboxId) {
+    return axios.get(`${this.url}/${inboxId}/zalo_calls/call_center`);
+  }
+
+  createInboundLink(inboxId, { callType, branchId }) {
+    return axios.post(`${this.url}/${inboxId}/zalo_calls/inbound_link`, {
+      call_type: callType,
+      branch_id: branchId,
+    });
+  }
 }
 
 export default new ZaloCallsAPI();

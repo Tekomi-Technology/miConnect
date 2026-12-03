@@ -28,6 +28,7 @@ import ConfigurationPage from './settingsPage/ConfigurationPage.vue';
 import VoiceConfigurationPage from './settingsPage/VoiceConfigurationPage.vue';
 import WhatsappCallingPage from './settingsPage/WhatsappCallingPage.vue';
 import ZaloGroupsPage from './settingsPage/ZaloGroupsPage.vue';
+import ZaloCallsPage from './settingsPage/ZaloCallsPage.vue';
 import PhoneConfigurationPage from './settingsPage/PhoneConfigurationPage.vue';
 import CustomerSatisfactionPage from './settingsPage/CustomerSatisfactionPage.vue';
 import CollaboratorsPage from './settingsPage/CollaboratorsPage.vue';
@@ -60,6 +61,7 @@ export default {
     VoiceConfigurationPage,
     WhatsappCallingPage,
     ZaloGroupsPage,
+    ZaloCallsPage,
     PhoneConfigurationPage,
     CustomerSatisfactionPage,
     FacebookReauthorize,
@@ -299,6 +301,7 @@ export default {
         visibleToAllChannelTabs = [
           ...visibleToAllChannelTabs,
           { key: 'zalo-groups', name: this.$t('INBOX_MGMT.TABS.ZALO_GROUPS') },
+          { key: 'zalo-calls', name: this.$t('INBOX_MGMT.TABS.ZALO_CALLS') },
         ];
       }
 
@@ -1427,6 +1430,9 @@ export default {
         </div>
         <div v-if="selectedTabKey === 'zalo-groups'" class="mx-6 max-w-4xl">
           <ZaloGroupsPage :inbox="inbox" />
+        </div>
+        <div v-if="selectedTabKey === 'zalo-calls'" class="mx-6 max-w-4xl">
+          <ZaloCallsPage :inbox="inbox" />
         </div>
         <div
           v-if="selectedTabKey === 'calls-configuration'"

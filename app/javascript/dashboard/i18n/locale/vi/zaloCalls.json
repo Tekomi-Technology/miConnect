@@ -38,6 +38,21 @@
       "REQUESTED": "Đã gửi yêu cầu cho phép gọi tới khách",
       "LOAD_ERROR": "Không kiểm tra được quyền gọi với Zalo.",
       "REQUEST_ERROR": "Không gửi được yêu cầu cho phép gọi."
+    },
+    "LINKS": {
+      "DESCRIPTION": "Tạo link và mã QR để khách bấm gọi tới OA này qua Zalo. Có thể đặt trên website, gửi trong tin nhắn hoặc in lên ấn phẩm. Cuộc gọi đổ về tổng đài của OA (Zalo Cloud Connect hoặc Mini Call Center).",
+      "NO_BRANCHES": "OA chưa có nhánh gọi nào. Hãy thiết lập Zalo Cloud Connect hoặc Mini Call Center cho OA trước khi gửi link gọi.",
+      "BRANCH_LABEL": "Nhánh nhận cuộc gọi",
+      "ANY_BRANCH": "Nhánh mặc định",
+      "BRANCH_OFF": "{name} (đang tắt)",
+      "CREATE": "Tạo link gọi",
+      "EXPIRES_AT": "Link và mã QR dùng được đến {time}.",
+      "COPY": "Sao chép link",
+      "COPIED": "Đã sao chép link gọi",
+      "OPEN_QR": "Mở ảnh mã QR",
+      "QR_ALT": "Mã QR để gọi OA qua Zalo",
+      "LOAD_ERROR": "Không tải được danh sách nhánh gọi của OA từ Zalo.",
+      "CREATE_ERROR": "Không tạo được link gọi."
     }
   }
 }

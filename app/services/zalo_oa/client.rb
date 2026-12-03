@@ -164,6 +164,16 @@ class ZaloOa::Client
       zbs_data(response)['media_id'].to_s
     end
 
+    # Agents and branches of the OA's call center (Zalo Cloud Connect or Mini Call Center).
+    def call_center_info(access_token)
+      get("#{API_BASE}/v3.0/oa/call/getmccinfo", access_token)['data'] || {}
+    end
+
+    # A link and QR code customers open to call the OA; Zalo returns how many seconds they stay valid in `ttl`.
+    def inbound_call_link(access_token, call_type:, branch_id: nil)
+      post_oa('/v3.0/oa/call/inbound', access_token, { call_type: call_type, branch_id: branch_id.presence }.compact)
+    end
+
     private
 
     def post_oa(path, access_token, body)

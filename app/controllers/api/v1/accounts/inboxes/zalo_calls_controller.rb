@@ -1,4 +1,4 @@
-# Permission to call a contact through a Zalo OA inbox (Zalo Cloud Connect).
+# Zalo OA calls (Zalo Cloud Connect): permission to call a contact, and links customers open to call the OA.
 class Api::V1::Accounts::Inboxes::ZaloCallsController < Api::V1::Accounts::BaseController
   before_action :fetch_inbox
 
@@ -14,6 +14,16 @@ class Api::V1::Accounts::Inboxes::ZaloCallsController < Api::V1::Accounts::BaseC
   # Zalo charges the OA 440đ per request.
   def request_consent
     render json: call_consent.request(reason_code: params.require(:reason_code), call_type: params.require(:call_type))
+  end
+
+  def call_center
+    info = ZaloOa::Client.call_center_info(@inbox.channel.valid_access_token)
+    render json: { branches: Array(info['branches']) }
+  end
+
+  def inbound_link
+    link = ZaloOa::Client.inbound_call_link(@inbox.channel.valid_access_token, call_type: params.require(:call_type), branch_id: params[:branch_id])
+    render json: { call_link: link['call_link'], qr_code: link['qr_code'], expires_at: (Time.current + link['ttl'].to_i.seconds).iso8601 }
   end
 
   private

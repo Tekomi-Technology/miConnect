@@ -38,6 +38,21 @@
       "REQUESTED": "Call permission request sent to the customer",
       "LOAD_ERROR": "Could not check the call permission with Zalo.",
       "REQUEST_ERROR": "Could not send the call permission request."
+    },
+    "LINKS": {
+      "DESCRIPTION": "Create a link and QR code customers open to call this OA through Zalo. Put it on your website, in messages or on printed material. Calls ring on the OA's call center (Zalo Cloud Connect or Mini Call Center).",
+      "NO_BRANCHES": "This OA has no call branch yet. Set up Zalo Cloud Connect or Mini Call Center for the OA before sharing a call link.",
+      "BRANCH_LABEL": "Branch that answers",
+      "ANY_BRANCH": "Default branch",
+      "BRANCH_OFF": "{name} (off)",
+      "CREATE": "Create call link",
+      "EXPIRES_AT": "The link and QR code work until {time}.",
+      "COPY": "Copy link",
+      "COPIED": "Call link copied",
+      "OPEN_QR": "Open the QR code image",
+      "QR_ALT": "QR code to call the OA through Zalo",
+      "LOAD_ERROR": "Could not load the OA call branches from Zalo.",
+      "CREATE_ERROR": "Could not create the call link."
     }
   }
 }
