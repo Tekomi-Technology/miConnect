@@ -47,6 +47,7 @@ import teamsSettings from './teamsSettings.json';
 import whatsappTemplates from './whatsappTemplates.json';
 import whatsappTemplateMgmt from './whatsappTemplateMgmt.json';
 import zbsTemplates from './zbsTemplates.json';
+import zaloCalls from './zaloCalls.json';
 
 export default {
   ...advancedFilters,
@@ -98,4 +99,5 @@ export default {
   ...whatsappTemplates,
   ...whatsappTemplateMgmt,
   ...zbsTemplates,
+  ...zaloCalls,
 };

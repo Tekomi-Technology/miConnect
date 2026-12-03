@@ -49,6 +49,7 @@ import mfa from './mfa.json';
 import onboarding from './onboarding.json';
 import sessionLimit from './sessionLimit.json';
 import zbsTemplates from './zbsTemplates.json';
+import zaloCalls from './zaloCalls.json';
 
 export default {
   ...advancedFilters,
@@ -102,4 +103,5 @@ export default {
   ...onboarding,
   ...sessionLimit,
   ...zbsTemplates,
+  ...zaloCalls,
 };

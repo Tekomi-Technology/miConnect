@@ -150,6 +150,21 @@ vi:
           '-1124': 'Có tham số sai định dạng.'
           '-1471': 'Khách đã đạt giới hạn tin khuyến mãi trong tháng.'
           '-1472': 'Khách đã đạt giới hạn tin khuyến mãi trong ngày.'
+      call_consent:
+        phone_invalid: 'Số điện thoại %{phone} không phải số di động Việt Nam hợp lệ để gọi qua Zalo.'
+        invalid_reason: 'Hãy chọn lý do gọi.'
+        invalid_call_type: 'Hãy chọn gọi thoại, gọi video hoặc cả hai.'
+        codes:
+          '3': 'Khách đã từ chối yêu cầu cho phép gọi.'
+          '4': 'Khách đã chặn cuộc gọi từ OA này.'
+          '5': 'Đã gửi quá nhiều yêu cầu cho phép gọi. Hãy thử lại sau.'
+          '6': 'Ứng dụng Zalo kết nối với hộp thư này chưa có quyền dùng tính năng gọi.'
+          '9': 'Khách chưa từng tương tác với OA này.'
+          '16': 'Quyền gọi đã hết hạn.'
+          '18': 'Ngoài giờ làm việc nhận cuộc gọi của OA.'
+          '19': 'Zalo không cho gửi yêu cầu cho phép gọi vào thời điểm này.'
+          '21': 'OA đã tắt tính năng gọi.'
+          '-224': 'Gói OA chưa có tính năng gọi Zalo. Hãy nâng cấp lên gói Tăng trưởng hoặc Toàn diện.'
     zalo_personal:
       no_session: 'Chưa gửi được tin vì phiên Zalo đã kết thúc. Zalo chỉ giữ một phiên web cho mỗi tài khoản, nên đăng nhập tài khoản đó vào Zalo Web ở nơi khác sẽ làm phiên này kết thúc. Hãy quét lại mã QR trong cài đặt hộp thư để kết nối lại.'
       file_rejected: 'Zalo từ chối tệp này. Hãy thử gửi ở định dạng khác hoặc tệp nhỏ hơn.'

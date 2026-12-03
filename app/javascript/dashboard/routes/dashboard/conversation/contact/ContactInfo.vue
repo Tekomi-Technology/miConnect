@@ -18,6 +18,7 @@ import ComposeConversation from 'dashboard/components-next/NewConversation/Compo
 import NextButton from 'dashboard/components-next/button/Button.vue';
 import VoiceCallButton from 'dashboard/components-next/Contacts/VoiceCallButton.vue';
 import ZbsTemplateButton from 'dashboard/components-next/Contacts/ZbsTemplateButton.vue';
+import ZaloCallConsentButton from 'dashboard/components-next/Contacts/ZaloCallConsentButton.vue';
 import InlineInput from 'dashboard/components-next/inline-input/InlineInput.vue';
 import VipBadge from 'dashboard/components-next/Contacts/VipBadge.vue';
 
@@ -34,6 +35,7 @@ export default {
     ContactDeleteModal,
     VoiceCallButton,
     ZbsTemplateButton,
+    ZaloCallConsentButton,
     InlineInput,
     VipBadge,
   },
@@ -401,6 +403,13 @@ export default {
           :inbox-id="currentChat?.inbox_id"
           icon="i-ph-paper-plane-tilt"
           :tooltip-label="$t('ZBS_TEMPLATES.BUTTON')"
+        />
+        <ZaloCallConsentButton
+          :phone="contact.phone_number"
+          :contact-id="contact.id"
+          :inbox-id="currentChat?.inbox_id"
+          icon="i-ph-phone-call"
+          :tooltip-label="$t('ZALO_CALLS.CONSENT.BUTTON')"
         />
         <NextButton
           v-tooltip.top-end="

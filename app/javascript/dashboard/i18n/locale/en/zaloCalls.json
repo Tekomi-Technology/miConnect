@@ -1,0 +1,43 @@
+{
+  "ZALO_CALLS": {
+    "CONSENT": {
+      "BUTTON": "Ask permission to call via Zalo",
+      "TITLE": "Zalo call permission",
+      "RECIPIENT": "Customer phone: {phone}",
+      "NO_PHONE": "This contact has no phone number. Add one to ask permission to call via Zalo.",
+      "INBOX_LABEL": "Zalo OA inbox",
+      "STATUS_LABEL": "Current permission",
+      "LOADING": "Checking with Zalo…",
+      "STATUS": {
+        "ALLOWED": "The customer allowed calls",
+        "ALLOWED_UNTIL": "The customer allowed calls until {time}",
+        "PENDING": "Waiting for the customer to answer (up to 24 hours)",
+        "REJECTED": "The customer declined",
+        "BLOCKED": "The customer blocked calls from this OA",
+        "NOT_INTERACTED": "The customer has not interacted with this OA yet",
+        "EXPIRED": "The permission has expired",
+        "NONE": "Not requested yet",
+        "CALLS_OFF": "The OA has turned off calls"
+      },
+      "REASON_LABEL": "Reason for the call",
+      "REASONS": {
+        "101": "Product or service consultation",
+        "103": "Order or appointment confirmation",
+        "105": "Delivery notification",
+        "106": "Flight notification",
+        "107": "Order update"
+      },
+      "CALL_TYPE_LABEL": "Call type",
+      "CALL_TYPES": {
+        "AUDIO": "Audio",
+        "VIDEO": "Video",
+        "AUDIO_AND_VIDEO": "Audio and video"
+      },
+      "COST_NOTE": "Zalo charges the OA 440đ (VAT included) for each request. The customer has 24 hours to answer; once they allow it, the OA can call them for free for 30 days.",
+      "SEND": "Send request (440đ)",
+      "REQUESTED": "Call permission request sent to the customer",
+      "LOAD_ERROR": "Could not check the call permission with Zalo.",
+      "REQUEST_ERROR": "Could not send the call permission request."
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "ZALO_CALLS": {
+    "CONSENT": {
+      "BUTTON": "Xin quyền gọi qua Zalo",
+      "TITLE": "Quyền gọi qua Zalo",
+      "RECIPIENT": "Số điện thoại khách: {phone}",
+      "NO_PHONE": "Liên hệ chưa có số điện thoại. Hãy thêm số để xin quyền gọi qua Zalo.",
+      "INBOX_LABEL": "Hộp thư Zalo OA",
+      "STATUS_LABEL": "Quyền gọi hiện tại",
+      "LOADING": "Đang kiểm tra với Zalo…",
+      "STATUS": {
+        "ALLOWED": "Khách đã cho phép gọi",
+        "ALLOWED_UNTIL": "Khách đã cho phép gọi đến {time}",
+        "PENDING": "Đang chờ khách trả lời (tối đa 24 giờ)",
+        "REJECTED": "Khách đã từ chối",
+        "BLOCKED": "Khách đã chặn cuộc gọi từ OA này",
+        "NOT_INTERACTED": "Khách chưa từng tương tác với OA này",
+        "EXPIRED": "Quyền gọi đã hết hạn",
+        "NONE": "Chưa xin quyền",
+        "CALLS_OFF": "OA đã tắt tính năng gọi"
+      },
+      "REASON_LABEL": "Lý do gọi",
+      "REASONS": {
+        "101": "Tư vấn sản phẩm, dịch vụ",
+        "103": "Xác nhận đơn hàng, lịch hẹn",
+        "105": "Thông báo giao hàng",
+        "106": "Thông báo chuyến bay",
+        "107": "Cập nhật đơn hàng"
+      },
+      "CALL_TYPE_LABEL": "Loại cuộc gọi",
+      "CALL_TYPES": {
+        "AUDIO": "Gọi thoại",
+        "VIDEO": "Gọi video",
+        "AUDIO_AND_VIDEO": "Gọi thoại và video"
+      },
+      "COST_NOTE": "Zalo tính phí OA 440đ (đã gồm VAT) cho mỗi lần xin quyền. Khách có 24 giờ để trả lời; khi khách đồng ý, OA được gọi miễn phí trong 30 ngày.",
+      "SEND": "Gửi yêu cầu (440đ)",
+      "REQUESTED": "Đã gửi yêu cầu cho phép gọi tới khách",
+      "LOAD_ERROR": "Không kiểm tra được quyền gọi với Zalo.",
+      "REQUEST_ERROR": "Không gửi được yêu cầu cho phép gọi."
+    }
+  }
+}
