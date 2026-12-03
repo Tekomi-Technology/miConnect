@@ -384,6 +384,7 @@ Rails.application.routes.draw do
                 get :consent
                 post :consent, action: :request_consent
                 get :call_center
+                get :dial
                 post :inbound_link
               end
             end

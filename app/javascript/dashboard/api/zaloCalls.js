@@ -20,6 +20,12 @@ class ZaloCallsAPI extends ApiClient {
     });
   }
 
+  getDialString(inboxId, conversationId) {
+    return axios.get(`${this.url}/${inboxId}/zalo_calls/dial`, {
+      params: { conversation_id: conversationId },
+    });
+  }
+
   getCallCenter(inboxId) {
     return axios.get(`${this.url}/${inboxId}/zalo_calls/call_center`);
   }
