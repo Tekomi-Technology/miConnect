@@ -53,6 +53,13 @@
       "QR_ALT": "QR code to call the OA through Zalo",
       "LOAD_ERROR": "Could not load the OA call branches from Zalo.",
       "CREATE_ERROR": "Could not create the call link."
+    },
+    "DIAL": {
+      "BUTTON": "Call via Zalo",
+      "SOFTPHONE_NOT_READY": "Your softphone is not connected. Open the phone panel and make sure you have an extension in the Phone inbox.",
+      "NO_PHONE": "This customer has not interacted with the OA in the last 30 days and has no phone number, so Zalo does not allow calling them.",
+      "CONSENT_REQUIRED": "This customer has not interacted with the OA in the last 30 days. To call their phone number, ask permission to call via Zalo from the contact panel first.",
+      "FAILED": "Could not start the Zalo call."
     }
   }
 }

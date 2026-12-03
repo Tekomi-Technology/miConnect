@@ -16,6 +16,12 @@ class Api::V1::Accounts::Inboxes::ZaloCallsController < Api::V1::Accounts::BaseC
     render json: call_consent.request(reason_code: params.require(:reason_code), call_type: params.require(:call_type))
   end
 
+  # The number the agent's softphone dials to call this conversation's customer through Zalo, or why it cannot.
+  def dial
+    conversation = @inbox.conversations.find_by!(display_id: params.require(:conversation_id))
+    render json: ZaloOa::CallDialer.new(conversation: conversation).perform
+  end
+
   def call_center
     info = ZaloOa::Client.call_center_info(@inbox.channel.valid_access_token)
     render json: { branches: Array(info['branches']) }

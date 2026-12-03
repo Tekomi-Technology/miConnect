@@ -12,6 +12,7 @@ import ConversationAssignMenu from 'dashboard/components-next/Conversation/Conve
 import ResolveAction from '../../buttons/ResolveAction.vue';
 import SLACardLabel from './components/SLACardLabel.vue';
 import ConversationCallButton from './ConversationCallButton.vue';
+import ZaloCallButton from './ZaloCallButton.vue';
 import wootConstants from 'dashboard/constants/globals';
 import { useConversationRoutePath } from 'dashboard/composables/useConversationRoutePath';
 import {
@@ -326,6 +327,7 @@ const copyConversationId = async () => {
         />
         <span class="w-px h-4 mx-1 bg-n-weak" />
         <ConversationCallButton :inbox="inbox" :chat="currentChat" />
+        <ZaloCallButton :inbox="inbox" :chat="currentChat" />
         <NextButton
           v-if="isAiAvailable"
           v-tooltip.bottom="t('CONVERSATION.HEADER.AI_PANEL')"

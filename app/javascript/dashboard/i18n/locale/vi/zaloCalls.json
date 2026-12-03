@@ -53,6 +53,13 @@
       "QR_ALT": "Mã QR để gọi OA qua Zalo",
       "LOAD_ERROR": "Không tải được danh sách nhánh gọi của OA từ Zalo.",
       "CREATE_ERROR": "Không tạo được link gọi."
+    },
+    "DIAL": {
+      "BUTTON": "Gọi qua Zalo",
+      "SOFTPHONE_NOT_READY": "Softphone của bạn chưa kết nối. Hãy mở bảng điện thoại và kiểm tra bạn đã được gán máy nhánh trong inbox Phone.",
+      "NO_PHONE": "Khách chưa tương tác với OA trong 30 ngày gần nhất và chưa có số điện thoại, nên Zalo không cho gọi.",
+      "CONSENT_REQUIRED": "Khách chưa tương tác với OA trong 30 ngày gần nhất. Muốn gọi theo số điện thoại, hãy xin quyền gọi qua Zalo ở khung thông tin khách trước.",
+      "FAILED": "Không bắt đầu được cuộc gọi Zalo."
     }
   }
 }

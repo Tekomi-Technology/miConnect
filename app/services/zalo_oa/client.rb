@@ -64,7 +64,9 @@ class ZaloOa::Client
         avatar_url: data['avatar'].presence,
         phone: data.dig('shared_info', 'phone').presence,
         follower: data['user_is_follower'],
-        tags: Array(data.dig('tags_and_notes_info', 'tag_names'))
+        tags: Array(data.dig('tags_and_notes_info', 'tag_names')),
+        # dd/mm/yyyy
+        last_interaction_date: data['user_last_interaction_date'].presence
       }
     end
 
