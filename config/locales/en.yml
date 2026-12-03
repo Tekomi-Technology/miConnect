@@ -184,6 +184,21 @@ en:
           '-1124': 'A parameter has an invalid format.'
           '-1471': 'The customer has reached the monthly limit of promotional messages.'
           '-1472': 'The customer has reached the daily limit of promotional messages.'
+      call_consent:
+        phone_invalid: 'The phone number %{phone} is not a valid Vietnamese mobile number for Zalo calls.'
+        invalid_reason: 'Choose a reason for the call.'
+        invalid_call_type: 'Choose audio, video, or audio and video.'
+        codes:
+          '3': 'The customer declined the call permission request.'
+          '4': 'The customer has blocked calls from this OA.'
+          '5': 'Too many call permission requests. Try again later.'
+          '6': 'The Zalo app connected to this inbox has no permission to use Zalo calls.'
+          '9': 'The customer has not interacted with this OA yet.'
+          '16': 'The call permission has expired.'
+          '18': 'Outside the OA working hours for calls.'
+          '19': 'Zalo does not allow call permission requests at this time.'
+          '21': 'The OA has turned off calls.'
+          '-224': 'The OA package does not include Zalo calls. Upgrade to the Growth or Comprehensive package.'
     whatsapp:
       token_exchange_failed: 'Failed to exchange code for access token. Please try again.'
       invalid_token_permissions: 'The access token does not have the required permissions for WhatsApp.'

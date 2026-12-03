@@ -379,6 +379,12 @@ Rails.application.routes.draw do
             end
             resources :zbs_messages, only: [:create], controller: 'inboxes/zbs_messages'
             resource :zbs_report, only: [:show], controller: 'inboxes/zbs_reports'
+            resources :zalo_calls, only: [], controller: 'inboxes/zalo_calls' do
+              collection do
+                get :consent
+                post :consent, action: :request_consent
+              end
+            end
             resources :zalo_groups, only: [:index, :create], controller: 'inboxes/zalo_groups' do
               get :quota, on: :collection
               get :candidates, on: :collection
