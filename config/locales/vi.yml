@@ -163,7 +163,7 @@ vi:
           '16': 'Quyền gọi đã hết hạn.'
           '18': 'Ngoài giờ làm việc nhận cuộc gọi của OA.'
           '19': 'Zalo không cho gửi yêu cầu cho phép gọi vào thời điểm này.'
-          '21': 'OA đã tắt tính năng gọi.'
+          '21': 'OA đang tắt nhận cuộc gọi. Hãy bật cuộc gọi trong Zalo OA Manager, mục Quản lý → Thiết lập cuộc gọi.'
           '-224': 'Gói OA chưa có tính năng gọi Zalo. Hãy nâng cấp lên gói Tăng trưởng hoặc Toàn diện.'
     zalo_personal:
       no_session: 'Chưa gửi được tin vì phiên Zalo đã kết thúc. Zalo chỉ giữ một phiên web cho mỗi tài khoản, nên đăng nhập tài khoản đó vào Zalo Web ở nơi khác sẽ làm phiên này kết thúc. Hãy quét lại mã QR trong cài đặt hộp thư để kết nối lại.'

@@ -815,7 +815,8 @@
       "VOICE": "Voice",
       "CALLS": "Calls",
       "SOFTPHONE": "Softphone",
-      "ZALO_GROUPS": "Zalo groups"
+      "ZALO_GROUPS": "Zalo groups",
+      "ZALO_CALLS": "Zalo calls"
     },
     "VOICE_CONFIGURATION": {
       "ENABLE_VOICE": {

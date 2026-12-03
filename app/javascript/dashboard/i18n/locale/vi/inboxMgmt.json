@@ -800,7 +800,8 @@
       "VOICE": "Thoại",
       "CALLS": "Cuộc gọi",
       "SOFTPHONE": "Điện thoại mềm",
-      "ZALO_GROUPS": "Nhóm Zalo"
+      "ZALO_GROUPS": "Nhóm Zalo",
+      "ZALO_CALLS": "Cuộc gọi Zalo"
     },
     "VOICE_CONFIGURATION": {
       "ENABLE_VOICE": {

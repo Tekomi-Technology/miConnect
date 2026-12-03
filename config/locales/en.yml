@@ -197,7 +197,7 @@ en:
           '16': 'The call permission has expired.'
           '18': 'Outside the OA working hours for calls.'
           '19': 'Zalo does not allow call permission requests at this time.'
-          '21': 'The OA has turned off calls.'
+          '21': 'The OA has turned off incoming calls. Turn calls on in Zalo OA Manager under Manage → Call settings.'
           '-224': 'The OA package does not include Zalo calls. Upgrade to the Growth or Comprehensive package.'
     whatsapp:
       token_exchange_failed: 'Failed to exchange code for access token. Please try again.'
