@@ -805,6 +805,7 @@ Rails.application.routes.draw do
   post 'webhooks/zalo_personal', to: 'webhooks/zalo_personal#process_payload'
   post 'webhooks/pbx/calls', to: 'webhooks/pbx/calls#process_payload'
   post 'webhooks/callytics/:token', to: 'webhooks/callytics/calls#process_payload'
+  post 'webhooks/etelecom/capture/:token', to: 'webhooks/etelecom/captures#create'
   get 'zalo_oa/callback', to: 'zalo_oa/callbacks#show'
 
   # Consumed by the Zalo worker on boot to restore its sessions; loopback + shared secret only.
