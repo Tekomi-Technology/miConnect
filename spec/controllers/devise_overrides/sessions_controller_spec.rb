@@ -3,12 +3,16 @@ require 'rails_helper'
 RSpec.describe DeviseOverrides::SessionsController, type: :controller do
   include Devise::Test::ControllerHelpers
 
+  let(:account) { create(:account) }
+
   before do
     request.env['devise.mapping'] = Devise.mappings[:user]
+    # Sign-in is only accepted on the host of an account the user belongs to.
+    request.host = account.subdomain
   end
 
   describe 'POST #create' do
-    let(:user) { create(:user, password: 'Test@123456') }
+    let(:user) { create(:user, password: 'Test@123456', account: account) }
 
     context 'with standard authentication' do
       it 'authenticates with valid credentials' do
@@ -165,7 +169,7 @@ RSpec.describe DeviseOverrides::SessionsController, type: :controller do
   end
 
   describe 'session limit enforcement' do
-    let(:user) { create(:user, password: 'Test@123456') }
+    let(:user) { create(:user, password: 'Test@123456', account: account) }
     let(:session_limit) { described_class::MAX_SESSIONS }
     let(:browser_ua) { 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2.1 Safari/605.1.15' }
     let(:mobile_ua) { 'okhttp/4.9.3' }
@@ -329,7 +333,7 @@ RSpec.describe DeviseOverrides::SessionsController, type: :controller do
   end
 
   describe 'impersonation SSO login' do
-    let(:user) { create(:user, password: 'Test@123456') }
+    let(:user) { create(:user, password: 'Test@123456', account: account) }
     let(:browser_ua) { 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2.1 Safari/605.1.15' }
 
     before { request.env['HTTP_USER_AGENT'] = browser_ua }

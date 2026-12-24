@@ -4,11 +4,14 @@ RSpec.describe 'Session', type: :request do
   describe 'GET /sign_in' do
     let!(:account) { create(:account) }
 
+    # Sign-in is only accepted on the host of an account the user belongs to.
+    before { host! account.subdomain }
+
     context 'when it is invalid credentials' do
       it 'returns unauthorized' do
         params = { email: 'invalid@invalid.com', password: 'invalid' }
 
-        post new_user_session_url,
+        post new_user_session_path,
              params: params,
              as: :json
         expect(response).to have_http_status(:unauthorized)
@@ -22,7 +25,7 @@ RSpec.describe 'Session', type: :request do
       it 'returns an unconfirmed user error code' do
         params = { email: user.email, password: 'Password1!' }
 
-        post new_user_session_url,
+        post new_user_session_path,
              params: params,
              as: :json
 
@@ -39,7 +42,7 @@ RSpec.describe 'Session', type: :request do
       it 'returns successful auth response' do
         params = { email: user.email, password: 'Password1!' }
 
-        post new_user_session_url,
+        post new_user_session_path,
              params: params,
              as: :json
 
@@ -50,7 +53,7 @@ RSpec.describe 'Session', type: :request do
       it 'returns successful auth response with new password special characters' do
         params = { email: user_with_new_pwd.email, password: 'Password1!.><?' }
 
-        post new_user_session_url,
+        post new_user_session_path,
              params: params,
              as: :json
 
@@ -61,7 +64,7 @@ RSpec.describe 'Session', type: :request do
       it 'returns the permission of the user' do
         params = { email: user.email, password: 'Password1!' }
 
-        post new_user_session_url,
+        post new_user_session_path,
              params: params,
              as: :json
 
@@ -76,7 +79,7 @@ RSpec.describe 'Session', type: :request do
       it 'returns unauthorized' do
         params = { email: user.email, sso_auth_token: SecureRandom.hex(32) }
 
-        post new_user_session_url,
+        post new_user_session_path,
              params: params,
              as: :json
         expect(response).to have_http_status(:unauthorized)
@@ -90,13 +93,13 @@ RSpec.describe 'Session', type: :request do
       it 'returns successful auth response' do
         params = { email: user.email, sso_auth_token: user.generate_sso_auth_token }
 
-        post new_user_session_url, params: params, as: :json
+        post new_user_session_path, params: params, as: :json
 
         expect(response).to have_http_status(:success)
         expect(response.body).to include(user.email)
 
         # token won't work on a subsequent request
-        post new_user_session_url, params: params, as: :json
+        post new_user_session_path, params: params, as: :json
         expect(response).to have_http_status(:unauthorized)
       end
     end

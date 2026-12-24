@@ -4,6 +4,9 @@ RSpec.describe 'Enterprise Audit API', type: :request do
   let!(:account) { create(:account) }
   let!(:user) { create(:user, password: 'Password1!', account: account) }
 
+  # Sign-in is only accepted on the host of an account the user belongs to.
+  before { host! account.subdomain }
+
   describe 'POST /sign_in' do
     context 'with SAML user attempting password login' do
       let(:saml_settings) { create(:account_saml_settings, account: account) }
@@ -17,7 +20,7 @@ RSpec.describe 'Enterprise Audit API', type: :request do
       it 'prevents login and returns SAML authentication error' do
         params = { email: saml_user.email, password: 'Password1!' }
 
-        post new_user_session_url, params: params, as: :json
+        post new_user_session_path, params: params, as: :json
 
         expect(response).to have_http_status(:unauthorized)
         json_response = JSON.parse(response.body)
@@ -30,7 +33,7 @@ RSpec.describe 'Enterprise Audit API', type: :request do
         params = { email: saml_user.email, sso_auth_token: valid_token, password: 'Password1!' }
 
         expect do
-          post new_user_session_url, params: params, as: :json
+          post new_user_session_path, params: params, as: :json
         end.to change(Enterprise::AuditLog, :count).by(1)
 
         expect(response).to have_http_status(:success)
@@ -43,7 +46,7 @@ RSpec.describe 'Enterprise Audit API', type: :request do
         params = { email: user.email, password: 'Password1!' }
 
         expect do
-          post new_user_session_url,
+          post new_user_session_path,
                params: params,
                as: :json
         end.to change(Enterprise::AuditLog, :count).by(1)
@@ -61,7 +64,7 @@ RSpec.describe 'Enterprise Audit API', type: :request do
       it 'will not create a sign_in audit event with invalid credentials' do
         params = { email: user.email, password: 'invalid' }
         expect do
-          post new_user_session_url,
+          post new_user_session_path,
                params: params,
                as: :json
         end.not_to change(Enterprise::AuditLog, :count)
@@ -71,7 +74,7 @@ RSpec.describe 'Enterprise Audit API', type: :request do
     context 'with blank email' do
       it 'skips SAML check and processes normally' do
         params = { email: '', password: 'Password1!' }
-        post new_user_session_url, params: params, as: :json
+        post new_user_session_path, params: params, as: :json
         expect(response).to have_http_status(:unauthorized)
       end
     end
