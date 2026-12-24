@@ -2,33 +2,47 @@
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
-import { isDirectZaloOaInbox } from 'dashboard/helper/inbox';
-import { useSoftphoneStore } from 'dashboard/stores/softphone';
+import { INBOX_TYPES } from 'dashboard/helper/inbox';
+import {
+  useEtelecomSoftphoneStore,
+  useSoftphoneStore,
+} from 'dashboard/stores/softphone';
 import ZaloCallsAPI from 'dashboard/api/zaloCalls';
 import NextButton from 'dashboard/components-next/button/Button.vue';
 
 // Calls the customer of a Zalo OA conversation from the agent's softphone. The PBX routes the
-// `zalo-<OAID>-<callee>` number the backend builds to Zalo Cloud Connect.
+// `zalo-<OAID>-<callee>` number the backend builds to Zalo Cloud Connect. An OA connected through
+// eTelecom is called from the agent's eTelecom extension instead, whose outbound hotline is the OA.
 const props = defineProps({
   inbox: { type: Object, default: () => ({}) },
   chat: { type: Object, default: () => ({}) },
 });
 
 const { t } = useI18n();
-const softphone = useSoftphoneStore();
+const pbxSoftphone = useSoftphoneStore();
+const etelecomSoftphone = useEtelecomSoftphoneStore();
 const isLoading = ref(false);
 
-const isZaloOaInbox = computed(() => isDirectZaloOaInbox(props.inbox));
+const isZaloOaInbox = computed(
+  () => props.inbox?.channel_type === INBOX_TYPES.ZALO_OA
+);
+const softphone = computed(() =>
+  props.inbox?.zalo_oa_provider === 'etelecom'
+    ? etelecomSoftphone
+    : pbxSoftphone
+);
 const isDisabled = computed(
   () =>
-    isLoading.value || softphone.hasSession || softphone.status === 'calling'
+    isLoading.value ||
+    softphone.value.hasSession ||
+    softphone.value.status === 'calling'
 );
 
 const responseError = error =>
   error?.response?.data?.error || t('ZALO_CALLS.DIAL.FAILED');
 
 const startCall = async () => {
-  if (!softphone.registered) {
+  if (!softphone.value.registered) {
     useAlert(t('ZALO_CALLS.DIAL.SOFTPHONE_NOT_READY'));
     return;
   }
@@ -39,7 +53,7 @@ const startCall = async () => {
       props.chat.id
     );
     if (data.dial_string) {
-      softphone.call(data.dial_string);
+      softphone.value.call(data.dial_string);
     } else if (data.reason === 'no_phone') {
       useAlert(t('ZALO_CALLS.DIAL.NO_PHONE'));
     } else {

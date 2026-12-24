@@ -15,6 +15,21 @@ class EtelecomShopAPI extends ApiClient {
   save(params) {
     return axios.put(this.url, params);
   }
+
+  // SIP login for the current agent's eTelecom extension.
+  sipCredentials() {
+    return axios.get(`${this.url}/sip_credentials`);
+  }
+
+  getExtensions() {
+    return axios.get(`${this.baseUrl()}/etelecom_extensions`);
+  }
+
+  updateExtension(userId, extensionNumber) {
+    return axios.patch(`${this.baseUrl()}/etelecom_extensions/${userId}`, {
+      extension_number: extensionNumber,
+    });
+  }
 }
 
 export default new EtelecomShopAPI();

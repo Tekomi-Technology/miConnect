@@ -5,7 +5,17 @@ import { useI18n } from 'vue-i18n';
 
 import { INBOX_TYPES } from 'dashboard/helper/inbox';
 import { useMapGetter } from 'dashboard/composables/store';
-import { useSoftphoneStore } from 'dashboard/stores/softphone';
+import {
+  useEtelecomSoftphoneStore,
+  useSoftphoneStore,
+} from 'dashboard/stores/softphone';
+
+// line pbx: the company PBX, tied to the Phone inbox. line etelecom: the agent's eTelecom
+// extension, used to call customers of Zalo OA inboxes connected through eTelecom.
+const props = defineProps({
+  line: { type: String, default: 'pbx' },
+});
+const isEtelecomLine = props.line === 'etelecom';
 
 const dialpad = [
   ['1', ''],
@@ -25,10 +35,24 @@ const dialpad = [
 const inboxes = useMapGetter('inboxes/getInboxes');
 const { t } = useI18n();
 const phoneInbox = computed(() => {
+  if (isEtelecomLine) {
+    return inboxes.value.find(
+      inbox =>
+        inbox.channel_type === INBOX_TYPES.ZALO_OA &&
+        inbox.zalo_oa_provider === 'etelecom'
+    );
+  }
   return inboxes.value.find(inbox => inbox.channel_type === INBOX_TYPES.PHONE);
 });
+const lineTitle = computed(() =>
+  isEtelecomLine
+    ? t('INBOX_MGMT.ADD.SOFTPHONE.ETELECOM_LINE')
+    : phoneInbox.value?.name
+);
 
-const softphone = useSoftphoneStore();
+const softphone = isEtelecomLine
+  ? useEtelecomSoftphoneStore()
+  : useSoftphoneStore();
 const {
   error,
   isActive,
@@ -64,7 +88,7 @@ const statusLabel = computed(() => {
 watch(
   () => phoneInbox.value?.id,
   inboxId => {
-    if (inboxId) softphone.initialize(inboxId);
+    if (inboxId) softphone.initialize(isEtelecomLine ? 'etelecom' : inboxId);
     else softphone.disconnect();
   },
   { immediate: true }
@@ -120,7 +144,8 @@ onBeforeUnmount(() => {
   <div>
     <div
       v-if="phoneInbox"
-      class="fixed bottom-5 right-5 z-[1000] flex flex-col items-end gap-3"
+      class="fixed bottom-5 z-[1000] flex flex-col items-end gap-3"
+      :class="isEtelecomLine ? 'right-20' : 'right-5'"
     >
       <section
         v-if="isOpen"
@@ -131,7 +156,7 @@ onBeforeUnmount(() => {
         >
           <div class="min-w-0">
             <p class="truncate text-sm font-semibold text-n-slate-12">
-              {{ phoneInbox.name }}
+              {{ lineTitle }}
             </p>
             <p
               class="text-xs"

@@ -168,6 +168,7 @@ export default {
           <CopilotContainer />
           <FloatingCallWidget v-if="hasActiveCall || hasIncomingCall" />
           <SoftphoneWidget />
+          <SoftphoneWidget line="etelecom" />
         </template>
         <CommandBar :is-paywalled="isAccountPaywalled" />
         <AddAccountModal

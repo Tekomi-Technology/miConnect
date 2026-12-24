@@ -2,7 +2,7 @@
 class Api::V1::Accounts::Inboxes::ZaloCallsController < Api::V1::Accounts::BaseController
   before_action :fetch_inbox
 
-  rescue_from(ZaloOa::CallConsent::InvalidRequest) { |error| render_could_not_create_error(error.message) }
+  rescue_from(ZaloOa::CallConsent::InvalidRequest, Etelecom::Client::Error) { |error| render_could_not_create_error(error.message) }
   rescue_from(ZaloOa::Client::Error) do |error|
     render_could_not_create_error(I18n.t("errors.zalo_oa.call_consent.codes.#{error.code}", default: "Zalo #{error.code}: #{error.message}"))
   end

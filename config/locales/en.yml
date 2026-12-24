@@ -160,6 +160,7 @@ en:
         shop_missing: 'Save your eTelecom API key in Settings before connecting a Zalo OA through eTelecom.'
         groups_unsupported: 'Group chats are not available for Zalo OA inboxes connected through eTelecom.'
         zbs_unsupported: 'ZBS templates cannot be sent yet from Zalo OA inboxes connected through eTelecom.'
+        extension_missing: 'You have no eTelecom extension yet. Ask an administrator to assign one in the Zalo OA inbox settings.'
       zbs:
         template_not_found: 'This ZBS template is not among the approved templates synced for this inbox. Sync templates and try again.'
         phone_missing: 'The contact has no phone number. ZBS template messages are sent to the phone number linked to the customer Zalo account.'

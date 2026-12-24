@@ -2,24 +2,32 @@
 # number the agent's softphone dials. The PBX routes `zalo-<OAID>-<callee>` to the Zalo Cloud Connect
 # gateway with the OAID as caller. Zalo lets the OA call the customer's Zalo user id when they interacted
 # with the OA in the last 30 days, and their phone number only after they allowed calls (ZaloOa::CallConsent).
+#
+# An OA connected through eTelecom is called from the agent's eTelecom extension instead (`line: etelecom`),
+# whose outbound hotline is the OA. eTelecom only dials phone numbers, so the customer must always allow it.
 class ZaloOa::CallDialer
   INTERACTION_WINDOW = 30.days
 
   pattr_initialize [:conversation!]
 
   def perform
-    return { dial_string: dial_string(user_id) } if recently_interacted?
+    return { dial_string: dial_string(user_id), line: 'pbx' } if !etelecom? && recently_interacted?
     return { reason: 'no_phone' } if contact.phone_number.blank?
 
     consent = ZaloOa::CallConsent.new(inbox: inbox, contact: contact).status
     return { reason: 'consent_required', consent: consent } unless consent[:status] == 'allowed'
 
-    { dial_string: dial_string("0#{ZaloOa::Zbs::SendTemplateService.normalize_phone(contact.phone_number).delete_prefix('84')}") }
+    phone = "0#{ZaloOa::Zbs::SendTemplateService.normalize_phone(contact.phone_number).delete_prefix('84')}"
+    etelecom? ? { dial_string: phone, line: 'etelecom' } : { dial_string: dial_string(phone), line: 'pbx' }
   end
 
   private
 
   delegate :inbox, :contact, to: :conversation
+
+  def etelecom?
+    inbox.channel.etelecom?
+  end
 
   # Contacts reached first by a ZBS template have a `zbs:<phone>` contact inbox instead of a Zalo user id.
   def user_id

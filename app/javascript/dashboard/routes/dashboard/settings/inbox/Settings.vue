@@ -29,6 +29,7 @@ import VoiceConfigurationPage from './settingsPage/VoiceConfigurationPage.vue';
 import WhatsappCallingPage from './settingsPage/WhatsappCallingPage.vue';
 import ZaloGroupsPage from './settingsPage/ZaloGroupsPage.vue';
 import ZaloCallsPage from './settingsPage/ZaloCallsPage.vue';
+import EtelecomExtensionsPage from './settingsPage/EtelecomExtensionsPage.vue';
 import PhoneConfigurationPage from './settingsPage/PhoneConfigurationPage.vue';
 import CustomerSatisfactionPage from './settingsPage/CustomerSatisfactionPage.vue';
 import CollaboratorsPage from './settingsPage/CollaboratorsPage.vue';
@@ -62,6 +63,7 @@ export default {
     WhatsappCallingPage,
     ZaloGroupsPage,
     ZaloCallsPage,
+    EtelecomExtensionsPage,
     PhoneConfigurationPage,
     CustomerSatisfactionPage,
     FacebookReauthorize,
@@ -302,6 +304,14 @@ export default {
           ...visibleToAllChannelTabs,
           { key: 'zalo-groups', name: this.$t('INBOX_MGMT.TABS.ZALO_GROUPS') },
           { key: 'zalo-calls', name: this.$t('INBOX_MGMT.TABS.ZALO_CALLS') },
+        ];
+      } else if (this.inbox.zalo_oa_provider === 'etelecom') {
+        visibleToAllChannelTabs = [
+          ...visibleToAllChannelTabs,
+          {
+            key: 'etelecom-extensions',
+            name: this.$t('INBOX_MGMT.TABS.ETELECOM_EXTENSIONS'),
+          },
         ];
       }
 
@@ -1433,6 +1443,12 @@ export default {
         </div>
         <div v-if="selectedTabKey === 'zalo-calls'" class="mx-6 max-w-4xl">
           <ZaloCallsPage :inbox="inbox" />
+        </div>
+        <div
+          v-if="selectedTabKey === 'etelecom-extensions'"
+          class="mx-6 max-w-4xl"
+        >
+          <EtelecomExtensionsPage />
         </div>
         <div
           v-if="selectedTabKey === 'calls-configuration'"

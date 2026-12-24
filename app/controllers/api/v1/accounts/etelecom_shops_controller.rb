@@ -1,5 +1,8 @@
 # The account's eTelecom shop: the api_key Zalo OA inboxes connected through eTelecom use.
 class Api::V1::Accounts::EtelecomShopsController < Api::V1::Accounts::BaseController
+  # eTelecom's documented WebRTC endpoint, used when GetDriverConfig does not name one.
+  DEFAULT_WSS_URL = 'wss://sip.etelecom.vn:10443'.freeze
+
   before_action :check_authorization
 
   rescue_from Etelecom::Client::Error do |error|
@@ -25,6 +28,26 @@ class Api::V1::Accounts::EtelecomShopsController < Api::V1::Accounts::BaseContro
   def destroy
     Current.account.etelecom_shop&.destroy!
     head :ok
+  end
+
+  # SIP login for the current agent's eTelecom extension, in the shape the dashboard softphone
+  # takes for the company PBX (see InboxesController#phone_credentials).
+  def sip_credentials
+    shop = Current.account.etelecom_shop
+    extension_number = Current.account_user.etelecom_extension_number
+    if shop.blank? || extension_number.blank?
+      return render json: { error: I18n.t('errors.zalo_oa.etelecom.extension_missing') }, status: :not_found
+    end
+
+    client = shop.client
+    extension = client.extension_info(extension_number)
+    render json: {
+      wss_url: client.driver_config['websocket_url'].presence || DEFAULT_WSS_URL,
+      sip_domain: extension.fetch('tenant_domain'),
+      sip_username: extension_number,
+      sip_password: extension.fetch('extension_password'),
+      ice_servers: []
+    }
   end
 
   private

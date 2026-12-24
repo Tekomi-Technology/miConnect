@@ -126,6 +126,7 @@ vi:
         shop_missing: 'Hãy lưu API key eTelecom trong phần Cài đặt trước khi kết nối Zalo OA qua eTelecom.'
         groups_unsupported: 'Hộp thư Zalo OA kết nối qua eTelecom chưa hỗ trợ trò chuyện nhóm.'
         zbs_unsupported: 'Hộp thư Zalo OA kết nối qua eTelecom chưa gửi được tin mẫu ZBS.'
+        extension_missing: 'Bạn chưa có máy nhánh eTelecom. Hãy nhờ quản trị viên gán trong phần cài đặt hộp thư Zalo OA.'
       zbs:
         template_not_found: 'Mẫu ZBS này không có trong danh sách mẫu đã duyệt và đồng bộ của hộp thư. Hãy đồng bộ mẫu rồi thử lại.'
         phone_missing: 'Liên hệ chưa có số điện thoại. Tin mẫu ZBS được gửi tới số điện thoại gắn với tài khoản Zalo của khách.'

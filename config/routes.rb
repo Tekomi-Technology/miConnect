@@ -498,7 +498,10 @@ Rails.application.routes.draw do
           namespace :zalo_oa do
             resource :authorization, only: [:create]
           end
-          resource :etelecom_shop, only: [:show, :update, :destroy]
+          resource :etelecom_shop, only: [:show, :update, :destroy] do
+            get :sip_credentials
+          end
+          resources :etelecom_extensions, only: [:index, :update]
 
           namespace :zalo_personal do
             # create starts a QR login; show is polled by the dashboard until the scan completes.

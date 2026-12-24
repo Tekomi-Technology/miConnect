@@ -556,6 +556,7 @@
         }
       },
       "SOFTPHONE": {
+        "ETELECOM_LINE": "Zalo calls (eTelecom)",
         "HIDE": "Hide dialer",
         "INCOMING": "Incoming call",
         "REJECT": "Reject",
@@ -845,7 +846,8 @@
       "CALLS": "Calls",
       "SOFTPHONE": "Softphone",
       "ZALO_GROUPS": "Zalo groups",
-      "ZALO_CALLS": "Zalo calls"
+      "ZALO_CALLS": "Zalo calls",
+      "ETELECOM_EXTENSIONS": "eTelecom extensions"
     },
     "VOICE_CONFIGURATION": {
       "ENABLE_VOICE": {
@@ -1560,6 +1562,16 @@
       "ZALO_OA": "Zalo OA",
       "ZALO_PERSONAL": "Zalo Personal",
       "PHONE": "Phone"
+    },
+    "ETELECOM_EXTENSIONS": {
+      "DESCRIPTION": "Assign each agent the eTelecom extension their softphone uses to call customers on Zalo through eTelecom. In eTelecom, set the extension's outbound hotline to this OA.",
+      "AGENT": "Agent",
+      "EXTENSION": "Extension",
+      "PLACEHOLDER": "e.g. 1001",
+      "SAVE": "Save",
+      "SAVED": "Extension saved",
+      "SAVE_ERROR": "We could not save this extension",
+      "LOAD_ERROR": "We could not load the agents"
     },
     "ZALO_GROUPS": {
       "DESCRIPTION": "Group chats (GMF) this OA manages. Members' messages arrive under Group chats in the inbox and agents reply in the group. Zalo offers groups only to verified OAs on the Advanced or Premium package, and each group uses one group package.",

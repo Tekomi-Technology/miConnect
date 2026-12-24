@@ -61,6 +61,26 @@ class Etelecom::Client
     send_message('Zalo/OASendFile', oa_id, user_id, token: token)
   end
 
+  # Returns error_code (Zalo's call consent code), message and expired_time.
+  def check_consent(oa_id:, phone:)
+    call('Zalo/CheckConsent', oa_id: oa_id, phone: phone)
+  end
+
+  # reason_code is one of eTelecom's names (product_service_consulting, ...); see ZaloOa::CallConsent.
+  def request_consent(oa_id:, phone:, call_type:, reason_code:)
+    call('Zalo/RequestConsent', oa_id: oa_id, phone: phone, call_type: call_type, reason_code: reason_code)
+  end
+
+  # SIP login for one extension: extension_password and tenant_domain.
+  def extension_info(extension_number)
+    call('Etelecom/GetExtensionInfo', extension_number: extension_number)
+  end
+
+  # PBX connection details, including websocket_url for WebRTC softphones.
+  def driver_config
+    call('Etelecom/GetDriverConfig')
+  end
+
   # type is "image" or "file"; the returned token is what OASendImage / OASendFile take.
   def upload_file(oa_id:, type:, file:)
     response = HTTParty.post("#{base_url}.OA/UploadFile", headers: auth_header, timeout: TIMEOUT,
