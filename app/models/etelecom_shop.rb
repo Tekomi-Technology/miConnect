@@ -25,7 +25,8 @@ class EtelecomShop < ApplicationRecord
 
   belongs_to :account
 
-  encrypts :api_key
+  # Same guard as Channel::ZaloOa: installs without encryption keys keep the key in plain text.
+  encrypts :api_key if Chatwoot.encryption_configured?
 
   validates :account_id, uniqueness: true
   validates :environment, inclusion: { in: BASE_URLS.keys }

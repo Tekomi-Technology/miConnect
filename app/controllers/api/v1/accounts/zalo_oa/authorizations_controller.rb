@@ -9,21 +9,26 @@ class Api::V1::Accounts::ZaloOa::AuthorizationsController < Api::V1::Accounts::B
   # state Zalo echoes back. Directly we choose the state; through eTelecom, eTelecom builds the
   # permission URL and picks the state itself, so we read it out of that URL.
   def create
-    if etelecom?
-      url = etelecom_shop.client.authorize_oa(app_id: permitted_params[:app_id], app_secret: permitted_params[:app_secret],
-                                              redirect_uri: callback_url)
-      state = Rack::Utils.parse_query(URI.parse(url).query)['state']
-      raise Etelecom::Client::Error, "eTelecom permission URL has no state: #{url}" if state.blank?
-    else
-      state = SecureRandom.hex(24)
-      url = ZaloOa::Client.permission_url(app_id: permitted_params[:app_id], redirect_uri: callback_url, state: state)
-    end
-
+    url, state = etelecom? ? etelecom_permission : direct_permission
     ::Redis::Alfred.setex(cache_key(state), pending_payload.to_json, 15.minutes)
     render json: { redirect_url: url }
   end
 
   private
+
+  def direct_permission
+    state = SecureRandom.hex(24)
+    [ZaloOa::Client.permission_url(app_id: permitted_params[:app_id], redirect_uri: callback_url, state: state), state]
+  end
+
+  def etelecom_permission
+    url = etelecom_shop.client.authorize_oa(app_id: permitted_params[:app_id], app_secret: permitted_params[:app_secret],
+                                            redirect_uri: callback_url)
+    state = Rack::Utils.parse_query(URI.parse(url).query)['state']
+    raise Etelecom::Client::Error, "eTelecom permission URL has no state: #{url}" if state.blank?
+
+    [url, state]
+  end
 
   def authorize_request
     raise Pundit::NotAuthorizedError unless Current.account.feature_enabled?('channel_zalo_oa')

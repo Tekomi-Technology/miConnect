@@ -35,9 +35,8 @@ class Api::V1::Accounts::EtelecomShopsController < Api::V1::Accounts::BaseContro
   def sip_credentials
     shop = Current.account.etelecom_shop
     extension_number = Current.account_user.etelecom_extension_number
-    if shop.blank? || extension_number.blank?
-      return render json: { error: I18n.t('errors.zalo_oa.etelecom.extension_missing') }, status: :not_found
-    end
+    missing = shop.blank? || extension_number.blank?
+    return render json: { error: I18n.t('errors.zalo_oa.etelecom.extension_missing') }, status: :not_found if missing
 
     client = shop.client
     extension = client.extension_info(extension_number)

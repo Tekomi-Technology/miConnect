@@ -24,7 +24,7 @@ class Etelecom::WebhookCapture
       body_bytes: body.bytesize,
       body: body.byteslice(0, MAX_BODY_BYTES).to_s.scrub
     }
-    $alfred.with do |conn|
+    ::Redis::Alfred.with do |conn|
       conn.multi do |tx|
         tx.lpush(REDIS_KEY, entry.to_json)
         tx.ltrim(REDIS_KEY, 0, MAX_ENTRIES - 1)
