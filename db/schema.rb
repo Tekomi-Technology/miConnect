@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_02_000000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_24_000001) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -729,6 +729,10 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_02_000000) do
     t.bigint "backfill_watermark_ms", default: 0, null: false
     t.jsonb "zbs_templates", default: [], null: false
     t.datetime "zbs_templates_synced_at"
+    t.string "provider", default: "direct", null: false
+    t.string "etelecom_webhook_token"
+    t.datetime "etelecom_expires_at"
+    t.index ["etelecom_webhook_token"], name: "index_channel_zalo_oa_on_etelecom_webhook_token", unique: true
     t.index ["oa_id"], name: "index_channel_zalo_oa_on_oa_id", unique: true
   end
 
@@ -1198,6 +1202,17 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_02_000000) do
     t.index ["inbox_id", "name", "template_type", "locale"], name: "index_email_templates_on_inbox_scope", unique: true, where: "(inbox_id IS NOT NULL)"
     t.index ["inbox_id"], name: "index_email_templates_on_inbox_id"
     t.index ["name", "template_type", "locale"], name: "index_email_templates_on_installation_scope", unique: true, where: "((account_id IS NULL) AND (inbox_id IS NULL))"
+  end
+
+  create_table "etelecom_shops", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "environment", default: "production", null: false
+    t.text "api_key", null: false
+    t.string "shop_id"
+    t.string "shop_name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_etelecom_shops_on_account_id", unique: true
   end
 
   create_table "folders", force: :cascade do |t|

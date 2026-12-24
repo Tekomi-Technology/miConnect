@@ -7,8 +7,13 @@ class ZaloOa::CallbacksController < ApplicationController
     return redirect_to_dashboard_with_error if pending.blank? || params[:code].blank?
 
     ::Redis::Alfred.delete(cache_key)
-    inbox = build_inbox(pending)
-    ZaloOa::BackfillJob.perform_later(inbox.channel.id)
+    if pending[:provider] == 'etelecom'
+      inbox = build_etelecom_inbox(pending)
+    else
+      inbox = build_inbox(pending)
+      # Backfill reads Zalo's conversation history directly, which an eTelecom-connected OA can't.
+      ZaloOa::BackfillJob.perform_later(inbox.channel.id)
+    end
     redirect_to app_zalo_oa_inbox_agents_url(account_id: @account_id, inbox_id: inbox.id)
   rescue StandardError => e
     ChatwootExceptionTracker.new(e).capture_exception
@@ -16,6 +21,29 @@ class ZaloOa::CallbacksController < ApplicationController
   end
 
   private
+
+  # eTelecom exchanges the code and keeps the Zalo tokens; we keep the app credentials (the OA
+  # secret key is needed to verify forwarded events) and tell eTelecom where to forward them.
+  def build_etelecom_inbox(pending)
+    account = Account.find(pending[:account_id])
+    client = account.etelecom_shop.client
+    oa = client.connect_oa(code: params[:code], oa_id: params[:oa_id], state: params[:state])
+
+    inbox = ActiveRecord::Base.transaction do
+      channel = account.zalo_oa_channels.create!(
+        provider: 'etelecom',
+        oa_id: oa['oa_id'].presence || params[:oa_id],
+        oa_name: oa['name'],
+        app_id: pending[:app_id],
+        app_secret: pending[:app_secret],
+        oa_secret_key: pending[:oa_secret_key],
+        etelecom_expires_at: oa['expires_at']
+      )
+      account.inboxes.create!(name: oa['name'].presence || channel.name, channel: channel)
+    end
+    client.update_oa_webhook(oa_id: inbox.channel.oa_id, webhook_url: inbox.channel.etelecom_webhook_url)
+    inbox
+  end
 
   def build_inbox(pending)
     tokens = ZaloOa::Client.exchange_code(app_id: pending[:app_id], app_secret: pending[:app_secret], code: params[:code])

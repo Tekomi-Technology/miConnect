@@ -498,6 +498,7 @@ Rails.application.routes.draw do
           namespace :zalo_oa do
             resource :authorization, only: [:create]
           end
+          resource :etelecom_shop, only: [:show, :update, :destroy]
 
           namespace :zalo_personal do
             # create starts a QR login; show is polled by the dashboard until the scan completes.
@@ -806,6 +807,7 @@ Rails.application.routes.draw do
   post 'webhooks/pbx/calls', to: 'webhooks/pbx/calls#process_payload'
   post 'webhooks/callytics/:token', to: 'webhooks/callytics/calls#process_payload'
   post 'webhooks/etelecom/capture/:token', to: 'webhooks/etelecom/captures#create'
+  post 'webhooks/etelecom/zalo_oa/:token', to: 'webhooks/etelecom/zalo_oa#create'
   get 'zalo_oa/callback', to: 'zalo_oa/callbacks#show'
 
   # Consumed by the Zalo worker on boot to restore its sessions; loopback + shared secret only.

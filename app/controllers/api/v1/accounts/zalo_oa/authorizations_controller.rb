@@ -1,17 +1,26 @@
 class Api::V1::Accounts::ZaloOa::AuthorizationsController < Api::V1::Accounts::BaseController
   before_action :authorize_request
 
-  def create
-    state = SecureRandom.hex(24)
-    ::Redis::Alfred.setex(cache_key(state), pending_payload.to_json, 15.minutes)
+  rescue_from Etelecom::Client::Error do |error|
+    render_could_not_create_error(error.message)
+  end
 
-    render json: {
-      redirect_url: ZaloOa::Client.permission_url(
-        app_id: permitted_params[:app_id],
-        redirect_uri: "#{ENV.fetch('FRONTEND_URL', nil)}/zalo_oa/callback",
-        state: state
-      )
-    }
+  # Both providers end at ZaloOa::CallbacksController, which finds the pending request by the
+  # state Zalo echoes back. Directly we choose the state; through eTelecom, eTelecom builds the
+  # permission URL and picks the state itself, so we read it out of that URL.
+  def create
+    if etelecom?
+      url = etelecom_shop.client.authorize_oa(app_id: permitted_params[:app_id], app_secret: permitted_params[:app_secret],
+                                              redirect_uri: callback_url)
+      state = Rack::Utils.parse_query(URI.parse(url).query)['state']
+      raise Etelecom::Client::Error, "eTelecom permission URL has no state: #{url}" if state.blank?
+    else
+      state = SecureRandom.hex(24)
+      url = ZaloOa::Client.permission_url(app_id: permitted_params[:app_id], redirect_uri: callback_url, state: state)
+    end
+
+    ::Redis::Alfred.setex(cache_key(state), pending_payload.to_json, 15.minutes)
+    render json: { redirect_url: url }
   end
 
   private
@@ -22,9 +31,22 @@ class Api::V1::Accounts::ZaloOa::AuthorizationsController < Api::V1::Accounts::B
     authorize ::Inbox, :create?
   end
 
+  def etelecom?
+    permitted_params[:provider] == 'etelecom'
+  end
+
+  def etelecom_shop
+    Current.account.etelecom_shop || raise(Etelecom::Client::Error, I18n.t('errors.zalo_oa.etelecom.shop_missing'))
+  end
+
+  def callback_url
+    "#{ENV.fetch('FRONTEND_URL', nil)}/zalo_oa/callback"
+  end
+
   def pending_payload
     {
       account_id: Current.account.id,
+      provider: etelecom? ? 'etelecom' : 'direct',
       app_id: permitted_params[:app_id],
       app_secret: permitted_params[:app_secret],
       oa_secret_key: permitted_params[:oa_secret_key]
@@ -36,6 +58,6 @@ class Api::V1::Accounts::ZaloOa::AuthorizationsController < Api::V1::Accounts::B
   end
 
   def permitted_params
-    params.permit(:app_id, :app_secret, :oa_secret_key)
+    params.permit(:app_id, :app_secret, :oa_secret_key, :provider)
   end
 end

@@ -16,6 +16,11 @@ class ZaloOa::SendOnZaloOaService < Base::SendOnChannelService
   # ZBS template messages are billed by Zalo and sit outside the consultation window, so they
   # neither need nor update it.
   def send_zbs_template
+    if channel.etelecom?
+      return message.update!(status: :failed,
+                             external_error: I18n.with_locale(message.account.locale) { I18n.t('errors.zalo_oa.etelecom.zbs_unsupported') })
+    end
+
     msg_id = ZaloOa::Client.send_zbs_template(
       channel.valid_access_token,
       **zbs_payload.slice('phone', 'template_id', 'template_data', 'tracking_id').symbolize_keys
@@ -92,7 +97,8 @@ class ZaloOa::SendOnZaloOaService < Base::SendOnChannelService
   end
 
   def sender
-    @sender ||= ZaloOa::MessageSender.new(channel: channel, group: group?)
+    sender_class = channel.etelecom? ? ZaloOa::Etelecom::MessageSender : ZaloOa::MessageSender
+    @sender ||= sender_class.new(channel: channel, group: group?)
   end
 
   # A GMF group chat's contact inbox is keyed `group:<group_id>`; replies then go to the group.

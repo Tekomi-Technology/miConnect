@@ -6,6 +6,9 @@ class ZaloOa::TagSyncJob < ApplicationJob
   def perform(contact, added, removed)
     contact.contact_inboxes.includes(:inbox).where(inboxes: { channel_type: 'Channel::ZaloOa' })
            .where.not('contact_inboxes.source_id LIKE ?', 'zbs:%').find_each do |contact_inbox|
+      # eTelecom exposes no follower tag API, so labels stay in miConnect for OAs connected through it.
+      next if contact_inbox.inbox.channel.etelecom?
+
       access_token = contact_inbox.inbox.channel.valid_access_token
       added.each { |label| sync(contact_inbox) { ZaloOa::Client.tag_follower(access_token, contact_inbox.source_id, tag_name(contact, label)) } }
       removed.each { |label| sync(contact_inbox) { ZaloOa::Client.untag_follower(access_token, contact_inbox.source_id, tag_name(contact, label)) } }

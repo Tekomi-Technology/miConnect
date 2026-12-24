@@ -79,6 +79,7 @@ class Account < ApplicationRecord
 
   has_many :account_users, dependent: :destroy_async
   has_one :tenant_branding_profile, dependent: :destroy
+  has_one :etelecom_shop, dependent: :destroy
   has_many :account_llm_providers, dependent: :destroy
   has_many :account_llm_prompt_templates, dependent: :destroy
   has_many :account_llm_feature_models, dependent: :destroy

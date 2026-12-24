@@ -156,6 +156,10 @@ en:
     slack:
       invalid_channel_id: 'Invalid slack channel. Please try again'
     zalo_oa:
+      etelecom:
+        shop_missing: 'Save your eTelecom API key in Settings before connecting a Zalo OA through eTelecom.'
+        groups_unsupported: 'Group chats are not available for Zalo OA inboxes connected through eTelecom.'
+        zbs_unsupported: 'ZBS templates cannot be sent yet from Zalo OA inboxes connected through eTelecom.'
       zbs:
         template_not_found: 'This ZBS template is not among the approved templates synced for this inbox. Sync templates and try again.'
         phone_missing: 'The contact has no phone number. ZBS template messages are sent to the phone number linked to the customer Zalo account.'
