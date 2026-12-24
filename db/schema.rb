@@ -158,6 +158,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_02_000000) do
     t.jsonb "internal_attributes", default: {}, null: false
     t.jsonb "settings", default: {}
     t.bigint "feature_flags_ext_1", default: 0, null: false
+    t.string "subdomain"
+    t.index "lower((subdomain)::text)", name: "index_accounts_on_lower_subdomain", unique: true
     t.index ["status"], name: "index_accounts_on_status"
   end
 

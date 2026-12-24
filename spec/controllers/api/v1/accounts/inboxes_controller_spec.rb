@@ -529,6 +529,8 @@ RSpec.describe 'Inboxes API', type: :request do
       end
 
       it 'creates a phone inbox when administrator' do
+        account.enable_features!('channel_phone')
+
         post "/api/v1/accounts/#{account.id}/inboxes",
              headers: admin.create_new_auth_token,
              params: {
