@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useMapGetter } from 'dashboard/composables/store';
 import { useAlert } from 'dashboard/composables';
-import { INBOX_TYPES } from 'dashboard/helper/inbox';
+import { isDirectZaloOaInbox } from 'dashboard/helper/inbox';
 import ZbsTemplatesAPI from 'dashboard/api/zbsTemplates';
 
 import Button from 'dashboard/components-next/button/Button.vue';
@@ -37,9 +37,7 @@ const isSending = ref(false);
 const showValidation = ref(false);
 const errorMessage = ref('');
 
-const zaloOaInboxes = computed(() =>
-  inboxes.value.filter(inbox => inbox.channel_type === INBOX_TYPES.ZALO_OA)
-);
+const zaloOaInboxes = computed(() => inboxes.value.filter(isDirectZaloOaInbox));
 const inboxOptions = computed(() =>
   zaloOaInboxes.value.map(inbox => ({ value: inbox.id, label: inbox.name }))
 );

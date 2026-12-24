@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { useMapGetter } from 'dashboard/composables/store';
 import { useAlert } from 'dashboard/composables';
-import { INBOX_TYPES } from 'dashboard/helper/inbox';
+import { isDirectZaloOaInbox } from 'dashboard/helper/inbox';
 import ZbsTemplateDesignsAPI from 'dashboard/api/zbsTemplateDesigns';
 
 import Button from 'dashboard/components-next/button/Button.vue';
@@ -16,9 +16,7 @@ const { t } = useI18n();
 const router = useRouter();
 const inboxes = useMapGetter('inboxes/getInboxes');
 
-const zaloOaInboxes = computed(() =>
-  inboxes.value.filter(inbox => inbox.channel_type === INBOX_TYPES.ZALO_OA)
-);
+const zaloOaInboxes = computed(() => inboxes.value.filter(isDirectZaloOaInbox));
 const inboxOptions = computed(() =>
   zaloOaInboxes.value.map(inbox => ({ value: inbox.id, label: inbox.name }))
 );

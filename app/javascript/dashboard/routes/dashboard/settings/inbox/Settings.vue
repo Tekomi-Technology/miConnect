@@ -41,7 +41,7 @@ import SenderNameExamplePreview from './components/SenderNameExamplePreview.vue'
 import LockToSingleConversationPreview from './components/LockToSingleConversationPreview.vue';
 import NextButton from 'dashboard/components-next/button/Button.vue';
 import SpinnerLoader from 'dashboard/components-next/spinner/Spinner.vue';
-import { INBOX_TYPES } from 'dashboard/helper/inbox';
+import { INBOX_TYPES, isDirectZaloOaInbox } from 'dashboard/helper/inbox';
 import { getInboxIconByType } from 'dashboard/helper/inbox';
 import { LOCAL_STORAGE_KEYS } from 'dashboard/constants/localStorage';
 import { LocalStorage } from 'shared/helpers/localStorage';
@@ -297,7 +297,7 @@ export default {
         ];
       }
 
-      if (this.inbox.channel_type === INBOX_TYPES.ZALO_OA) {
+      if (isDirectZaloOaInbox(this.inbox)) {
         visibleToAllChannelTabs = [
           ...visibleToAllChannelTabs,
           { key: 'zalo-groups', name: this.$t('INBOX_MGMT.TABS.ZALO_GROUPS') },

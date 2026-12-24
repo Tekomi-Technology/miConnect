@@ -173,6 +173,10 @@ if resource.channel_type == 'Channel::Whatsapp' && resource.channel.respond_to?(
   json.inbound_calls_enabled resource.channel.inbound_calls_enabled?
 end
 
+## direct or etelecom: an OA connected through eTelecom has no Zalo token, so the dashboard hides
+## the features that call Zalo directly (groups, ZBS templates, calls).
+json.zalo_oa_provider resource.channel.provider if resource.channel_type == 'Channel::ZaloOa'
+
 ## Zalo personal sessions expire without notice, so the inbox surfaces its live state.
 if resource.channel_type == 'Channel::ZaloPersonal'
   json.zalo_session_status resource.channel.status

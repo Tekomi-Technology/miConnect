@@ -480,6 +480,35 @@
           "PLACEHOLDER": "OA Secret Key"
         },
         "SUBMIT_BUTTON": "Connect Zalo OA",
+        "PROVIDER": {
+          "LABEL": "Connect through",
+          "DIRECT": "Zalo directly",
+          "ETELECOM": "eTelecom"
+        },
+        "ETELECOM": {
+          "SHOP": {
+            "TITLE": "eTelecom account",
+            "CONNECTED": "Using eTelecom shop {name} ({environment}).",
+            "CHANGE": "Change API key",
+            "API_KEY": "eTelecom API key",
+            "SAVE": "Save API key",
+            "SAVED": "eTelecom API key saved",
+            "ERROR": "We could not verify this eTelecom API key"
+          },
+          "ENVIRONMENT": {
+            "LABEL": "eTelecom environment",
+            "PRODUCTION": "Production",
+            "SANDBOX": "Sandbox"
+          },
+          "STEPS": {
+            "INTRO": "Before connecting, set up the Zalo app in Zalo Developers:",
+            "DOMAIN": "Verify the domain {host} (send the meta tag to eTelecom; approval can take up to 72 hours).",
+            "WEBHOOK": "Set the Webhook URL to {url}.",
+            "EVENTS": "Turn on the Official Account and User events, plus the two call permission events if you will call customers.",
+            "SHARE": "Send the App ID and OA Secret Key to eTelecom."
+          },
+          "FINISH": "eTelecom forwards this OA's events to miConnect automatically; there is no webhook URL to copy."
+        },
         "API": {
           "ERROR_MESSAGE": "We were not able to connect the Zalo Official Account"
         },

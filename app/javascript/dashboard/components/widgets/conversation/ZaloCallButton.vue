@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
-import { INBOX_TYPES } from 'dashboard/helper/inbox';
+import { isDirectZaloOaInbox } from 'dashboard/helper/inbox';
 import { useSoftphoneStore } from 'dashboard/stores/softphone';
 import ZaloCallsAPI from 'dashboard/api/zaloCalls';
 import NextButton from 'dashboard/components-next/button/Button.vue';
@@ -18,9 +18,7 @@ const { t } = useI18n();
 const softphone = useSoftphoneStore();
 const isLoading = ref(false);
 
-const isZaloOaInbox = computed(
-  () => props.inbox?.channel_type === INBOX_TYPES.ZALO_OA
-);
+const isZaloOaInbox = computed(() => isDirectZaloOaInbox(props.inbox));
 const isDisabled = computed(
   () =>
     isLoading.value || softphone.hasSession || softphone.status === 'calling'

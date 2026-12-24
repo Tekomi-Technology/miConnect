@@ -37,6 +37,12 @@ export const CHANNEL_TYPES = {
   PHONE: 'phone',
 };
 
+// Zalo OA inboxes holding their own Zalo token. Those connected through eTelecom don't, so the
+// features that call Zalo directly (groups, ZBS templates, calls) leave them out.
+export const isDirectZaloOaInbox = inbox =>
+  inbox?.channel_type === INBOX_TYPES.ZALO_OA &&
+  inbox.zalo_oa_provider !== 'etelecom';
+
 // Add providers here as they gain voice capability (e.g., WhatsApp Cloud, Twilio WhatsApp)
 export const VOICE_CALL_PROVIDERS = {
   TWILIO: 'twilio',

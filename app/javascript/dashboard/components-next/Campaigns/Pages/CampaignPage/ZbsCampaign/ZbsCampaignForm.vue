@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useVuelidate } from '@vuelidate/core';
 import { required, minLength } from '@vuelidate/validators';
 import { useMapGetter } from 'dashboard/composables/store';
-import { INBOX_TYPES } from 'dashboard/helper/inbox';
+import { isDirectZaloOaInbox } from 'dashboard/helper/inbox';
 import ZbsTemplatesAPI from 'dashboard/api/zbsTemplates';
 
 import Input from 'dashboard/components-next/input/Input.vue';
@@ -52,7 +52,7 @@ const currentDateTime = computed(() => {
 
 const inboxOptions = computed(() =>
   inboxes.value
-    .filter(inbox => inbox.channel_type === INBOX_TYPES.ZALO_OA)
+    .filter(isDirectZaloOaInbox)
     .map(inbox => ({ value: inbox.id, label: inbox.name }))
 );
 const audienceList = computed(() =>

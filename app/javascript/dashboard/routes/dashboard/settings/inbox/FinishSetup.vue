@@ -9,7 +9,7 @@ import NextButton from 'dashboard/components-next/button/Button.vue';
 import DuplicateInboxBanner from './channels/instagram/DuplicateInboxBanner.vue';
 import EmailInboxFinish from './channels/emailChannels/EmailInboxFinish.vue';
 import { useInbox } from 'dashboard/composables/useInbox';
-import { INBOX_TYPES } from 'dashboard/helper/inbox';
+import { INBOX_TYPES, isDirectZaloOaInbox } from 'dashboard/helper/inbox';
 
 const { t } = useI18n();
 const route = useRoute();
@@ -49,6 +49,9 @@ const hasDuplicateInstagramInbox = computed(() => {
   );
 });
 
+// eTelecom registers its own forwarding URL, so only a direct Zalo OA needs our webhook URL.
+const isDirectZaloOa = computed(() => isDirectZaloOaInbox(currentInbox.value));
+
 const shouldShowWhatsAppWebhookDetails = computed(() => {
   return (
     isAWhatsAppCloudChannel.value &&
@@ -83,9 +86,10 @@ const message = computed(() => {
   }
 
   if (isAZaloOaChannel.value) {
-    return `${t('INBOX_MGMT.FINISH.MESSAGE')}. ${t(
-      'INBOX_MGMT.ADD.ZALO_OA_CHANNEL.API_CALLBACK.SUBTITLE'
-    )}`;
+    const detail = isDirectZaloOa.value
+      ? t('INBOX_MGMT.ADD.ZALO_OA_CHANNEL.API_CALLBACK.SUBTITLE')
+      : t('INBOX_MGMT.ADD.ZALO_OA_CHANNEL.ETELECOM.FINISH');
+    return `${t('INBOX_MGMT.FINISH.MESSAGE')}. ${detail}`;
   }
 
   if (isAWhatsAppCloudChannel.value && shouldShowWhatsAppWebhookDetails.value) {
@@ -233,7 +237,7 @@ onMounted(() => {
         </div>
         <div class="w-[50%] max-w-[50%] ml-[25%]">
           <woot-code
-            v-if="isAZaloOaChannel"
+            v-if="isDirectZaloOa"
             lang="html"
             :script="currentInbox.callback_webhook_url"
           />

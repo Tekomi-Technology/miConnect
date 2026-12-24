@@ -665,6 +665,35 @@
           "PLACEHOLDER": "OA Secret Key"
         },
         "SUBMIT_BUTTON": "Kết nối Zalo OA",
+        "PROVIDER": {
+          "LABEL": "Kết nối qua",
+          "DIRECT": "Trực tiếp với Zalo",
+          "ETELECOM": "eTelecom"
+        },
+        "ETELECOM": {
+          "SHOP": {
+            "TITLE": "Tài khoản eTelecom",
+            "CONNECTED": "Đang dùng shop eTelecom {name} ({environment}).",
+            "CHANGE": "Đổi API key",
+            "API_KEY": "API key eTelecom",
+            "SAVE": "Lưu API key",
+            "SAVED": "Đã lưu API key eTelecom",
+            "ERROR": "Không xác thực được API key eTelecom này"
+          },
+          "ENVIRONMENT": {
+            "LABEL": "Môi trường eTelecom",
+            "PRODUCTION": "Production",
+            "SANDBOX": "Sandbox"
+          },
+          "STEPS": {
+            "INTRO": "Trước khi kết nối, cấu hình Zalo app trong Zalo Developers:",
+            "DOMAIN": "Xác thực domain {host} (gửi thẻ meta cho eTelecom; Zalo có thể mất tới 72 giờ để duyệt).",
+            "WEBHOOK": "Đặt Webhook URL là {url}.",
+            "EVENTS": "Bật các sự kiện Official Account và Người dùng, thêm hai sự kiện quyền gọi nếu cần gọi cho khách.",
+            "SHARE": "Gửi App ID và OA Secret Key cho eTelecom."
+          },
+          "FINISH": "eTelecom tự chuyển sự kiện của OA này về miConnect, không cần sao chép URL webhook."
+        },
         "API": {
           "ERROR_MESSAGE": "Không kết nối được Tài khoản Chính thức Zalo"
         },
