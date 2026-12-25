@@ -12,6 +12,7 @@ import NextButton from 'dashboard/components-next/button/Button.vue';
 const ETELECOM_API_HOSTS = {
   production: 'api.etelecom.vn',
   sandbox: 'api-sandbox.etelecom.vn',
+  partner: 'api.etelecom.vn',
 };
 
 const { t } = useI18n();
@@ -52,6 +53,7 @@ const environmentLabels = computed(() => ({
     'INBOX_MGMT.ADD.ZALO_OA_CHANNEL.ETELECOM.ENVIRONMENT.PRODUCTION'
   ),
   sandbox: t('INBOX_MGMT.ADD.ZALO_OA_CHANNEL.ETELECOM.ENVIRONMENT.SANDBOX'),
+  partner: t('INBOX_MGMT.ADD.ZALO_OA_CHANNEL.ETELECOM.ENVIRONMENT.PARTNER'),
 }));
 
 const errorMessage = (error, fallback) =>
@@ -173,6 +175,13 @@ const connect = async () => {
               {{
                 $t(
                   'INBOX_MGMT.ADD.ZALO_OA_CHANNEL.ETELECOM.ENVIRONMENT.SANDBOX'
+                )
+              }}
+            </option>
+            <option value="partner">
+              {{
+                $t(
+                  'INBOX_MGMT.ADD.ZALO_OA_CHANNEL.ETELECOM.ENVIRONMENT.PARTNER'
                 )
               }}
             </option>

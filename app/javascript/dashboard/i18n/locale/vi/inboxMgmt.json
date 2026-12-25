@@ -684,7 +684,8 @@
           "ENVIRONMENT": {
             "LABEL": "Môi trường eTelecom",
             "PRODUCTION": "Production",
-            "SANDBOX": "Sandbox"
+            "SANDBOX": "Sandbox",
+            "PARTNER": "Partner (shop key)"
           },
           "STEPS": {
             "INTRO": "Trước khi kết nối, cấu hình Zalo app trong Zalo Developers:",

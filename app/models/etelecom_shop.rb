@@ -17,10 +17,13 @@
 #
 # The eTelecom shop an account uses for Zalo OA chat and calls. eTelecom issues a separate
 # api_key per environment, so the environment decides which API host the key works against.
+# A shop created from an eTelecom partner account gets a shop_key ("shop<id>:<secret>") instead,
+# which only works against the partner host; that is the 'partner' environment.
 class EtelecomShop < ApplicationRecord
   BASE_URLS = {
     'production' => 'https://api.etelecom.vn/v1/shop',
-    'sandbox' => 'https://api-sandbox.etelecom.vn/v1/shop'
+    'sandbox' => 'https://api-sandbox.etelecom.vn/v1/shop',
+    'partner' => 'https://api.etelecom.vn/v1/partner'
   }.freeze
 
   belongs_to :account
@@ -34,5 +37,19 @@ class EtelecomShop < ApplicationRecord
 
   def client
     Etelecom::Client.new(base_url: BASE_URLS.fetch(environment), api_key: api_key)
+  end
+
+  # Checks the key against eTelecom and returns the shop it belongs to as { id:, name: }.
+  # The partner host rejects Misc/CurrentAccount, so a shop_key is checked with a call the
+  # partner host does serve, and the shop id is read from the key itself.
+  def identify
+    if environment == 'partner'
+      client.driver_config
+      return { id: api_key[/\Ashop(\d+):/, 1], name: nil }
+    end
+
+    current = client.current_account
+    details = current['shop'] || current
+    { id: details['id'].to_s.presence, name: details['name'].presence }
   end
 end

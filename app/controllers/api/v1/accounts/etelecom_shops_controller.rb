@@ -19,9 +19,8 @@ class Api::V1::Accounts::EtelecomShopsController < Api::V1::Accounts::BaseContro
     shop = Current.account.etelecom_shop || Current.account.build_etelecom_shop
     shop.assign_attributes(permitted_params.compact_blank)
     shop.validate!
-    current = shop.client.current_account
-    details = current['shop'] || current
-    shop.update!(shop_id: details['id'].to_s.presence, shop_name: details['name'].presence)
+    details = shop.identify
+    shop.update!(shop_id: details[:id], shop_name: details[:name])
     render json: serialize(shop)
   end
 

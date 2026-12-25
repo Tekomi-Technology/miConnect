@@ -498,7 +498,8 @@
           "ENVIRONMENT": {
             "LABEL": "eTelecom environment",
             "PRODUCTION": "Production",
-            "SANDBOX": "Sandbox"
+            "SANDBOX": "Sandbox",
+            "PARTNER": "Partner (shop key)"
           },
           "STEPS": {
             "INTRO": "Before connecting, set up the Zalo app in Zalo Developers:",
